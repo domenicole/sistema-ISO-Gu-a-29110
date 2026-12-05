@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
   {
     files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
     rules: restrict(
-      ["**/repositories/**", "@supabase/*"],
+      ["**/repositories/**", "**/lib/supabase/**", "@supabase/*"],
       "Presentación no accede a datos: use un servicio de src/services.",
     ),
   },
