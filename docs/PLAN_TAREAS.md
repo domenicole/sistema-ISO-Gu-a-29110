@@ -10,8 +10,8 @@ Cada integrante abre Claude Code en la raíz del repositorio y pega esto, con su
 Soy <Nombre> del proyecto ISO-Guía 29110. Lee CLAUDE.md, docs/CONTEXTO.md y mi sección
 en docs/PLAN_TAREAS.md. Comprueba que git config user.name y user.email sean los míos.
 Dime qué tarea me toca según las casillas y trabaja en ella (una a la vez): crea la rama,
-implementa, escribe las pruebas, corre npm run verify y /simplify, y muéstrame los commits
-antes de hacerlos. No toques carpetas de otras personas sin decírmelo.
+implementa, escribe las pruebas, corre /simplify y npm run verify antes de hacer commit, y
+muéstrame los commits antes de hacerlos. No toques carpetas de otras personas sin decírmelo.
 ```
 
 ## Calendario (trabajo en paralelo)
@@ -55,9 +55,8 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ## Doménica · Plataforma, seguridad y despliegue
 
 ### DOM-01 · Configuración base del repositorio
-- [ ] Sáb 5 · Desbloquea a todo el equipo
-- **Ya preparado en la copia local:** Next.js + TypeScript, capas con reglas ESLint, Vitest, Playwright, CI, `supabase init`, skills (graphify, Vercel best practices), contexto, plan y README.
-- **Falta:** confirmar el CI en verde y, en GitHub, agregar a las 3 personas como colaboradoras (*Settings → Collaborators*).
+- [x] Sáb 5 · Desbloquea a todo el equipo
+- **Hecho:** Next.js + TypeScript, capas con reglas ESLint, Vitest, Playwright, CI en verde, `supabase init`, skills (graphify, Vercel best practices), contexto, plan, README y colaboradores en GitHub.
 - Terminado cuando: el CI pasa en `main` y las 3 personas pueden clonar y hacer push.
 - Commits (4):
   1. `chore: base Next.js con TypeScript y estructura por capas (DOM-01)`
@@ -66,7 +65,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
   4. `docs: contexto general, plan de tareas y README (DOM-01)`
 
 ### DOM-02 · Esquema de base de datos y datos de desarrollo
-- [ ] Sáb 5 (prioridad 1) · Desbloquea JEA-02, SAR-02, SAR-03, DAN-02
+- [x] Sáb 5 (prioridad 1) · Desbloquea JEA-02, SAR-02, SAR-03, DAN-02
 - Archivos: `supabase/migrations/`, `supabase/seed.sql`, `src/lib/supabase/`
 - Qué hacer:
   - **Paso manual:** crear el proyecto en Supabase (región *East US*; Data API **activada**, exposición automática de tablas **desactivada**, RLS automático **activado**), desactivar el registro público y compartir las claves por canal privado.
@@ -75,7 +74,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
   - Trigger que crea la fila en `usuarios` al crear una cuenta en Auth.
   - Datos de desarrollo: 1 familia, 1 norma con 2 apartados y 6 ítems, 1 organización, 1 evaluación con respuestas, un usuario por rol (claves solo para local).
   - Clientes Supabase de servidor con `@supabase/ssr` y tipos generados.
-  - Aplicar la migración en la nube (`npx supabase db push`).
+  - Aplicar la migración en la nube (`npx supabase db push --remote`; sin `--remote` va a la base local).
 - Terminado cuando: `npm run db:reset` deja la base lista desde cero y la nube tiene el mismo esquema.
 - Commits (3): `feat(db): esquema inicial` · `feat(db): datos de desarrollo` · `feat(lib): clientes de Supabase y tipos`
 
@@ -96,6 +95,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Qué hacer:
   - Completar las políticas RLS de todas las tablas, incluidas las de escritura, según la matriz de roles (sección 7).
   - Bucket **privado** `evidencias` con límite de tamaño (5 MB) y tipos permitidos.
+  - Impedir en la base que una respuesta use un ítem de una norma distinta a la de su evaluación.
   - Pruebas de integración por rol; levantar Supabase en el CI (`supabase start`).
 - Terminado cuando: un consultor no puede escribir **ni llamando la API directamente**; un anónimo no lee nada.
 - Commits (2): `feat(db): políticas RLS por rol con pruebas` · `feat(db): bucket privado de evidencias`
@@ -111,6 +111,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - [ ] Dom 6 (primer despliegue temprano) · Cierre Mar 8
 - Qué hacer:
   - **Paso manual:** importar el repo en Vercel con la cuenta dueña (`domenicole`) y cargar las 3 variables de `.env.example`.
+  - En Vercel, elegir la región de funciones de Portland (`pdx1`): Supabase está en `us-west-2` (RNF-04).
   - `.github/workflows/keep-alive.yml`: consulta programada para que Supabase no se pause.
   - Importar el contenido a la nube y crear el usuario de prueba del docente (clave fuera del repo).
 - Terminado cuando: la URL funciona, cada merge a `main` despliega y Playwright pasa contra la URL.
@@ -152,7 +153,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Qué hacer:
   - Esquema Zod del formato de la sección 9.
   - Prueba que valida **todos** los JSON de `content/`: así el CI avisa si alguien rompe el formato.
-  - `npm run content:import`: carga idempotente (por `codigo`), sin borrar evaluaciones.
+  - `npm run content:import`: carga idempotente (por `codigo`), sin borrar evaluaciones. Se ejecuta con `tsx --conditions=react-server --env-file=.env.local` para reutilizar `crearClienteAdmin()`; los repositorios que use el importador reciben el cliente como parámetro.
   - Funciones del contrato `listarFamilias`, `listarNormas`, `obtenerNorma`.
 - Terminado cuando: importar dos veces no duplica y un JSON inválido falla indicando archivo y campo.
 - Commits (2): `feat(content): esquema y validación de normas` · `feat(content): importador y servicio de contenido`
@@ -220,7 +221,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ### SAR-02 · Organizaciones o proyectos (RF-05)
 - [ ] Dom 6 · Depende de DOM-02, JEA-01
 - Archivos: `src/app/organizaciones/`, `src/{services,repositories}/organizaciones.ts`
-- Qué hacer: alta, listado, edición y baja con nombre, número de personas y perfil objetivo; aviso si pasa de 25 (ya no es VSE); selector de **organización activa**.
+- Qué hacer: alta, listado, edición y baja con nombre, número de personas y perfil objetivo; aviso si pasa de 25 (ya no es VSE); selector de **organización activa**. Una organización con evaluaciones no se elimina: se muestra un mensaje.
 - Terminado cuando: el consultor solo ve; los datos persisten (RNF-02).
 - Commits (2): `feat(org): registro y listado` · `feat(org): edición, baja y organización activa`
 

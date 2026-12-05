@@ -18,7 +18,8 @@ Proyecto universitario de 4 personas. Responder y documentar en español.
 ## Reglas
 - Capas: presentación → servicios/dominio → repositorios. ESLint las hace cumplir; no desactivar la regla.
 - Para componentes React y páginas usa la skill `vercel-react-best-practices`.
-- Antes de cada PR ejecuta `/simplify` sobre los cambios.
+- Antes de **cada commit** ejecuta `/simplify` sobre los cambios y aplica lo que corresponda.
+- No lances los 4 agentes de `/simplify` a la vez: usa solo el enfoque más relevante para el cambio.
 - Commits en español con ID de tarea; confirmar con la persona antes de hacer commit o push. Nunca *squash* ni commits a nombre de otra persona.
 - Commits y PR sin líneas `Co-Authored-By` ni firmas de herramientas.
 - No inventar contenido de normas, actas, firmas ni resultados de pruebas. Lo no comprobado se marca `POR VERIFICAR`.

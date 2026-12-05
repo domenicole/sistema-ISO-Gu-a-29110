@@ -61,7 +61,7 @@ Supabase          PostgreSQL + Auth + Storage
 ```
 
 ESLint hace cumplir estas reglas (`eslint.config.mjs`):
-- `app` y `components` no importan `repositories` ni `@supabase/*`.
+- `app` y `components` no importan `repositories`, `lib/supabase` ni `@supabase/*`.
 - `domain` no importa framework, base de datos ni otras capas.
 - `services` no importa presentación; `repositories` no importa capas superiores.
 
@@ -352,7 +352,7 @@ Definición de terminado (aplica a **todas** las tareas):
 - Pruebas incluidas (Vitest para reglas, Playwright para flujos).
 - Interfaz usable con teclado, con etiquetas y buen contraste.
 - Comentarios en los módulos principales.
-- `/simplify` ejecutado sobre los cambios y `npm run graph`.
+- `/simplify` ejecutado sobre los cambios **antes de hacer commit**, y `npm run graph`.
 - Casilla marcada en `PLAN_TAREAS.md`.
 
 ## 11. Pruebas
