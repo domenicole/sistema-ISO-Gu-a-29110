@@ -7,6 +7,7 @@ const manrope = Manrope({ subsets: ["latin"] });
 /**
  * Marco de las pantallas de acceso (login y sin permiso): tarjeta centrada con la marca.
  * El estilo es local a estas pantallas; no cambia el global. El diseño es solo claro.
+ * Es un <div>: el <main id="contenido"> lo pone el layout raíz (JEA-01).
  */
 export function MarcoSesion({
   titulo,
@@ -18,7 +19,7 @@ export function MarcoSesion({
   children: ReactNode;
 }) {
   return (
-    <main
+    <div
       className={`${inter.className} flex flex-1 flex-col items-center justify-center bg-[#F3F6FA] px-4 py-12 text-sm text-[#263445] scheme-light`}
     >
       <div className="flex w-full max-w-sm flex-col gap-6 rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-[0_1px_2px_rgba(20,45,78,0.04)]">
@@ -48,6 +49,6 @@ export function MarcoSesion({
         </header>
         {children}
       </div>
-    </main>
+    </div>
   );
 }
