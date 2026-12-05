@@ -141,7 +141,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ## Jeancarlo · Biblioteca, fichas y contenido
 
 ### JEA-01 · Estructura de la aplicación y componentes base
-- [ ] Sáb 5 (prioridad 1) · Depende de DOM-01 · Desbloquea las pantallas de todos
+- [x] Sáb 5 (prioridad 1) · Depende de DOM-01 · Desbloquea las pantallas de todos
 - Archivos: `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/ui/`
 - Qué hacer: cabecera y navegación con **todas** las rutas de la sección 8 (para que nadie más edite el layout), componentes Button, Input, Select, Card, Badge, Table; enlace «saltar al contenido», foco visible, contraste en claro y oscuro, estados de carga y error. La cabecera muestra el nombre y rol (`getUsuarioActual`) y `<BotonSalir />` (DOM-03).
 - Terminado cuando: se navega solo con teclado y axe no reporta violaciones.
