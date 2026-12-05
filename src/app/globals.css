@@ -1,24 +1,199 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de diseño «ISO-Guía 29110» (Stitch), global para toda la aplicación.
+ * Los tokens se usan como utilidades de Tailwind: bg-surface, text-on-surface,
+ * text-secondary-text, border-border, bg-corporate, rounded-lg, text-title-md, etc.
+ *
+ * Ajustes propios sobre el diseño original (RNF-07):
+ * - secondary-text pasa de #64748B a #5F6F86: el original daba 4,39:1 sobre el fondo.
+ * - El diseño solo define modo claro; el oscuro se derivó comprobando AA (4,5:1 en texto).
+ * - neutral (#8793A3) solo se usa en bordes de campos e indicadores, no en texto.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  color-scheme: light;
+  --primary: #142d4e;
+  --on-primary: #ffffff;
+  --corporate: #245b9e;
+  --corporate-hover: #142d4e;
+  --on-corporate: #ffffff;
+  --light-blue: #eaf2fb;
+  --on-light-blue: #142d4e;
+  --background: #f3f6fa;
+  --on-background: #263445;
+  --surface: #ffffff;
+  --on-surface: #263445;
+  --surface-subtle: #f8fafc;
+  --on-surface-subtle: #505f76;
+  --secondary-text: #5f6f86;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --success: #128758;
+  --success-container: #e8f7f0;
+  --on-success-container: #0e5a3c;
+  --warning: #9d6d28;
+  --warning-container: #fdf4e6;
+  --on-warning-container: #7a4b0c;
+  --danger: #c94d4d;
+  --danger-container: #fcecec;
+  --on-danger-container: #8b2424;
+  --neutral: #8793a3;
+  --neutral-container: #f1f5f9;
+  --on-neutral-container: #475569;
+  --shadow-card: 0 1px 2px rgba(20, 45, 78, 0.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --primary: #0b1b30;
+    --on-primary: #ffffff;
+    --corporate: #6fa3e0;
+    --corporate-hover: #9bc0ea;
+    --on-corporate: #0b1b30;
+    --light-blue: #1e3350;
+    --on-light-blue: #dce8f6;
+    --background: #0f1722;
+    --on-background: #e2e8f0;
+    --surface: #172231;
+    --on-surface: #e2e8f0;
+    --surface-subtle: #1c2938;
+    --on-surface-subtle: #b6c2d1;
+    --secondary-text: #9aa8b9;
+    --border: #2a3a4e;
+    --border-strong: #3e5068;
+    --success: #4cc38a;
+    --success-container: #12301f;
+    --on-success-container: #a7e8c6;
+    --warning: #e0a85c;
+    --warning-container: #3a2a12;
+    --on-warning-container: #f5d29c;
+    --danger: #f08080;
+    --danger-container: #3a1a1a;
+    --on-danger-container: #f8b4b4;
+    --neutral: #6b7c93;
+    --neutral-container: #223042;
+    --on-neutral-container: #cbd5e1;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-corporate: var(--corporate);
+  --color-corporate-hover: var(--corporate-hover);
+  --color-on-corporate: var(--on-corporate);
+  --color-light-blue: var(--light-blue);
+  --color-on-light-blue: var(--on-light-blue);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-on-surface-subtle: var(--on-surface-subtle);
+  --color-secondary-text: var(--secondary-text);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+  --color-danger: var(--danger);
+  --color-danger-container: var(--danger-container);
+  --color-on-danger-container: var(--on-danger-container);
+  --color-neutral: var(--neutral);
+  --color-neutral-container: var(--neutral-container);
+  --color-on-neutral-container: var(--on-neutral-container);
+  --shadow-card: var(--shadow-card);
+
+  /* Las variables --font-* las declara next/font en src/app/layout.tsx. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 16px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 14px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 600;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--font-weight: 500;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-body-md text-on-background;
+  }
+
+  /* Foco visible y consistente en toda la aplicación (RNF-07). */
+  :focus-visible {
+    outline: 2px solid var(--corporate);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
 }
