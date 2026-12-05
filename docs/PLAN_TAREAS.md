@@ -79,7 +79,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (3): `feat(db): esquema inicial` · `feat(db): datos de desarrollo` · `feat(lib): clientes de Supabase y tipos`
 
 ### DOM-03 · Autenticación y roles (RNF-03)
-- [ ] Sáb 5 · Depende de DOM-02
+- [x] Sáb 5 · Depende de DOM-02
 - Archivos: `src/app/login/`, `src/services/auth.ts`, `src/proxy.ts`
 - Qué hacer:
   - Login y cierre de sesión con Supabase Auth; registro público desactivado.
@@ -93,7 +93,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - [ ] Dom 6 (primera tarea del día: desbloquea las escrituras de SAR-02, SAR-03 y JEA-06) · Depende de DOM-02, DOM-03
 - Archivos: `supabase/migrations/`, `tests/integration/rls.test.ts`, `.github/workflows/ci.yml`
 - Qué hacer:
-  - Completar las políticas RLS de todas las tablas, incluidas las de escritura, según la matriz de roles (sección 7).
+  - Completar las políticas RLS de todas las tablas, incluidas las de escritura, según la matriz de roles (sección 7). También la lectura debe exigir una cuenta **activa**.
   - Bucket **privado** `evidencias` con límite de tamaño (5 MB) y tipos permitidos.
   - Impedir en la base que una respuesta use un ítem de una norma distinta a la de su evaluación.
   - Pruebas de integración por rol; levantar Supabase en el CI (`supabase start`).
@@ -143,7 +143,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ### JEA-01 · Estructura de la aplicación y componentes base
 - [ ] Sáb 5 (prioridad 1) · Depende de DOM-01 · Desbloquea las pantallas de todos
 - Archivos: `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/ui/`
-- Qué hacer: cabecera y navegación con **todas** las rutas de la sección 8 (para que nadie más edite el layout), componentes Button, Input, Select, Card, Badge, Table; enlace «saltar al contenido», foco visible, contraste en claro y oscuro, estados de carga y error.
+- Qué hacer: cabecera y navegación con **todas** las rutas de la sección 8 (para que nadie más edite el layout), componentes Button, Input, Select, Card, Badge, Table; enlace «saltar al contenido», foco visible, contraste en claro y oscuro, estados de carga y error. La cabecera muestra el nombre y rol (`getUsuarioActual`) y `<BotonSalir />` (DOM-03).
 - Terminado cuando: se navega solo con teclado y axe no reporta violaciones.
 - Commits (2): `feat(ui): estructura y navegación principal` · `feat(ui): componentes base accesibles`
 
