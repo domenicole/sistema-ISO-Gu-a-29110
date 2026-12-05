@@ -23,4 +23,3 @@ Proyecto universitario de 4 personas. Responder y documentar en español.
 - Commits y PR sin líneas `Co-Authored-By` ni firmas de herramientas.
 - No inventar contenido de normas, actas, firmas ni resultados de pruebas. Lo no comprobado se marca `POR VERIFICAR`.
 - Repositorio público: no subir secretos, PDF de normas ISO ni la guía del docente.
-- Registrar el uso de IA en `docs/evidencias/uso-ia.md` (la guía obliga a declararlo).

@@ -1,0 +1,393 @@
+# ISO-Guía 29110 · Plan de tareas por integrante
+
+Contexto, contratos y reglas: [`CONTEXTO.md`](CONTEXTO.md). Instalación: [`../README.md`](../README.md).
+
+## Cómo usar este plan con Claude Code
+
+Cada integrante abre Claude Code en la raíz del repositorio y pega esto, con su nombre:
+
+```text
+Soy <Nombre> del proyecto ISO-Guía 29110. Lee CLAUDE.md, docs/CONTEXTO.md y mi sección
+en docs/PLAN_TAREAS.md. Comprueba que git config user.name y user.email sean los míos.
+Dime qué tarea me toca según las casillas y trabaja en ella (una a la vez): crea la rama,
+implementa, escribe las pruebas, corre npm run verify y /simplify, y muéstrame los commits
+antes de hacerlos. No toques carpetas de otras personas sin decírmelo.
+```
+
+## Calendario (trabajo en paralelo)
+
+| Día | Doménica | Jeancarlo | Saray | Danny | Meta del día |
+|---|---|---|---|---|---|
+| Sáb 5 | DOM-01, 02, 03 | JEA-01, 02 | SAR-01 | DAN-01 | Base, login y contratos en `main` |
+| Dom 6 | DOM-04, 05, 06 | JEA-03, 04, 09 (requisitos) | SAR-02, 03, 06 (5-1-2) | DAN-02, 03, 06 (2 normas) | Primer despliegue; M1 a M4 navegables |
+| Lun 7 | DOM-07 | JEA-05, 06, 07 | SAR-04, 05, 06 | DAN-04, 05, 06, 08 (casos) | **M1 a M7 completos y contenido cargado** |
+| Mar 8 | DOM-08, 09 | JEA-08, 09 | SAR-07, 08 | DAN-07, 08 | Pruebas, documentos, `v1.0` a las 18:00 |
+| Mié 9 | Entrega | Entrega | Entrega | Entrega | Acta firmada, ensayo, entrega y exposición |
+
+- **Sincronización diaria de 15 minutos** cada noche: se anota el acta y el reporte de avance (Saray).
+- **Si hay atraso:** primero M1 a M5 (sin ellos no se aprueba), luego M7 y M6.
+- Parejas de revisión: Doménica ↔ Jeancarlo, Saray ↔ Danny.
+
+### Dependencias
+
+```
+DOM-01 (subir la base) ─┬─> JEA-01, JEA-02, SAR-01, DAN-01   (arrancan a la vez)
+DOM-02 (esquema+datos) ─┼─> JEA-02 (importar), SAR-02, SAR-03, DAN-02
+DOM-03 (login)         ─┼─> DOM-04, DOM-05, protección de páginas
+DAN-01 (cálculo)       ─┼─> SAR-03, SAR-05, DAN-02
+JEA-02 (servicio)      ─┴─> JEA-03, JEA-04, SAR-03
+```
+Nadie queda esperando: el contenido JSON y los documentos no dependen del código.
+
+## Balance
+
+| Integrante | Código | Normas | Documentos | Commits previstos |
+|---|---|---|---|---|
+| Doménica | Base, BD, RLS, login, usuarios, despliegue | 4 | Diseño, E-R, manual técnico, configuración | 20 |
+| Jeancarlo | Estructura UI, M1, M2, M3, admin de contenido | 4 | Requisitos, trazabilidad, mantenimiento, diapositivas | 20 |
+| Saray | Organizaciones, M4, evidencias, historial | 2 (incluye 5-1-2, la más extensa) | Gestión GP, manual de usuario, ensamblaje | 20 |
+| Danny | Cálculo, M5, M6, brechas | 4 | Pruebas, portabilidad, reporte ejemplo, aceptación | 20 |
+
+Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si una tarea necesita más o menos, está bien. Nada de commits vacíos.
+
+---
+
+## Doménica · Plataforma, seguridad y despliegue
+
+### DOM-01 · Configuración base del repositorio
+- [ ] Sáb 5 · Desbloquea a todo el equipo
+- **Ya preparado en la copia local:** Next.js + TypeScript, capas con reglas ESLint, Vitest, Playwright, CI, `supabase init`, skills (graphify, Vercel best practices), contexto, plan y README.
+- **Falta:** confirmar el CI en verde y, en GitHub, agregar a las 3 personas como colaboradoras (*Settings → Collaborators*).
+- Terminado cuando: el CI pasa en `main` y las 3 personas pueden clonar y hacer push.
+- Commits (4):
+  1. `chore: base Next.js con TypeScript y estructura por capas (DOM-01)`
+  2. `chore: skills de Claude Code, graphify y Vercel (DOM-01)`
+  3. `test: configuración de Vitest, Playwright y CI (DOM-01)`
+  4. `docs: contexto general, plan de tareas y README (DOM-01)`
+
+### DOM-02 · Esquema de base de datos y datos de desarrollo
+- [ ] Sáb 5 (prioridad 1) · Desbloquea JEA-02, SAR-02, SAR-03, DAN-02
+- Archivos: `supabase/migrations/`, `supabase/seed.sql`, `src/lib/supabase/`
+- Qué hacer:
+  - **Paso manual:** crear el proyecto en Supabase (región *East US*; Data API **activada**, exposición automática de tablas **desactivada**, RLS automático **activado**), desactivar el registro público y compartir las claves por canal privado.
+  - En la migración: `enable row level security`, `grant` explícitos y políticas de **lectura** para `authenticated` (ver «Acceso a la base» en la sección 6 del contexto).
+  - Migración con las 9 tablas de la sección 6 del contexto, claves foráneas, `check` y únicos.
+  - Trigger que crea la fila en `usuarios` al crear una cuenta en Auth.
+  - Datos de desarrollo: 1 familia, 1 norma con 2 apartados y 6 ítems, 1 organización, 1 evaluación con respuestas, un usuario por rol (claves solo para local).
+  - Clientes Supabase de servidor con `@supabase/ssr` y tipos generados.
+  - Aplicar la migración en la nube (`npx supabase db push`).
+- Terminado cuando: `npm run db:reset` deja la base lista desde cero y la nube tiene el mismo esquema.
+- Commits (3): `feat(db): esquema inicial` · `feat(db): datos de desarrollo` · `feat(lib): clientes de Supabase y tipos`
+
+### DOM-03 · Autenticación y roles (RNF-03)
+- [ ] Sáb 5 · Depende de DOM-02
+- Archivos: `src/app/login/`, `src/services/auth.ts`, `src/proxy.ts`
+- Qué hacer:
+  - Login y cierre de sesión con Supabase Auth; registro público desactivado.
+  - `src/proxy.ts` (en Next 16 reemplaza a `middleware`; leer su doc en `node_modules/next/dist/docs/`) para refrescar sesión y exigirla salvo en `/login`.
+  - `getUsuarioActual` y `requireRol` según el contrato.
+  - Ajustar la prueba de humo, porque `/` pasará a exigir sesión.
+- Terminado cuando: sin sesión todo redirige a `/login`; un usuario inactivo no entra; credenciales erróneas muestran un mensaje claro.
+- Commits (2): `feat(auth): inicio y cierre de sesión` · `feat(auth): protección de rutas y verificación de rol`
+
+### DOM-04 · Políticas RLS y almacenamiento de evidencias
+- [ ] Dom 6 (primera tarea del día: desbloquea las escrituras de SAR-02, SAR-03 y JEA-06) · Depende de DOM-02, DOM-03
+- Archivos: `supabase/migrations/`, `tests/integration/rls.test.ts`, `.github/workflows/ci.yml`
+- Qué hacer:
+  - Completar las políticas RLS de todas las tablas, incluidas las de escritura, según la matriz de roles (sección 7).
+  - Bucket **privado** `evidencias` con límite de tamaño (5 MB) y tipos permitidos.
+  - Pruebas de integración por rol; levantar Supabase en el CI (`supabase start`).
+- Terminado cuando: un consultor no puede escribir **ni llamando la API directamente**; un anónimo no lee nada.
+- Commits (2): `feat(db): políticas RLS por rol con pruebas` · `feat(db): bucket privado de evidencias`
+
+### DOM-05 · Administración de usuarios (M7, RF-15)
+- [ ] Dom 6 · Depende de DOM-03, JEA-01
+- Archivos: `src/app/admin/usuarios/`, `src/services/usuarios.ts`, `src/repositories/usuarios.ts`
+- Qué hacer: listar, crear, cambiar rol, activar y desactivar. La clave secreta solo se usa en el servidor (`server-only`).
+- Terminado cuando: solo un administrador accede; no puede quitarse a sí mismo el rol si es el único.
+- Commits (1): `feat(admin): gestión de usuarios y roles`
+
+### DOM-06 · Despliegue (entregable 2)
+- [ ] Dom 6 (primer despliegue temprano) · Cierre Mar 8
+- Qué hacer:
+  - **Paso manual:** importar el repo en Vercel con la cuenta dueña (`domenicole`) y cargar las 3 variables de `.env.example`.
+  - `.github/workflows/keep-alive.yml`: consulta programada para que Supabase no se pause.
+  - Importar el contenido a la nube y crear el usuario de prueba del docente (clave fuera del repo).
+- Terminado cuando: la URL funciona, cada merge a `main` despliega y Playwright pasa contra la URL.
+- Commits (1): `ci: despliegue y actividad programada de Supabase`
+
+### DOM-07 · Contenido: 1-1, 1-2, 2-1, 3-1
+- [ ] Lun 7
+- Archivos: `content/iso-29110/29110-{1-1,1-2,2-1,3-1}.json`
+- Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.
+- Commits (4): uno por norma, `content: ficha y lista 29110-X-Y`
+
+### DOM-08 · Pruebas E2E de acceso por rol
+- [ ] Mar 8
+- Archivos: `tests/e2e/auth.spec.ts`
+- Qué probar: login correcto e incorrecto, redirecciones, cada rol frente a rutas prohibidas, accesibilidad del login y de usuarios.
+- Commits (1): `test(e2e): acceso y permisos por rol`
+
+### DOM-09 · Documentos técnicos
+- [ ] Mar 8
+- Archivos: `docs/informe/{arquitectura,modelo-datos,justificacion}.md`, `docs/evidencias/{08-diseno-software,06-respaldo,14-configuracion}.md`, `docs/manuales/manual-tecnico.md`
+- Qué hacer: diseño arquitectónico y detallado (IS.3), diagrama E-R con cambios justificados, justificación tecnológica, manual de instalación paso a paso, respaldo del repositorio (GP.2: `git bundle` guardado fuera de GitHub, con fecha), etiqueta `v1.0` y versiones (IS.6).
+- Terminado cuando: Danny instala siguiendo solo el manual (DAN-08); PDF del manual en `docs/entregables/`.
+- Commits (2): `docs: diseño de software, modelo de datos y justificación` · `docs: manual técnico, respaldo y configuración`
+
+---
+
+## Jeancarlo · Biblioteca, fichas y contenido
+
+### JEA-01 · Estructura de la aplicación y componentes base
+- [ ] Sáb 5 (prioridad 1) · Depende de DOM-01 · Desbloquea las pantallas de todos
+- Archivos: `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/ui/`
+- Qué hacer: cabecera y navegación con **todas** las rutas de la sección 8 (para que nadie más edite el layout), componentes Button, Input, Select, Card, Badge, Table; enlace «saltar al contenido», foco visible, contraste en claro y oscuro, estados de carga y error.
+- Terminado cuando: se navega solo con teclado y axe no reporta violaciones.
+- Commits (2): `feat(ui): estructura y navegación principal` · `feat(ui): componentes base accesibles`
+
+### JEA-02 · Esquema de contenido, servicio e importador
+- [ ] Sáb 5 (esquema primero) · Importador depende de DOM-02
+- Archivos: `src/domain/contenido.ts`, `scripts/importar-contenido.ts`, `src/{services,repositories}/contenido.ts`, `tests/unit/contenido.test.ts`, `content/iso-29110/familia.json`
+- Qué hacer:
+  - Esquema Zod del formato de la sección 9.
+  - Prueba que valida **todos** los JSON de `content/`: así el CI avisa si alguien rompe el formato.
+  - `npm run content:import`: carga idempotente (por `codigo`), sin borrar evaluaciones.
+  - Funciones del contrato `listarFamilias`, `listarNormas`, `obtenerNorma`.
+- Terminado cuando: importar dos veces no duplica y un JSON inválido falla indicando archivo y campo.
+- Commits (2): `feat(content): esquema y validación de normas` · `feat(content): importador y servicio de contenido`
+
+### JEA-03 · Biblioteca: índice y buscador (M1, RF-01)
+- [ ] Dom 6
+- Archivos: `src/app/biblioteca/`
+- Qué hacer: índice agrupado por tipo, navegación por capítulos (anterior y siguiente), buscador por palabra clave en título, propósito, introducción e ítems; sin distinguir tildes ni mayúsculas.
+- Terminado cuando: aparecen las 14 partes en los 4 grupos y la búsqueda sin resultados lo indica.
+- Commits (2): `feat(m1): índice por grupos y navegación por capítulos` · `feat(m1): buscador por palabra clave`
+
+### JEA-04 · Ficha y acceso al documento (M2, M3, RF-02, RF-04)
+- [ ] Dom 6
+- Archivos: `src/app/normas/[slug]/`
+- Qué hacer: todos los campos de M2, introducción y fuentes, botón «Descargar o consultar norma» (pestaña nueva) con etiqueta Gratuito / De pago / Institucional, botón «Evaluar» hacia la lista (coordinar con Saray).
+- Terminado cuando: las 14 fichas abren, ningún dato falta y cargan en menos de 2 s (RNF-04).
+- Commits (2): `feat(m2): ficha de norma` · `feat(m3): botón de acceso con tipo de acceso`
+
+### JEA-05 · Mapa de la familia (RF-03)
+- [ ] Lun 7
+- Archivos: `src/app/biblioteca/mapa/`
+- Qué hacer: mapa gráfico por grupos y relaciones, generado desde los datos (sin nombres fijos), cada nodo abre su ficha, operable con teclado y con alternativa textual.
+- Commits (1): `feat(m1): mapa gráfico navegable de la familia`
+
+### JEA-06 · Administración de contenido (M7, RF-15, extensibilidad)
+- [ ] Lun 7 · Depende de DOM-03, DOM-04
+- Archivos: `src/app/admin/contenido/`
+- Qué hacer: alta, edición y eliminación de familias, normas, apartados e ítems con validación; bloqueo al eliminar algo ya evaluado.
+- Terminado cuando: se registra una familia de prueba (por ejemplo ISO/IEC 25010) con una norma y sus ítems **solo desde la interfaz**, y aparece en biblioteca, lista y tablero.
+- Commits (3): `feat(admin): familias y normas` · `feat(admin): apartados e ítems` · `test(admin): validaciones y extensibilidad`
+
+### JEA-07 · Contenido: 3-2, 4-1, 5-1-1, 5-1-3
+- [ ] Lun 7
+- Archivos: `content/iso-29110/29110-{3-2,4-1,5-1-1,5-1-3}.json`
+- Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.
+- Commits (4): uno por norma
+
+### JEA-08 · Pruebas E2E de biblioteca y enlaces
+- [ ] Mar 8
+- Archivos: `tests/e2e/biblioteca.spec.ts`, `scripts/verificar-enlaces.ts`
+- Qué probar: índice, búsqueda, mapa, ficha, botón de acceso, tiempo de carga de la ficha. El script revisa los 14 enlaces; los que bloqueen robots se abren a mano y se anota el resultado.
+- Commits (1): `test(e2e): biblioteca, fichas y verificación de enlaces`
+
+### JEA-09 · Requisitos, trazabilidad y presentación
+- [ ] Especificación el Dom 6 · resto Mar 8
+- Archivos: `docs/evidencias/{07-especificacion-requisitos,09-matriz-trazabilidad,13-mantenimiento}.md`, `docs/informe/{introduccion,requisitos}.md`, `docs/presentacion/`
+- Qué hacer:
+  - Especificación de requisitos verificada por el equipo y **validada por el cliente**, con su resultado (IS.2).
+  - Matriz requisito → diseño → código → prueba (IS.3).
+  - Documento de mantenimiento (IS.6).
+  - Introducción y requisitos del informe; plantilla de diapositivas y guion de la demo de 10 minutos.
+- Commits (3): `docs: especificación de requisitos` · `docs: trazabilidad y mantenimiento` · `docs: introducción del informe y presentación`
+
+---
+
+## Saray · Evaluaciones y gestión del proyecto
+
+### SAR-01 · Documentos de inicio (GP.1, IS.1)
+- [ ] Sáb 5 · No depende de código
+- Archivos: `docs/evidencias/{01-enunciado-trabajo,02-plan-proyecto}.md`, `docs/evidencias/03-actas/2026-12-05-inicio.md`
+- Qué hacer: enunciado del trabajo con instrucciones de entrega; plan con tareas (tomar este documento), estimaciones, calendario, recursos, riesgos (plazo corto, 4 integrantes, pausa de Supabase, contenido sin verificar) y control de versiones; acta de arranque donde el equipo revisa el plan.
+- Terminado cuando: las 4 personas lo revisaron y el acta refleja la reunión real.
+- Commits (2): `docs(gp): enunciado y plan del proyecto` · `docs(gp): acta de inicio`
+
+### SAR-02 · Organizaciones o proyectos (RF-05)
+- [ ] Dom 6 · Depende de DOM-02, JEA-01
+- Archivos: `src/app/organizaciones/`, `src/{services,repositories}/organizaciones.ts`
+- Qué hacer: alta, listado, edición y baja con nombre, número de personas y perfil objetivo; aviso si pasa de 25 (ya no es VSE); selector de **organización activa**.
+- Terminado cuando: el consultor solo ve; los datos persisten (RNF-02).
+- Commits (2): `feat(org): registro y listado` · `feat(org): edición, baja y organización activa`
+
+### SAR-03 · Lista de verificación (M4, RF-06, RF-07, RNF-01, RNF-02)
+- [ ] Dom 6 · Depende de DOM-02, JEA-02, DAN-01
+- Archivos: `src/app/evaluaciones/`, `src/{services,repositories}/evaluaciones.ts`
+- Qué hacer:
+  - Crear evaluación para organización activa + norma.
+  - Lista agrupada por proceso, actividad y tarea.
+  - Cuatro opciones por ítem que **guardan al hacer clic**; recalcular y guardar porcentaje y estado con `calcularCumplimiento`.
+- Terminado cuando: desde la ficha se marca un ítem en **2 clics** (Evaluar → opción) y al recargar sigue marcado.
+- Commits (3): `feat(m4): crear evaluación` · `feat(m4): lista por proceso y actividad` · `feat(m4): marcar respuestas y recalcular`
+
+### SAR-04 · Detalle y evidencias (RF-08, RF-12)
+- [ ] Lun 7 · Depende de SAR-03, DOM-04
+- Archivos: `src/app/evaluaciones/`, `src/{services,repositories}/evidencias.ts`
+- Qué hacer: observación, responsable, fecha y acción de mejora; evidencia por enlace (solo `http`/`https`); evidencia por archivo con **URL firmada de subida** (no pasar el archivo por una Server Action); descarga con URL firmada; advertencia de «Cumple» sin evidencia.
+- Terminado cuando: se sube, abre y elimina un archivo; un archivo demasiado grande o de tipo no permitido muestra un mensaje.
+- Commits (3): `feat(m4): observaciones y acción de mejora` · `feat(m4): evidencias por enlace` · `feat(m4): evidencias por archivo`
+
+### SAR-05 · Historial de evaluaciones (RF-14)
+- [ ] Lun 7
+- Qué hacer: cerrar evaluación (queda de solo lectura), crear una nueva copiando respuestas de la anterior, listar por organización y norma con fecha, porcentaje y evaluador.
+- Terminado cuando: hay dos evaluaciones comparables y la cerrada no se puede modificar.
+- Commits (2): `feat(historial): cierre de evaluaciones` · `feat(historial): nueva evaluación desde la anterior`
+
+### SAR-06 · Contenido: 5-1-2 completa y 5-1-4
+- [ ] 5-1-2 Dom 6 (la necesitan las pruebas) · 5-1-4 Lun 7
+- Archivos: `content/iso-29110/29110-{5-1-2,5-1-4}.json`
+- Qué hacer: la 5-1-2 incluye **todas las tareas** de GP e IS, partiendo de la tabla obligatoria del contexto. Obtener el documento desde ISO Publicly Available Standards, redactar con palabras propias y no subir el PDF. Si Claude Code no tiene el documento delante, no debe listar tareas de memoria.
+- Terminado cuando: cada tarea de la norma tiene al menos un ítem con producto esperado y rol, y se cotejó contra el documento.
+- Commits (3): `content: 29110-5-1-2 Gestión del Proyecto` · `content: 29110-5-1-2 Implementación de Software` · `content: ficha y lista 29110-5-1-4`
+
+### SAR-07 · Pruebas E2E del flujo de evaluación
+- [ ] Mar 8
+- Archivos: `tests/e2e/evaluacion.spec.ts`
+- Qué probar: crear organización, evaluar, 4 valores, evidencias, 2 clics, persistencia, cierre, bloqueo para consultor, carga < 2 s, accesibilidad.
+- Commits (1): `test(e2e): flujo de evaluación`
+
+### SAR-08 · Seguimiento, manual de usuario y ensamblaje
+- [ ] Actas y reportes cada día · cierre Mar 8
+- Archivos: `docs/evidencias/{04-reportes-avance,05-solicitudes-cambio,12-guia-usuario}.md`, `docs/manuales/manual-usuario.md`, `docs/informe/`, `docs/entregables/`
+- Qué hacer: reportes de avance con comparación plan vs. real y acciones correctivas (GP.2, GP.3); solicitudes de cambio con estado propuesta → evaluada → aceptada; manual de usuario con capturas (también sirve como guía de usuario, IS.6); unir el informe en APA 7 con una **declaración breve de uso de IA**; armar la carpeta de evidencias en PDF.
+- Terminado cuando: entregables 3, 4 y manual de usuario están en `docs/entregables/`.
+- Commits (4): `docs(gp): reportes y solicitudes de cambio` · `docs: manual de usuario` · `docs: informe técnico ensamblado` · `docs: carpeta de evidencias`
+
+---
+
+## Danny · Cálculo, tablero, reportes y calidad
+
+### DAN-01 · Motor de cálculo (RF-09, RF-10)
+- [ ] Sáb 5 (prioridad 1) · No depende de nada · Desbloquea SAR-03 y DAN-02
+- Archivos: `src/domain/cumplimiento.ts`, `tests/unit/cumplimiento.test.ts`
+- Qué hacer: implementar el contrato de la sección 5, más agregación por proceso y por organización. Escribir las pruebas primero.
+- Casos mínimos: sin respuestas, todo C, todo NC, todo NA, mezcla con NA, solo P, límites 39/40, 79/80, 99/100, 39,5 y 99,6, total cero.
+- Terminado cuando: cobertura 100 % de ese archivo (`npm run test:coverage`).
+- Commits (2): `feat(dominio): cálculo de cumplimiento y estados` · `test(dominio): casos límite del cálculo`
+
+### DAN-02 · Tablero de estado (M5, RF-09, RF-11)
+- [ ] Dom 6 · Depende de DOM-02, DAN-01
+- Archivos: `src/app/tablero/`, `src/{services,repositories}/tablero.ts`
+- Qué hacer: indicadores por organización y por norma con porcentaje y estado, avance por proceso, gráficos con Recharts; los gráficos tienen alternativa en tabla y no dependen solo del color. Normas sin evaluación aparecen como «No iniciado».
+- Terminado cuando: los números coinciden con un cálculo hecho a mano sobre los datos de desarrollo.
+- Commits (3): `feat(m5): resumen por norma y organización` · `feat(m5): avance por proceso` · `feat(m5): gráficos accesibles`
+
+### DAN-03 · Brechas (RF-12)
+- [ ] Dom 6
+- Archivos: `src/domain/brechas.ts`, `src/app/tablero/`
+- Qué hacer: lista de ítems NC y P con norma, proceso, responsable y acción de mejora; filtros; señalar las que no tienen acción.
+- Commits (1): `feat(m5): brechas pendientes con acción de mejora`
+
+### DAN-04 · Comparación del historial (RF-14)
+- [ ] Lun 7 · Depende de SAR-05
+- Qué hacer: gráfico y tabla de la evolución de una norma entre evaluaciones, con la diferencia respecto a la anterior.
+- Commits (1): `feat(historial): comparación del avance en el tiempo`
+
+### DAN-05 · Reportes (M6, RF-13)
+- [ ] Lun 7 · Depende de DAN-02
+- Archivos: `src/app/reportes/`, `src/{services,repositories}/reportes.ts`
+- Qué hacer: PDF y XLSX por evaluación con organización, norma, **fecha, responsable**, porcentaje, estado, respuestas, evidencias y brechas. Leer la documentación de `write-excel-file` instalada (usar `write-excel-file/node`). Evitar fórmulas inyectadas en celdas.
+- Terminado cuando: ambos archivos abren, muestran tildes correctamente y exigen sesión.
+- Commits (2): `feat(m6): reporte en PDF` · `feat(m6): reporte en hoja de cálculo`
+
+### DAN-06 · Contenido: 5-3, 5-4, 5-6-1, 5-6-2
+- [ ] Dom 6 (dos) · Lun 7 (dos)
+- Archivos: `content/iso-29110/29110-{5-3,5-4,5-6-1,5-6-2}.json`
+- Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.
+- Commits (4): uno por norma
+
+### DAN-07 · Pruebas E2E, rendimiento y accesibilidad
+- [ ] Mar 8
+- Archivos: `tests/e2e/{tablero,reportes,calidad}.spec.ts`
+- Qué probar: tablero con datos conocidos, descargas, tiempos < 2 s en ficha y lista (RNF-04), axe en todas las rutas y recorrido con teclado (RNF-07).
+- Commits (2): `test(e2e): tablero y reportes` · `test: rendimiento y accesibilidad`
+
+### DAN-08 · Informe de pruebas, portabilidad y cierre
+- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9
+- Archivos: `docs/evidencias/{10-casos-prueba,11-informe-pruebas,15-acta-aceptacion}.md`, `docs/informe/pruebas.md`, `docs/entregables/`
+- Qué hacer:
+  - Casos y procedimientos de prueba por requisito (IS.5).
+  - Informe con resultados **reales** de Vitest y Playwright, defectos y correcciones (IS.4, IS.5).
+  - Instalar en el equipo propio siguiendo solo el manual técnico y registrar el resultado (RNF-06).
+  - Evaluar una organización de ejemplo y **generar su reporte con el sistema** (entregable 6).
+  - Preparar el acta de aceptación para que la firme el cliente (GP.4).
+- Commits (5): `docs: casos de prueba` · `docs: informe de pruebas` · `docs: prueba de portabilidad` · `docs: reporte de organización de ejemplo` · `docs: acta de aceptación`
+
+---
+
+## Matriz de cobertura (que nada quede fuera)
+
+| Elemento | Tareas |
+|---|---|
+| M1 | JEA-03, JEA-05 |
+| M2 | JEA-04 + contenido (DOM-07, JEA-07, SAR-06, DAN-06) |
+| M3 | JEA-04, JEA-08 |
+| M4 | SAR-03, SAR-04 |
+| M5 | DAN-02, DAN-03 |
+| M6 | DAN-05 |
+| M7 | DOM-05, JEA-06 |
+| RF-01 | JEA-03 |
+| RF-02 | JEA-04, DOM-07, JEA-07, SAR-06, DAN-06 |
+| RF-03 | JEA-05 |
+| RF-04 | JEA-04 |
+| RF-05 | SAR-02 |
+| RF-06 | SAR-03 |
+| RF-07 | SAR-03 |
+| RF-08 | SAR-04, DOM-04 |
+| RF-09 | DAN-01, DAN-02 |
+| RF-10 | DAN-01 |
+| RF-11 | DAN-02 |
+| RF-12 | SAR-04, DAN-03 |
+| RF-13 | DAN-05 |
+| RF-14 | SAR-05, DAN-04 |
+| RF-15 | DOM-05, JEA-06 |
+| RNF-01 | SAR-03, SAR-07 |
+| RNF-02 | DOM-02, SAR-03, SAR-07 |
+| RNF-03 | DOM-03, DOM-04, DOM-08 |
+| RNF-04 | JEA-04, JEA-08, SAR-07, DAN-07 |
+| RNF-05 | DOM-01, DOM-09, definición de terminado |
+| RNF-06 | DOM-09, DAN-08 |
+| RNF-07 | JEA-01, DAN-07 |
+| Extensibilidad sin código | DOM-02, JEA-02, JEA-06 |
+| Derechos de autor | JEA-04, JEA-08, contenido |
+| Tres capas y pruebas automatizadas | DOM-01, DAN-01 y las E2E de cada persona |
+| GP.1 enunciado y plan | SAR-01 |
+| GP.2 avances, actas, respaldo | SAR-08, DOM-09 |
+| GP.3 correcciones y cambios | SAR-08 |
+| GP.4 aceptación | DAN-08 |
+| IS.1 revisión del plan | SAR-01 |
+| IS.2 requisitos validados | JEA-09 |
+| IS.3 diseño y trazabilidad | DOM-09, JEA-09 |
+| IS.4 pruebas unitarias | DAN-01, JEA-02, DAN-08 |
+| IS.5 integración e informe | DOM-04, DAN-07, DAN-08 |
+| IS.6 configuración y guías | DOM-09, SAR-08, JEA-09 |
+| Entregable 1 repositorio | Todos |
+| Entregable 2 despliegue y usuario | DOM-06 |
+| Entregable 3 informe técnico | JEA-09, DOM-09, DAN-08, SAR-08 |
+| Entregable 4 evidencias | SAR-01, SAR-08 y quien produce cada documento |
+| Entregable 5 manuales | SAR-08, DOM-09 |
+| Entregable 6 reporte de ejemplo | DAN-08 |
+| Entregable 7 presentación | JEA-09 y todos |
+
+## Exposición (10 minutos)
+
+| Persona | Tramo (2,5 min) |
+|---|---|
+| Doménica | Arquitectura, seguridad, roles y despliegue |
+| Jeancarlo | Biblioteca, fichas, acceso y registro de otra familia |
+| Saray | Gestión con el Perfil Básico y demo de la lista de verificación |
+| Danny | Cálculo, tablero, brechas, reportes y pruebas |
