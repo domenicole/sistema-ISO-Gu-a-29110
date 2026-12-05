@@ -1,0 +1,8 @@
+# Excluido del grafo de conocimiento (graphify)
+.claude/
+supabase/config.jsonc
+package-lock.json
+skills-lock.json
+coverage/
+playwright-report/
+test-results/
