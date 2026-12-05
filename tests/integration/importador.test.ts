@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Database } from "@/lib/supabase/database.types";
 import { importarContenido } from "../../scripts/importador";
@@ -16,7 +16,8 @@ const familia = { codigo: "PRUEBA-IMPORTADOR", nombre: "Familia de prueba", desc
 const ORGANIZACION_SEED = "50000000-0000-4000-a000-000000000001";
 
 describe.skipIf(!hayLocal)("importador de contenido (Supabase local)", () => {
-  const cliente = createClient<Database>(url, secreta, { auth: { persistSession: false } });
+  // Se crea en beforeAll: el cuerpo del describe corre aunque se omita, y en el CI no hay clave.
+  let cliente: SupabaseClient<Database>;
 
   async function contar() {
     const { data: norma } = await cliente
@@ -40,7 +41,10 @@ describe.skipIf(!hayLocal)("importador de contenido (Supabase local)", () => {
     await cliente.from("familias").delete().eq("codigo", familia.codigo);
   }
 
-  beforeAll(limpiar);
+  beforeAll(async () => {
+    cliente = createClient<Database>(url, secreta, { auth: { persistSession: false } });
+    await limpiar();
+  });
   afterAll(limpiar);
 
   it("importar dos veces no duplica y actualiza los textos", async () => {
