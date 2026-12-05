@@ -70,7 +70,7 @@ ESLint hace cumplir estas reglas (`eslint.config.mjs`):
 | Ruta | Dueño |
 |---|---|
 | `supabase/`, `src/lib/supabase/`, `src/proxy.ts` | Doménica |
-| `src/app/login`, `src/app/admin/usuarios` | Doménica |
+| `src/app/{login,sin-permiso}`, `src/app/admin/usuarios`, `src/components/sesion/` | Doménica |
 | `src/services/{auth,usuarios}.ts`, `src/repositories/usuarios.ts` | Doménica |
 | `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/ui/` | Jeancarlo |
 | `src/app/{biblioteca,normas}`, `src/app/admin/contenido` | Jeancarlo |
@@ -240,7 +240,10 @@ Todas las rutas exigen sesión excepto `/login`. No hay registro público: las c
 export type Rol = "administrador" | "evaluador" | "consultor";
 export interface UsuarioSesion { id: string; nombre: string; correo: string; rol: Rol }
 export function getUsuarioActual(): Promise<UsuarioSesion | null>;
-export function requireRol(...roles: Rol[]): Promise<UsuarioSesion>; // redirige o lanza error
+export function requireRol(...roles: Rol[]): Promise<UsuarioSesion>; // sin roles: cualquiera con sesión
+// Redirige a /login (sin sesión o cuenta desactivada) o a /sin-permiso (rol no permitido).
+// Llámalo en CADA página y Server Action protegida; src/proxy.ts solo comprueba que haya sesión.
+// Cierre de sesión: <BotonSalir /> de src/components/sesion/boton-salir.tsx
 
 // src/services/contenido.ts (Jeancarlo, JEA-02)
 export function listarFamilias(): Promise<Familia[]>;
