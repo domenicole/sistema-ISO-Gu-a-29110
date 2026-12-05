@@ -148,7 +148,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(ui): estructura y navegación principal` · `feat(ui): componentes base accesibles`
 
 ### JEA-02 · Esquema de contenido, servicio e importador
-- [ ] Sáb 5 (esquema primero) · Importador depende de DOM-02
+- [x] Sáb 5 (esquema primero) · Importador depende de DOM-02
 - Archivos: `src/domain/contenido.ts`, `scripts/importar-contenido.ts`, `src/{services,repositories}/contenido.ts`, `tests/unit/contenido.test.ts`, `content/iso-29110/familia.json`
 - Qué hacer:
   - Esquema Zod del formato de la sección 9.
