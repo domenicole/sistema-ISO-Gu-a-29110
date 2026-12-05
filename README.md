@@ -51,7 +51,7 @@ Sin graphify instalado, Claude Code mostrará avisos de *hook*. La carpeta `grap
 |---|---|---|
 | `graphify` | `.claude/skills/` | Preguntas sobre el código |
 | `vercel-react-best-practices` | `.claude/skills/` (versión fijada en `skills-lock.json`) | Al escribir React y Next.js |
-| `/simplify` | Integrada en Claude Code | Antes de cada pull request |
+| `/simplify` | Integrada en Claude Code | Antes de cada commit |
 
 ## Comandos
 
