@@ -16,9 +16,11 @@ test.describe("sin sesión", () => {
 });
 
 // Con sesión: necesita Supabase LOCAL con los datos de desarrollo (igual que auth.spec.ts).
+// La URL sola no basta: el CI la define como valor ficticio sin levantar Supabase.
 test.describe("con sesión", () => {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-  test.skip(!url.startsWith("http://127.0.0.1"), "Requiere Supabase local");
+  const secreta = process.env.SUPABASE_SECRET_KEY ?? "";
+  test.skip(!url.startsWith("http://127.0.0.1") || !secreta, "Requiere Supabase local");
 
   async function entrar(page: Page, correo: string) {
     await page.goto("/login");
