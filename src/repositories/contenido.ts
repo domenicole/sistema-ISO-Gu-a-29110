@@ -38,6 +38,18 @@ export async function listarNormas(familiaId?: string) {
   return data;
 }
 
+/** Todas las normas con apartados e ítems (buscador de la biblioteca). */
+export async function listarNormasConApartados() {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("normas")
+    .select(`${COLUMNAS_NORMA}, ${COLUMNAS_APARTADOS}`)
+    .order("orden")
+    .order("codigo");
+  if (error) fallo("leer las normas con sus ítems", error);
+  return data;
+}
+
 export async function buscarNormaPorSlug(slug: string) {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase
