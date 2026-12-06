@@ -10,6 +10,7 @@ import {
 import * as contenido from "@/repositories/contenido";
 
 type FilaNorma = Awaited<ReturnType<typeof contenido.listarNormas>>[number];
+type FilaNormaConApartados = Awaited<ReturnType<typeof contenido.listarNormasConApartados>>[number];
 
 function aNorma(fila: FilaNorma): Norma {
   return {
@@ -34,22 +35,7 @@ function aNorma(fila: FilaNorma): Norma {
   };
 }
 
-/** Familias registradas (29110 y las que se agreguen desde administración). */
-export async function listarFamilias(): Promise<Familia[]> {
-  return contenido.listarFamilias();
-}
-
-/** Normas ordenadas por `orden`; con `familiaId`, solo las de esa familia. */
-export async function listarNormas(familiaId?: string): Promise<Norma[]> {
-  return (await contenido.listarNormas(familiaId)).map(aNorma);
-}
-
-/** Norma con sus apartados e ítems ordenados, o null si el slug no existe. */
-export async function obtenerNorma(slug: string): Promise<NormaConApartados | null> {
-  const fila = await contenido.buscarNormaPorSlug(slug);
-  if (!fila) return null;
-
-  const { apartados, ...norma } = fila;
+function aNormaConApartados({ apartados, ...norma }: FilaNormaConApartados): NormaConApartados {
   return {
     ...aNorma(norma),
     apartados: apartados
@@ -65,4 +51,25 @@ export async function obtenerNorma(slug: string): Promise<NormaConApartados | nu
       }))
       .sort(porOrden),
   };
+}
+
+/** Familias registradas (29110 y las que se agreguen desde administración). */
+export async function listarFamilias(): Promise<Familia[]> {
+  return contenido.listarFamilias();
+}
+
+/** Normas ordenadas por `orden`; con `familiaId`, solo las de esa familia. */
+export async function listarNormas(familiaId?: string): Promise<Norma[]> {
+  return (await contenido.listarNormas(familiaId)).map(aNorma);
+}
+
+/** Todas las normas con apartados e ítems ordenados (buscador de la biblioteca). */
+export async function listarNormasConApartados(): Promise<NormaConApartados[]> {
+  return (await contenido.listarNormasConApartados()).map(aNormaConApartados);
+}
+
+/** Norma con sus apartados e ítems ordenados, o null si el slug no existe. */
+export async function obtenerNorma(slug: string): Promise<NormaConApartados | null> {
+  const fila = await contenido.buscarNormaPorSlug(slug);
+  return fila ? aNormaConApartados(fila) : null;
 }

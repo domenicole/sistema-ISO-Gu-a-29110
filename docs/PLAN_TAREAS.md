@@ -159,7 +159,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(content): esquema y validación de normas` · `feat(content): importador y servicio de contenido`
 
 ### JEA-03 · Biblioteca: índice y buscador (M1, RF-01)
-- [ ] Dom 6
+- [ ] Dom 6 · Código listo; falta comprobar las 14 partes cuando estén todos los JSON (DOM-07, SAR-06, DAN-06)
 - Archivos: `src/app/biblioteca/`
 - Qué hacer: índice agrupado por tipo, navegación por capítulos (anterior y siguiente), buscador por palabra clave en título, propósito, introducción e ítems; sin distinguir tildes ni mayúsculas.
 - Terminado cuando: aparecen las 14 partes en los 4 grupos y la búsqueda sin resultados lo indica.
