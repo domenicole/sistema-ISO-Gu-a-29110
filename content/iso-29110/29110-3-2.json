@@ -1,0 +1,168 @@
+{
+  "codigo": "ISO/IEC 29110-3-2",
+  "slug": "29110-3-2",
+  "titulo": "Esquema de certificación de conformidad",
+  "edicion": "2018 + Amd 1:2025",
+  "tipo": "Evaluación y certificación",
+  "proposito": "Fijar las reglas con que un organismo de certificación de tercera parte certifica que una VSE aplica los procesos de un perfil especificado en ISO/IEC 29110-4-m, y dar a los clientes de esa VSE confianza sobre cómo se otorgó el certificado.",
+  "introduccion": "La parte 3-2 de la familia ISO/IEC 29110 es el esquema con el que una tercera parte certifica que una entidad muy pequeña (VSE, hasta 25 personas) aplica los procesos de ingeniería de un perfil especificado en ISO/IEC 29110-4-m, como el Perfil Básico de la parte 4-1. Se apoya en el vocabulario de ISO/IEC 17000 y en ISO/IEC 17065:2012, que regula a los organismos que certifican productos, procesos y servicios. Su uso principal es servir de criterio para acreditar, o evaluar entre pares, a los organismos que quieran emitir estos certificados, aunque también sirve a cualquiera que participe en la evaluación de una VSE.\n\nSe trata de una certificación de procesos: no certifica un sistema de gestión ni un producto, y no garantiza que el software que entrega la VSE sea adecuado para su uso. El documento fija requisitos de imparcialidad, de estructura y de competencia del personal y de los auditores, y recorre todo el ciclo: solicitud, revisión de la solicitud, plan y auditoría (presencial o remota), tratamiento de no conformidades, decisión, documentación, directorio de VSE certificadas, vigilancia, cambios, suspensión o retiro, registros, quejas y apelaciones. Cada VSE decide cómo organiza sus propios procesos, y el organismo debe tener en cuenta su cultura y sus prácticas.\n\nPara una VSE, conocer esta parte sirve para preparar la auditoría: saber qué pedirá el organismo, qué evidencias reunir y cómo se mantiene el certificado. La edición vigente es la primera, de abril de 2018, que ISO revisó y confirmó en 2024. La enmienda 1, publicada en septiembre de 2025, elimina el requisito de recertificación cada tres años. La norma es de pago en los catálogos de ISO e IEC.",
+  "audiencia": "Organismos de certificación y de acreditación, auditores, VSE que preparan su certificación y los clientes de esas VSE.",
+  "perfiles": [],
+  "contenidoPrincipal": [
+    "Requisitos generales e imparcialidad del organismo de certificación (cap. 5)",
+    "Requisitos estructurales y de recursos: competencia del personal que decide y de los auditores de procesos de ingeniería (cap. 6 y 7)",
+    "Proceso de certificación: solicitud, revisión, evaluación y auditoría, no conformidades, decisión y documentación (8.2 a 8.7)",
+    "Directorio de VSE certificadas, vigilancia y cambios que afectan la certificación (8.8 a 8.10)",
+    "Terminación, reducción, suspensión o retiro; registros; quejas y apelaciones (8.11 a 8.13)",
+    "Requisitos del sistema de gestión del organismo (cap. 9) y consideraciones sobre el programa de auditoría (anexo A)",
+    "Enmienda 1:2025: elimina el requisito de recertificación cada tres años"
+  ],
+  "normasVinculadas": [
+    "29110-2-1",
+    "29110-4-1"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 3-2: Conformity certification scheme (ISO/IEC Standard No. 29110-3-2:2018). ISO.",
+      "url": "https://www.iso.org/standard/62732.html"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2025). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 3-2: Conformity certification scheme — Amendment 1: Removal of requirement for 3-year recertification (ISO/IEC Standard No. 29110-3-2:2018/Amd 1:2025). ISO.",
+      "url": "https://www.iso.org/standard/91116.html"
+    },
+    {
+      "cita": "International Electrotechnical Commission. (2018). ISO/IEC 29110-3-2:2018 [Ficha de catálogo: edición 1.0, 22 páginas]. IEC Webstore.",
+      "url": "https://webstore.iec.ch/publication/63070"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). ISO/IEC 29110-3-2:2018 [Vista previa oficial: índice, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-3-2%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/62732.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 5,
+  "apartados": [
+    {
+      "codigo": "CE.1",
+      "nombre": "Preparación de la solicitud",
+      "proceso": "Certificación de la VSE",
+      "actividad": "Solicitud y revisión (8.2, 8.3)",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "CE.1.1",
+          "enunciado": "La VSE identificó el perfil especificado en ISO/IEC 29110-4-m contra el que pedirá la certificación y delimitó el alcance (proyectos y sedes incluidos).",
+          "productoEsperado": "Alcance de la certificación documentado",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 1
+        },
+        {
+          "codigo": "CE.1.2",
+          "enunciado": "La VSE eligió un organismo de certificación que opera según ISO/IEC 29110-3-2 e ISO/IEC 17065 y le presentó la solicitud con la información que pide.",
+          "productoEsperado": "Solicitud de certificación presentada",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 2
+        },
+        {
+          "codigo": "CE.1.3",
+          "enunciado": "La dirección y el equipo saben que se certifican procesos, no el producto ni un sistema de gestión, y lo comunican así a sus clientes.",
+          "productoEsperado": "Mensaje acordado sobre el alcance del certificado",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "CE.2",
+      "nombre": "Evaluación y auditoría",
+      "proceso": "Certificación de la VSE",
+      "actividad": "Evaluación (8.4)",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "CE.2.1",
+          "enunciado": "La VSE acordó con el organismo el plan de auditoría (fechas, equipo auditor, modalidad presencial o remota) y facilitó la información requerida.",
+          "productoEsperado": "Plan de auditoría acordado",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 1
+        },
+        {
+          "codigo": "CE.2.2",
+          "enunciado": "La VSE tiene listas, por proyecto, las evidencias que muestran que aplica los procesos del perfil para la auditoría inicial.",
+          "productoEsperado": "Evidencias organizadas por proceso y proyecto",
+          "rolResponsable": "GP, ET",
+          "orden": 2
+        },
+        {
+          "codigo": "CE.2.3",
+          "enunciado": "Las no conformidades que señala la auditoría se registran y se atienden con correcciones y acciones correctivas dentro del plazo acordado con el organismo.",
+          "productoEsperado": "Registro de no conformidades y acciones correctivas",
+          "rolResponsable": "GP, ET",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "CE.3",
+      "nombre": "Decisión y mantenimiento del certificado",
+      "proceso": "Certificación de la VSE",
+      "actividad": "Decisión, vigilancia y cambios (8.6 a 8.11)",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "CE.3.1",
+          "enunciado": "La VSE conserva el documento de certificación, conoce su alcance y comprobó cómo figura en el directorio de VSE certificadas.",
+          "productoEsperado": "Certificado vigente y alcance publicado",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 1
+        },
+        {
+          "codigo": "CE.3.2",
+          "enunciado": "Las auditorías de vigilancia acordadas con el organismo están en el calendario de la VSE.",
+          "productoEsperado": "Calendario de vigilancia",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 2
+        },
+        {
+          "codigo": "CE.3.3",
+          "enunciado": "La VSE informa al organismo de los cambios que afectan la certificación, como cambios de alcance, de procesos o de personal clave.",
+          "productoEsperado": "Comunicación de cambios al organismo",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 3
+        },
+        {
+          "codigo": "CE.3.4",
+          "enunciado": "La VSE conoce las causas de reducción, suspensión o retiro del certificado y el efecto de la enmienda 1:2025, que elimina la recertificación cada tres años.",
+          "productoEsperado": "Condiciones de vigencia del certificado documentadas",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "codigo": "CE.4",
+      "nombre": "Registros, quejas y apelaciones",
+      "proceso": "Certificación de la VSE",
+      "actividad": "Registros, quejas y apelaciones (8.12, 8.13)",
+      "orden": 4,
+      "items": [
+        {
+          "codigo": "CE.4.1",
+          "enunciado": "La VSE conserva de forma ordenada y accesible los registros de su certificación mientras esta siga vigente.",
+          "productoEsperado": "Expediente de certificación",
+          "rolResponsable": "GP",
+          "orden": 1
+        },
+        {
+          "codigo": "CE.4.2",
+          "enunciado": "La VSE conoce el procedimiento del organismo para presentar quejas y apelar sus decisiones.",
+          "productoEsperado": "Procedimiento de quejas y apelaciones identificado",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 2
+        }
+      ]
+    }
+  ]
+}
