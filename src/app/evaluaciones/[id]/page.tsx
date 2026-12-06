@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListaVerificacion } from "@/components/evaluaciones/lista-verificacion";
+import { cumpleSinEvidencia } from "@/domain/evaluaciones";
 import { Badge } from "@/components/ui/badge";
 import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
@@ -29,7 +30,8 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
   const { norma, organizacion } = evaluacion;
   const editable = !evaluacion.cerrada && (usuario.rol === "administrador" || usuario.rol === "evaluador");
   const totalItems = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
-  const respondidos = Object.keys(evaluacion.respuestas).length;
+  const respuestas = Object.values(evaluacion.respuestas);
+  const sinEvidencia = respuestas.filter(cumpleSinEvidencia).length;
 
   return (
     <>
@@ -65,8 +67,11 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
             <Badge tono="info">{evaluacion.estado}</Badge>
             {evaluacion.cerrada ? <Badge tono="neutral">Cerrada</Badge> : null}
             <Badge tono="neutral">
-              {respondidos} de {totalItems} ítems respondidos
+              {respuestas.length} de {totalItems} ítems respondidos
             </Badge>
+            {sinEvidencia > 0 ? (
+              <Badge tono="advertencia">{sinEvidencia} «Cumple» sin evidencia</Badge>
+            ) : null}
           </>
         }
       />

@@ -3,7 +3,7 @@
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 const COLUMNAS =
-  "id, fecha, porcentaje, estado, cerrada, organizaciones(id, nombre), normas(slug), usuarios(nombre), respuestas(id, item_id, valor, observacion, responsable, fecha, accion_mejora)";
+  "id, fecha, porcentaje, estado, cerrada, organizaciones(id, nombre), normas(slug), usuarios(nombre), respuestas(id, item_id, valor, observacion, responsable, fecha, accion_mejora, evidencias(id, tipo, ruta, descripcion, creado_en))";
 
 export interface DetalleRespuesta {
   observacion: string;

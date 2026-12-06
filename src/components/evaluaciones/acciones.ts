@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { guardarDetalle, responderItem } from "@/services/evaluaciones";
+import { agregarEnlace, eliminarEvidencia } from "@/services/evidencias";
 
 export interface EstadoDetalle {
   error?: string;
@@ -31,4 +32,22 @@ export async function accionGuardarDetalle(_previo: EstadoDetalle, datos: FormDa
   if (error) return { error };
   refresh();
   return { guardado: true };
+}
+
+export async function accionAgregarEnlace(_previo: EstadoDetalle, datos: FormData): Promise<EstadoDetalle> {
+  const error = await agregarEnlace({
+    respuestaId: datos.get("respuestaId"),
+    url: datos.get("url") ?? "",
+    descripcion: datos.get("descripcion") ?? "",
+  });
+  if (error) return { error };
+  refresh();
+  return { guardado: true };
+}
+
+export async function accionEliminarEvidencia(_previo: EstadoDetalle, datos: FormData): Promise<EstadoDetalle> {
+  const error = await eliminarEvidencia(datos.get("id"));
+  if (error) return { error };
+  refresh();
+  return {};
 }

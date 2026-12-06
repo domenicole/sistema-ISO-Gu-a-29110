@@ -2,9 +2,10 @@ import { Badge, type TonoBadge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { formatearFecha } from "@/components/ui/formato";
 import type { Apartado } from "@/domain/contenido";
-import { agruparPorProceso, ETIQUETA_VALOR, type ValorRespuesta } from "@/domain/evaluaciones";
+import { agruparPorProceso, cumpleSinEvidencia, ETIQUETA_VALOR, type ValorRespuesta } from "@/domain/evaluaciones";
 import type { Respuesta } from "@/services/evaluaciones";
 import { DetalleRespuesta } from "./detalle-respuesta";
+import { EvidenciasRespuesta } from "./evidencias-respuesta";
 import { OpcionesRespuesta } from "./opciones-respuesta";
 
 const TONO_VALOR: Record<ValorRespuesta, TonoBadge> = { C: "exito", P: "advertencia", NC: "peligro", NA: "neutral" };
@@ -91,17 +92,23 @@ export function ListaVerificacion({
                           )}
                         </p>
                       )}
+                      {respuesta && cumpleSinEvidencia(respuesta) ? (
+                        <p>
+                          <Badge tono="advertencia">«Cumple» sin evidencia</Badge>
+                        </p>
+                      ) : null}
                       {respuesta ? (
                         <details className="rounded border border-border p-3">
                           <summary className="cursor-pointer text-label-lg text-corporate">
-                            Detalle de {item.codigo}
+                            Detalle y evidencias de {item.codigo} ({respuesta.evidencias.length})
                           </summary>
-                          <div className="mt-4">
+                          <div className="mt-4 flex flex-col gap-6">
                             {editable ? (
                               <DetalleRespuesta respuesta={respuesta} />
                             ) : (
                               <ResumenDetalle respuesta={respuesta} />
                             )}
+                            <EvidenciasRespuesta respuesta={respuesta} editable={editable} />
                           </div>
                         </details>
                       ) : null}

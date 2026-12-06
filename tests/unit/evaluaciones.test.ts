@@ -134,6 +134,10 @@ describe("obtenerEvaluacion", () => {
           responsable: "Ana",
           fecha: null,
           accion_mejora: "Completar",
+          evidencias: [
+            { id: "ev2", tipo: "archivo", ruta: "e/acta.pdf", descripcion: "", creado_en: "2026-12-06T12:00:00Z" },
+            { id: "ev1", tipo: "enlace", ruta: "https://example.com", descripcion: "Plan", creado_en: "2026-12-06T10:00:00Z" },
+          ],
         },
       ],
     });
@@ -142,7 +146,19 @@ describe("obtenerEvaluacion", () => {
       organizacion: { id: "o1", nombre: "Equipo Ágil" },
       norma: { slug: "29110-5-1-2" },
       evaluador: "Eva",
-      respuestas: { [ITEM]: { id: "r1", valor: "P", responsable: "Ana", fecha: null, accionMejora: "Completar" } },
+      respuestas: {
+        [ITEM]: {
+          id: "r1",
+          valor: "P",
+          responsable: "Ana",
+          fecha: null,
+          accionMejora: "Completar",
+          evidencias: [
+            { id: "ev1", tipo: "enlace", ruta: "https://example.com", descripcion: "Plan" },
+            { id: "ev2", tipo: "archivo", ruta: "e/acta.pdf", descripcion: "" },
+          ],
+        },
+      },
     });
     expect(obtenerNorma).toHaveBeenCalledWith("29110-5-1-2");
   });

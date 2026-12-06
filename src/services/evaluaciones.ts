@@ -7,6 +7,7 @@ import { VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
 import { obtenerNorma } from "@/services/contenido";
+import type { Evidencia } from "@/services/evidencias";
 import { obtenerOrganizacion, organizacionActiva } from "@/services/organizaciones";
 
 export interface Evaluacion {
@@ -31,6 +32,8 @@ export interface Respuesta {
   responsable: string;
   fecha: string | null;
   accionMejora: string;
+  /** En el orden en que se agregaron. */
+  evidencias: Evidencia[];
 }
 
 /** A dónde lleva «Evaluar»: a la evaluación, o falta elegir organización o la norma no existe. */
@@ -113,6 +116,9 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
           responsable: r.responsable,
           fecha: r.fecha,
           accionMejora: r.accion_mejora,
+          evidencias: r.evidencias
+            .toSorted((a, b) => a.creado_en.localeCompare(b.creado_en))
+            .map(({ id, tipo, ruta, descripcion }) => ({ id, tipo: tipo as Evidencia["tipo"], ruta, descripcion })),
         },
       ]),
     ),
