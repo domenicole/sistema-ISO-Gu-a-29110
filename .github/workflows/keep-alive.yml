@@ -1,0 +1,25 @@
+name: Mantener Supabase activo
+
+# Supabase pausa los proyectos gratuitos con poca actividad durante 7 días (DOM-06).
+# Necesita dos secretos del repositorio: SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY.
+on:
+  schedule:
+    - cron: "23 13 * * *" # a diario, 08:23 en Ecuador
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar la base
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        # Falla si faltan los secretos, si el proyecto está pausado o si la base no responde.
+        run: |
+          curl --fail-with-body --silent --show-error --retry 3 \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/rest/v1/rpc/latido"
