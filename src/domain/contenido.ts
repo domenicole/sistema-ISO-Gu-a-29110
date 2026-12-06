@@ -12,7 +12,7 @@ export const MINIMO_ITEMS = 5;
 
 const texto = z.string().trim().min(1, "No puede estar vacío");
 const enlace = z.string().regex(/^https?:\/\/\S+$/i, "Debe ser un enlace http(s)");
-const orden = z.number().int("Debe ser un número entero").min(0);
+const orden = z.number("Debe ser un número entero").int("Debe ser un número entero").min(0);
 
 export const esquemaFuente = z.strictObject({
   cita: texto,
@@ -27,14 +27,21 @@ export const esquemaItem = z.strictObject({
   orden,
 });
 
-export const esquemaApartado = z.strictObject({
+/** Datos propios de un apartado, sin sus ítems (formulario de administración). */
+export const camposApartado = z.strictObject({
   codigo: texto,
   nombre: texto,
   proceso: z.string().default(""),
   actividad: z.string().default(""),
   orden,
-  items: z.array(esquemaItem),
 });
+
+export const esquemaApartado = camposApartado.extend({ items: z.array(esquemaItem) });
+
+/** Total de ítems de una norma (sumando sus apartados). */
+export function contarItems(norma: { apartados: { items: unknown[] }[] }): number {
+  return norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
+}
 
 /** Valores que aparecen más de una vez (la base exige códigos únicos). */
 export function repetidos(codigos: string[]): string[] {
@@ -44,29 +51,31 @@ export function repetidos(codigos: string[]): string[] {
   return [...dobles];
 }
 
-export const esquemaNorma = z
-  .strictObject({
-    codigo: texto,
-    slug: z.string().regex(PATRON_SLUG, "Solo minúsculas, números y guiones, p. ej. 29110-5-1-2"),
-    titulo: texto,
-    edicion: texto,
-    tipo: texto,
-    proposito: texto,
-    introduccion: texto,
-    audiencia: texto,
-    perfiles: z.array(texto),
-    contenidoPrincipal: z.array(texto).min(1, "Indica al menos un elemento"),
-    normasVinculadas: z.array(z.string().regex(PATRON_SLUG, "Debe ser el slug de otra norma")),
-    fuentes: z.array(esquemaFuente).min(1, "Cita al menos una fuente"),
-    // null mientras el enlace no se haya verificado: la ficha lo muestra como pendiente.
-    enlaceOficial: enlace.nullable(),
-    tipoAcceso: z.enum(["gratuito", "pago", "institucional"]).nullable(),
-    enlaceVerificadoEl: z.iso.date("Fecha en formato AAAA-MM-DD").nullable(),
-    orden,
-    apartados: z.array(esquemaApartado).min(1, "Indica al menos un apartado"),
-  })
+/** Datos propios de una norma, sin sus apartados (formulario de administración). */
+export const camposNorma = z.strictObject({
+  codigo: texto,
+  slug: z.string().regex(PATRON_SLUG, "Solo minúsculas, números y guiones, p. ej. 29110-5-1-2"),
+  titulo: texto,
+  edicion: texto,
+  tipo: texto,
+  proposito: texto,
+  introduccion: texto,
+  audiencia: texto,
+  perfiles: z.array(texto),
+  contenidoPrincipal: z.array(texto).min(1, "Indica al menos un elemento"),
+  normasVinculadas: z.array(z.string().regex(PATRON_SLUG, "Debe ser el slug de otra norma")),
+  fuentes: z.array(esquemaFuente).min(1, "Cita al menos una fuente"),
+  // null mientras el enlace no se haya verificado: la ficha lo muestra como pendiente.
+  enlaceOficial: enlace.nullable(),
+  tipoAcceso: z.enum(["gratuito", "pago", "institucional"]).nullable(),
+  enlaceVerificadoEl: z.iso.date("Fecha en formato AAAA-MM-DD").nullable(),
+  orden,
+});
+
+export const esquemaNorma = camposNorma
+  .extend({ apartados: z.array(esquemaApartado).min(1, "Indica al menos un apartado") })
   .superRefine((norma, ctx) => {
-    const total = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
+    const total = contarItems(norma);
     if (total < MINIMO_ITEMS) {
       ctx.addIssue({
         code: "custom",

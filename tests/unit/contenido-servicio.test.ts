@@ -7,6 +7,8 @@ vi.mock("@/repositories/contenido", () => ({
   listarNormas: vi.fn(),
   buscarNormaPorSlug: vi.fn(),
 }));
+// La lectura no exige rol; la administración sí, y se prueba en admin-contenido.test.ts.
+vi.mock("@/services/auth", () => ({ requireRol: vi.fn() }));
 
 const fila = {
   id: "n1",
