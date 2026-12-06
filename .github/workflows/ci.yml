@@ -11,9 +11,6 @@ jobs:
     timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      # Valores ficticios para compilar; se reemplazan al levantar Supabase en CI.
-      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: clave-ficticia-ci
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -23,6 +20,19 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      # Base local desechable (migraciones + supabase/seed.sql) para las pruebas de
+      # integración y E2E. Sus claves son las de desarrollo: no tocan la nube.
+      - name: Levantar Supabase
+        run: |
+          npx supabase start -x studio,imgproxy,mailpit,postgres-meta,edge-runtime,logflare,vector,supavisor,realtime
+          eval "$(npx supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|SECRET_KEY)=')"
+          # Con otra URL o sin claves las pruebas se omitirían y el CI pasaría sin probar nada.
+          [[ $API_URL == http://127.0.0.1* && -n $PUBLISHABLE_KEY && -n $SECRET_KEY ]]
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
+          } >> "$GITHUB_ENV"
       - run: npm run test:coverage
       - run: npm run build
       - run: npx playwright install --with-deps chromium
