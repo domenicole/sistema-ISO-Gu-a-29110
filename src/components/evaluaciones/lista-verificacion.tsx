@@ -1,15 +1,39 @@
 import { Badge, type TonoBadge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { formatearFecha } from "@/components/ui/formato";
 import type { Apartado } from "@/domain/contenido";
 import { agruparPorProceso, ETIQUETA_VALOR, type ValorRespuesta } from "@/domain/evaluaciones";
+import type { Respuesta } from "@/services/evaluaciones";
+import { DetalleRespuesta } from "./detalle-respuesta";
 import { OpcionesRespuesta } from "./opciones-respuesta";
 
 const TONO_VALOR: Record<ValorRespuesta, TonoBadge> = { C: "exito", P: "advertencia", NC: "peligro", NA: "neutral" };
 
+/** Lo registrado en una respuesta, de solo lectura. */
+function ResumenDetalle({ respuesta }: { respuesta: Respuesta }) {
+  const datos = [
+    ["Responsable", respuesta.responsable],
+    ["Fecha", respuesta.fecha ? formatearFecha(respuesta.fecha) : ""],
+    ["Observación", respuesta.observacion],
+    ["Acción de mejora", respuesta.accionMejora],
+  ];
+  return (
+    <dl className="grid gap-3 sm:grid-cols-2">
+      {datos.map(([termino, valor]) => (
+        <div key={termino} className="flex flex-col gap-1">
+          <dt className="text-label-md text-secondary-text">{termino}</dt>
+          <dd className="text-body-md whitespace-pre-line text-on-surface">{valor || "—"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /**
  * Lista de verificación de una norma (RF-06): proceso → actividad (apartado) → tarea (ítem).
  * Los encabezados forman la jerarquía h2 › h3 para recorrerla con lector de pantalla.
- * Si es `editable`, cada ítem muestra sus cuatro opciones; si no, solo la respuesta.
+ * Si es `editable`, cada ítem muestra sus cuatro opciones y, ya respondido, su detalle;
+ * si no, solo la respuesta y lo registrado.
  */
 export function ListaVerificacion({
   evaluacionId,
@@ -19,7 +43,7 @@ export function ListaVerificacion({
 }: {
   evaluacionId: string;
   apartados: Apartado[];
-  respuestas: Record<string, ValorRespuesta>;
+  respuestas: Record<string, Respuesta>;
   editable: boolean;
 }) {
   return (
@@ -36,7 +60,8 @@ export function ListaVerificacion({
             >
               <ol className="flex flex-col divide-y divide-border">
                 {apartado.items.map((item) => {
-                  const valor = respuestas[item.id];
+                  const respuesta = respuestas[item.id];
+                  const valor = respuesta?.valor;
                   return (
                     <li key={item.id} className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0">
                       <div className="flex flex-col gap-1">
@@ -66,6 +91,20 @@ export function ListaVerificacion({
                           )}
                         </p>
                       )}
+                      {respuesta ? (
+                        <details className="rounded border border-border p-3">
+                          <summary className="cursor-pointer text-label-lg text-corporate">
+                            Detalle de {item.codigo}
+                          </summary>
+                          <div className="mt-4">
+                            {editable ? (
+                              <DetalleRespuesta respuesta={respuesta} />
+                            ) : (
+                              <ResumenDetalle respuesta={respuesta} />
+                            )}
+                          </div>
+                        </details>
+                      ) : null}
                     </li>
                   );
                 })}

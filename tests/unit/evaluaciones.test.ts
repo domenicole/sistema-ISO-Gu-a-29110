@@ -3,7 +3,7 @@ import type { NormaConApartados } from "@/domain/contenido";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import * as usuarios from "@/repositories/usuarios";
 import { obtenerNorma } from "@/services/contenido";
-import { abrirEvaluacion, obtenerEvaluacion, responderItem } from "@/services/evaluaciones";
+import { abrirEvaluacion, guardarDetalle, obtenerEvaluacion, responderItem } from "@/services/evaluaciones";
 import { obtenerOrganizacion, organizacionActiva, type Organizacion } from "@/services/organizaciones";
 
 vi.mock("@/repositories/evaluaciones", () => ({
@@ -11,6 +11,7 @@ vi.mock("@/repositories/evaluaciones", () => ({
   buscarAbierta: vi.fn(),
   crear: vi.fn(),
   responder: vi.fn(),
+  guardarDetalle: vi.fn(),
 }));
 vi.mock("@/repositories/usuarios", () => ({
   idDeLaSesion: vi.fn(),
@@ -58,6 +59,7 @@ beforeEach(() => {
   vi.mocked(evaluaciones.buscarAbierta).mockResolvedValue(null);
   vi.mocked(evaluaciones.crear).mockResolvedValue(NUEVA);
   vi.mocked(evaluaciones.responder).mockResolvedValue(null);
+  vi.mocked(evaluaciones.guardarDetalle).mockResolvedValue(null);
 });
 
 describe("abrirEvaluacion (botón «Evaluar»)", () => {
@@ -123,14 +125,24 @@ describe("obtenerEvaluacion", () => {
       organizaciones: { id: "o1", nombre: "Equipo Ágil" },
       normas: { slug: "29110-5-1-2" },
       usuarios: { nombre: "Eva" },
-      respuestas: [{ item_id: ITEM, valor: "P" }],
+      respuestas: [
+        {
+          id: "r1",
+          item_id: ITEM,
+          valor: "P",
+          observacion: "",
+          responsable: "Ana",
+          fecha: null,
+          accion_mejora: "Completar",
+        },
+      ],
     });
     await expect(obtenerEvaluacion(EVALUACION)).resolves.toMatchObject({
       id: EVALUACION,
       organizacion: { id: "o1", nombre: "Equipo Ágil" },
       norma: { slug: "29110-5-1-2" },
       evaluador: "Eva",
-      respuestas: { [ITEM]: "P" },
+      respuestas: { [ITEM]: { id: "r1", valor: "P", responsable: "Ana", fecha: null, accionMejora: "Completar" } },
     });
     expect(obtenerNorma).toHaveBeenCalledWith("29110-5-1-2");
   });
@@ -170,5 +182,51 @@ describe("responderItem (un clic por opción)", () => {
   ] as const)("traduce el fallo %s", async (fallo, mensaje) => {
     vi.mocked(evaluaciones.responder).mockResolvedValue(fallo);
     await expect(responderItem(datos)).resolves.toContain(mensaje);
+  });
+});
+
+describe("guardarDetalle", () => {
+  const RESPUESTA = "70000000-0000-4000-a000-000000000009";
+  const datos = {
+    respuestaId: RESPUESTA,
+    observacion: " Falta firmar ",
+    responsable: " Ana ",
+    fecha: "2026-12-07",
+    accionMejora: "Pedir la firma al cliente",
+  };
+
+  it("normaliza y guarda", async () => {
+    await expect(guardarDetalle(datos)).resolves.toBeNull();
+    expect(evaluaciones.guardarDetalle).toHaveBeenCalledWith(RESPUESTA, {
+      observacion: "Falta firmar",
+      responsable: "Ana",
+      fecha: "2026-12-07",
+      accion_mejora: "Pedir la firma al cliente",
+    });
+  });
+
+  it("una fecha vacía se guarda como null", async () => {
+    await guardarDetalle({ ...datos, fecha: "" });
+    expect(evaluaciones.guardarDetalle).toHaveBeenCalledWith(RESPUESTA, expect.objectContaining({ fecha: null }));
+  });
+
+  it.each([
+    [{ fecha: "07/12/2026" }, "fecha válida"],
+    [{ responsable: "x".repeat(121) }, "hasta 120"],
+    [{ observacion: "x".repeat(2001) }, "hasta 2000"],
+    [{ respuestaId: "r1" }, "no es válida"],
+  ])("rechaza %o sin llegar a la base", async (cambios, mensaje) => {
+    await expect(guardarDetalle({ ...datos, ...cambios })).resolves.toContain(mensaje);
+    expect(evaluaciones.guardarDetalle).not.toHaveBeenCalled();
+  });
+
+  it("el consultor no guarda", async () => {
+    conRol("consultor");
+    await expect(guardarDetalle(datos)).rejects.toThrow("redirect:/sin-permiso");
+  });
+
+  it("avisa si no cambió ninguna fila", async () => {
+    vi.mocked(evaluaciones.guardarDetalle).mockResolvedValue("no_encontrado");
+    await expect(guardarDetalle(datos)).resolves.toContain("No se encontró la respuesta");
   });
 });
