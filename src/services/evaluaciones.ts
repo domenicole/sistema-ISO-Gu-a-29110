@@ -36,6 +36,23 @@ export interface Respuesta {
   evidencias: Evidencia[];
 }
 
+/** Una evaluación del historial (RF-14), sin su lista de verificación. */
+export interface ResumenEvaluacion {
+  id: string;
+  fecha: string;
+  porcentaje: number;
+  estado: string;
+  cerrada: boolean;
+  evaluador: string | null;
+}
+
+/** Evaluaciones de una organización para una norma: permiten comparar el avance. */
+export interface HistorialNorma {
+  norma: { slug: string; codigo: string; titulo: string };
+  /** De la más reciente a la más antigua. */
+  evaluaciones: ResumenEvaluacion[];
+}
+
 /** A dónde lleva «Evaluar»: a la evaluación, o falta elegir organización o la norma no existe. */
 export type ResultadoEvaluar =
   | { evaluacionId: string }
@@ -124,6 +141,29 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
     ),
   };
 });
+
+/**
+ * Historial de una organización (RF-14): sus evaluaciones agrupadas por norma, con las
+ * normas en el orden de la biblioteca. Vacío si el id no es válido.
+ */
+export async function historialDeOrganizacion(organizacionId: unknown): Promise<HistorialNorma[]> {
+  await requireRol();
+  const valido = idValido.safeParse(organizacionId);
+  if (!valido.success) return [];
+
+  const grupos = new Map<string, { orden: number; historial: HistorialNorma }>();
+  for (const { normas: norma, usuarios, ...fila } of await evaluaciones.listarDeOrganizacion(valido.data)) {
+    if (!norma) continue;
+    const { slug, codigo, titulo, orden } = norma;
+    let grupo = grupos.get(slug);
+    if (!grupo) {
+      grupo = { orden, historial: { norma: { slug, codigo, titulo }, evaluaciones: [] } };
+      grupos.set(slug, grupo);
+    }
+    grupo.historial.evaluaciones.push({ ...fila, evaluador: usuarios?.nombre ?? null });
+  }
+  return [...grupos.values()].toSorted((a, b) => a.orden - b.orden).map((grupo) => grupo.historial);
+}
 
 /** Marca un ítem con C, P, NC o NA al hacer clic (RF-07). null si guardó, o el mensaje. */
 export async function responderItem(datos: unknown): Promise<string | null> {

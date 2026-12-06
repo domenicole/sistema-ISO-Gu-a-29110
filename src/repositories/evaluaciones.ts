@@ -23,6 +23,18 @@ export async function buscar(id: string) {
   return data;
 }
 
+/** Evaluaciones de una organización, de la más reciente a la más antigua (RF-14). */
+export async function listarDeOrganizacion(organizacionId: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .select("id, fecha, porcentaje, estado, cerrada, normas(slug, codigo, titulo, orden), usuarios(nombre)")
+    .eq("organizacion_id", organizacionId)
+    .order("creado_en", { ascending: false });
+  if (error) fallo("leer el historial de evaluaciones", error);
+  return data;
+}
+
 /** Id de la evaluación sin cerrar más reciente de esa organización y norma, o null. */
 export async function buscarAbierta(organizacionId: string, normaId: string): Promise<string | null> {
   const supabase = await crearClienteServidor();

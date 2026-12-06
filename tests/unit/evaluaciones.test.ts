@@ -3,11 +3,18 @@ import type { NormaConApartados } from "@/domain/contenido";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import * as usuarios from "@/repositories/usuarios";
 import { obtenerNorma } from "@/services/contenido";
-import { abrirEvaluacion, guardarDetalle, obtenerEvaluacion, responderItem } from "@/services/evaluaciones";
+import {
+  abrirEvaluacion,
+  guardarDetalle,
+  historialDeOrganizacion,
+  obtenerEvaluacion,
+  responderItem,
+} from "@/services/evaluaciones";
 import { obtenerOrganizacion, organizacionActiva, type Organizacion } from "@/services/organizaciones";
 
 vi.mock("@/repositories/evaluaciones", () => ({
   buscar: vi.fn(),
+  listarDeOrganizacion: vi.fn(),
   buscarAbierta: vi.fn(),
   crear: vi.fn(),
   responder: vi.fn(),
@@ -244,5 +251,51 @@ describe("guardarDetalle", () => {
   it("avisa si no cambió ninguna fila", async () => {
     vi.mocked(evaluaciones.guardarDetalle).mockResolvedValue("no_encontrado");
     await expect(guardarDetalle(datos)).resolves.toContain("No se encontró la respuesta");
+  });
+});
+
+describe("historialDeOrganizacion (RF-14)", () => {
+  const ORGANIZACION = "50000000-0000-4000-a000-000000000001";
+  const fila = (id: string, slug: string, orden: number, cerrada: boolean) => ({
+    id,
+    fecha: "2026-12-06",
+    porcentaje: 50,
+    estado: "En progreso",
+    cerrada,
+    normas: { slug, codigo: `ISO/IEC ${slug}`, titulo: `Norma ${slug}`, orden },
+    usuarios: { nombre: "Eva" },
+  });
+
+  it("agrupa por norma en el orden de la biblioteca y conserva el orden de las fechas", async () => {
+    vi.mocked(evaluaciones.listarDeOrganizacion).mockResolvedValue([
+      fila("e3", "29110-5-1-2", 8, false),
+      fila("e2", "29110-1-1", 1, true),
+      fila("e1", "29110-5-1-2", 8, true),
+    ]);
+    const historial = await historialDeOrganizacion(ORGANIZACION);
+
+    expect(evaluaciones.listarDeOrganizacion).toHaveBeenCalledWith(ORGANIZACION);
+    expect(historial.map((grupo) => grupo.norma.slug)).toEqual(["29110-1-1", "29110-5-1-2"]);
+    expect(historial[1]).toEqual({
+      norma: { slug: "29110-5-1-2", codigo: "ISO/IEC 29110-5-1-2", titulo: "Norma 29110-5-1-2" },
+      evaluaciones: [
+        { id: "e3", fecha: "2026-12-06", porcentaje: 50, estado: "En progreso", cerrada: false, evaluador: "Eva" },
+        { id: "e1", fecha: "2026-12-06", porcentaje: 50, estado: "En progreso", cerrada: true, evaluador: "Eva" },
+      ],
+    });
+  });
+
+  it("el consultor también lo consulta", async () => {
+    conRol("consultor");
+    vi.mocked(evaluaciones.listarDeOrganizacion).mockResolvedValue([
+      { ...fila("e1", "29110-1-1", 1, true), usuarios: null },
+    ]);
+    const [grupo] = await historialDeOrganizacion(ORGANIZACION);
+    expect(grupo.evaluaciones[0].evaluador).toBeNull();
+  });
+
+  it("con un id que no es uuid devuelve vacío sin consultar", async () => {
+    await expect(historialDeOrganizacion("../otra")).resolves.toEqual([]);
+    expect(evaluaciones.listarDeOrganizacion).not.toHaveBeenCalled();
   });
 });
