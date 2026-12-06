@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ListaVerificacion } from "@/components/evaluaciones/lista-verificacion";
 import { Badge } from "@/components/ui/badge";
-import { EncabezadoPagina } from "@/components/ui/estados";
+import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
 import { requireRol } from "@/services/auth";
@@ -60,6 +61,12 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
           </>
         }
       />
+
+      {norma.apartados.length > 0 ? (
+        <ListaVerificacion apartados={norma.apartados} />
+      ) : (
+        <SinResultados titulo="Esta norma aún no tiene ítems en su lista de verificación." />
+      )}
     </>
   );
 }
