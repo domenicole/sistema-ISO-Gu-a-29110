@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { guardarDetalle, responderItem } from "@/services/evaluaciones";
-import { agregarEnlace, eliminarEvidencia } from "@/services/evidencias";
+import { agregarEnlace, eliminarEvidencia, prepararSubida, registrarArchivo, type Subida } from "@/services/evidencias";
 
 export interface EstadoDetalle {
   error?: string;
@@ -50,4 +50,19 @@ export async function accionEliminarEvidencia(_previo: EstadoDetalle, datos: For
   if (error) return { error };
   refresh();
   return {};
+}
+
+/** Pide la URL firmada para subir un archivo. Solo viajan nombre y tamaño, no el archivo. */
+export async function accionPrepararSubida(datos: { respuestaId: string; nombre: string; bytes: number }): Promise<Subida> {
+  return prepararSubida(datos);
+}
+
+export async function accionRegistrarArchivo(datos: {
+  respuestaId: string;
+  ruta: string;
+  descripcion: string;
+}): Promise<string | null> {
+  const error = await registrarArchivo(datos);
+  if (!error) refresh();
+  return error;
 }

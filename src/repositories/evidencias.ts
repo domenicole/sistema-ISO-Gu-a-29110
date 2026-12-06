@@ -2,6 +2,9 @@
 // escribir solo a administrador y evaluador. Solo lo usa src/services/evidencias.ts.
 import { crearClienteServidor } from "@/lib/supabase/server";
 
+/** Bucket privado; sus permisos son los mismos que los de la tabla evidencias (DOM-04). */
+const BUCKET = "evidencias";
+
 export interface FilaNuevaEvidencia {
   respuesta_id: string;
   tipo: "archivo" | "enlace";
@@ -18,10 +21,40 @@ export async function crear(fila: FilaNuevaEvidencia) {
   return error.code === "42501" ? "sin_permiso" : error.code === "23503" ? "sin_respuesta" : "servicio";
 }
 
+export async function buscar(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase.from("evidencias").select("tipo, ruta").eq("id", id).maybeSingle();
+  if (error) throw new Error(`No se pudo leer la evidencia: ${error.message}`);
+  return data;
+}
+
 /** Borra la evidencia y devuelve lo borrado (para quitar también su archivo), o null si no borró nada. */
 export async function eliminar(id: string): Promise<{ tipo: string; ruta: string } | null> {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase.from("evidencias").delete().eq("id", id).select("tipo, ruta");
   if (error) throw new Error(`No se pudo eliminar la evidencia: ${error.message}`);
   return data[0] ?? null;
+}
+
+// Archivos ---------------------------------------------------------------------
+// Se suben desde el navegador con una URL firmada: el archivo no pasa por el servidor
+// de la aplicación (las Server Actions admiten como máximo 1 MB).
+
+/** URL firmada para subir un archivo nuevo a `ruta`, o null si no hay permiso. */
+export async function firmarSubida(ruta: string): Promise<string | null> {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase.storage.from(BUCKET).createSignedUploadUrl(ruta);
+  return error ? null : data.signedUrl;
+}
+
+/** URL firmada para abrir el archivo durante `segundos`, o null si no existe o no hay permiso. */
+export async function firmarDescarga(ruta: string, segundos: number): Promise<string | null> {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(ruta, segundos);
+  return error ? null : data.signedUrl;
+}
+
+export async function quitarArchivo(ruta: string): Promise<void> {
+  const supabase = await crearClienteServidor();
+  await supabase.storage.from(BUCKET).remove([ruta]);
 }
