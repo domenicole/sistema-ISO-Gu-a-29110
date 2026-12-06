@@ -64,9 +64,31 @@ export async function accionEditarNorma(_previo: EstadoFormulario, datos: FormDa
   return terminar(await servicio.editarNorma(valores.id, valores.familiaId, valores), valores, "Norma guardada.");
 }
 
+export async function accionCrearApartado(_previo: EstadoFormulario, datos: FormData) {
+  const valores = leer(datos);
+  return terminar(await servicio.crearApartado(valores.normaId, valores), valores, `Apartado creado: ${valores.codigo}`);
+}
+
+export async function accionEditarApartado(_previo: EstadoFormulario, datos: FormData) {
+  const valores = leer(datos);
+  return terminar(await servicio.editarApartado(valores.id, valores), valores, "Apartado guardado.");
+}
+
+export async function accionCrearItem(_previo: EstadoFormulario, datos: FormData) {
+  const valores = leer(datos);
+  return terminar(await servicio.crearItem(valores.apartadoId, valores), valores, `Ítem creado: ${valores.codigo}`);
+}
+
+export async function accionEditarItem(_previo: EstadoFormulario, datos: FormData) {
+  const valores = leer(datos);
+  return terminar(await servicio.editarItem(valores.id, valores), valores, "Ítem guardado.");
+}
+
 const ELIMINAR = {
   familia: servicio.eliminarFamilia,
   norma: servicio.eliminarNorma,
+  apartado: servicio.eliminarApartado,
+  item: servicio.eliminarItem,
 };
 
 export type EntidadEliminable = keyof typeof ELIMINAR;

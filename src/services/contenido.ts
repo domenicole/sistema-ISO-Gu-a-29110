@@ -9,7 +9,13 @@ import {
   type Norma,
   type NormaConApartados,
 } from "@/domain/contenido";
-import { formularioFamilia, formularioNorma, validarFormulario } from "@/domain/formularios-contenido";
+import {
+  formularioApartado,
+  formularioFamilia,
+  formularioItem,
+  formularioNorma,
+  validarFormulario,
+} from "@/domain/formularios-contenido";
 import * as contenido from "@/repositories/contenido";
 import type { FalloEscritura, TablaContenido } from "@/repositories/contenido";
 import { requireRol } from "@/services/auth";
@@ -189,3 +195,24 @@ export async function editarNorma(id: unknown, familiaId: unknown, datos: unknow
 
 export const eliminarNorma = (id: unknown) =>
   borrar("norma", "normas", id);
+
+/** `normaId` va aparte del formulario: un apartado nunca cambia de norma. */
+export const crearApartado = (normaId: unknown, datos: unknown) =>
+  guardar("apartado", normaId, formularioApartado, datos, (norma, apartado) =>
+    contenido.insertar("apartados", { ...apartado, norma_id: norma }),
+  );
+
+export const editarApartado = (id: unknown, datos: unknown) =>
+  guardar("apartado", id, formularioApartado, datos, (uuid, apartado) => contenido.actualizar("apartados", uuid, apartado));
+
+export const eliminarApartado = (id: unknown) =>
+  borrar("apartado", "apartados", id);
+
+/** `apartadoId` va aparte del formulario: un ítem nunca cambia de apartado. */
+export const crearItem = (apartadoId: unknown, datos: unknown) =>
+  guardar("item", apartadoId, formularioItem, datos, (apartado, item) => contenido.crearItem(apartado, item));
+
+export const editarItem = (id: unknown, datos: unknown) =>
+  guardar("item", id, formularioItem, datos, (uuid, item) => contenido.cambiarItem(uuid, item));
+
+export const eliminarItem = (id: unknown) => borrar("item", "items", id);

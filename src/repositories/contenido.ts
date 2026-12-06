@@ -4,7 +4,7 @@
 // crearClienteAdmin().
 import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import type { FamiliaContenido, NormaContenido } from "@/domain/contenido";
-import type { NormaFormulario } from "@/domain/formularios-contenido";
+import type { ItemFormulario, NormaFormulario } from "@/domain/formularios-contenido";
 import type { Database, TablesInsert, TablesUpdate } from "@/lib/supabase/database.types";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
@@ -163,6 +163,10 @@ export const crearNorma = (familiaId: string, norma: NormaFormulario) =>
 export const cambiarNorma = (id: string, familiaId: string, norma: NormaFormulario) =>
   actualizar("normas", id, { ...filaNorma(norma), familia_id: familiaId });
 
+export const crearItem = (apartadoId: string, item: ItemFormulario) =>
+  insertar("items", { ...filaItem(item), apartado_id: apartadoId });
+
+export const cambiarItem = (id: string, item: ItemFormulario) => actualizar("items", id, filaItem(item));
 
 // Escritura (importador) -----------------------------------------------------
 

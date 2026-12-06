@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotonEliminar } from "@/components/contenido/boton-eliminar";
 import { FormularioNorma } from "@/components/contenido/formulario-norma";
+import { ListaVerificacionAdmin } from "@/components/contenido/lista-verificacion-admin";
 import { estilosBoton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EncabezadoPagina } from "@/components/ui/estados";
@@ -43,6 +44,7 @@ export default async function PaginaEditarNorma({ params }: PageProps<"/admin/co
           otras={normas.filter((otra) => otra.id !== norma.id)}
         />
       </Card>
+      <ListaVerificacionAdmin norma={norma} />
     </>
   );
 }
