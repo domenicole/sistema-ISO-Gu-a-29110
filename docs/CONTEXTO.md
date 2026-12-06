@@ -70,7 +70,7 @@ ESLint hace cumplir estas reglas (`eslint.config.mjs`):
 | Ruta | Dueño |
 |---|---|
 | `supabase/`, `src/lib/supabase/`, `src/proxy.ts` | Doménica |
-| `src/app/{login,sin-permiso}`, `src/app/admin/usuarios`, `src/components/sesion/` | Doménica |
+| `src/app/{login,sin-permiso}`, `src/app/admin/usuarios`, `src/components/{sesion,usuarios}/` | Doménica |
 | `src/services/{auth,usuarios}.ts`, `src/repositories/usuarios.ts` | Doménica |
 | `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/ui/` | Jeancarlo |
 | `src/app/{biblioteca,normas}`, `src/app/admin/contenido` | Jeancarlo |
@@ -224,6 +224,7 @@ Al programar contra la base:
 - Una inserción sin permiso falla con el código `42501`.
 - Una respuesta con un ítem de otra norma se rechaza con el código `23514`.
 - Una evaluación o un apartado ya creados no cambian de norma, y un ítem no cambia de apartado (también `23514`): se borran y se crean de nuevo.
+- Siempre queda al menos un administrador activo: quitarle el rol o desactivar al último falla con `23514`.
 - Archivos de evidencia: bucket privado `evidencias`, máximo 5 MB; PDF, PNG, JPG, WEBP, TXT, CSV, DOCX, XLSX y PPTX. Se sube con `createSignedUploadUrl` y se descarga con `createSignedUrl`, con el cliente de la sesión.
 
 ## 7. Roles y permisos

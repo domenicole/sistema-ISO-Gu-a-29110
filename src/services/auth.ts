@@ -4,7 +4,8 @@ import { cache } from "react";
 import { z } from "zod";
 import * as usuarios from "@/repositories/usuarios";
 
-export type Rol = "administrador" | "evaluador" | "consultor";
+export const ROLES = ["administrador", "evaluador", "consultor"] as const;
+export type Rol = (typeof ROLES)[number];
 export interface UsuarioSesion {
   id: string;
   nombre: string;

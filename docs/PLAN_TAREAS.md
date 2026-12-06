@@ -103,8 +103,9 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(db): políticas RLS por rol con pruebas` · `feat(db): bucket privado de evidencias`
 
 ### DOM-05 · Administración de usuarios (M7, RF-15)
-- [ ] Dom 6 · Depende de DOM-03, JEA-01
+- [x] Dom 6 · Depende de DOM-03, JEA-01
 - Archivos: `src/app/admin/usuarios/`, `src/services/usuarios.ts`, `src/repositories/usuarios.ts`
+- **Tras fusionar:** aplicar la migración en la nube. La aplicación necesita `SUPABASE_SECRET_KEY` en el servidor para crear cuentas.
 - Qué hacer: listar, crear, cambiar rol, activar y desactivar. La clave secreta solo se usa en el servidor (`server-only`).
 - Terminado cuando: solo un administrador accede; no puede quitarse a sí mismo el rol si es el único.
 - Commits (1): `feat(admin): gestión de usuarios y roles`
