@@ -311,6 +311,7 @@ La familia va en `content/iso-29110/familia.json`: `{ "codigo", "nombre", "descr
 - Consulta fuentes oficiales (catálogo ISO, vista previa, ISO Publicly Available Standards). Si no puedes comprobar un dato, **no lo inventes**: márcalo `POR VERIFICAR` y avisa. Esto aplica especialmente al texto generado con IA.
 - Verifica cada enlace abriéndolo y anota la fecha. «Verificar» en la tabla = confirmar si sigue gratuito.
 - **Nunca subir PDF de normas** ni enlazar copias no autorizadas.
+- Un JSON fusionado a `main` **no actualiza producción**: quien tiene las claves de la nube (Doménica) ejecuta `npm run content:import`. Es idempotente y no borra ítems con respuestas.
 
 ### Las 14 partes y su dueño
 
