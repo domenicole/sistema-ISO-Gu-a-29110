@@ -3,7 +3,7 @@
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 const COLUMNAS =
-  "id, fecha, porcentaje, estado, cerrada, organizaciones(id, nombre), normas(slug), usuarios(nombre)";
+  "id, fecha, porcentaje, estado, cerrada, organizaciones(id, nombre), normas(slug), usuarios(nombre), respuestas(item_id, valor)";
 
 function fallo(accion: string, error: { message: string }): never {
   throw new Error(`No se pudo ${accion}: ${error.message}`);
@@ -42,4 +42,19 @@ export async function crear(organizacionId: string, normaId: string): Promise<st
     .single();
   if (error) fallo("crear la evaluación", error);
   return data.id;
+}
+
+/**
+ * Guarda o cambia la respuesta de un ítem (único por evaluación e ítem). Solo toca
+ * `valor`: la observación, el responsable y las evidencias se conservan. null si guardó.
+ */
+export async function responder(evaluacionId: string, itemId: string, valor: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("respuestas")
+    .upsert({ evaluacion_id: evaluacionId, item_id: itemId, valor }, { onConflict: "evaluacion_id,item_id" })
+    .select("id");
+  // 42501: RLS (rol sin permiso). 23514: el ítem no es de la norma de la evaluación.
+  if (error) return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
+  return data.length === 1 ? null : "sin_permiso";
 }

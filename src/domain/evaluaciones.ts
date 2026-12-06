@@ -1,6 +1,17 @@
 // Lista de verificación (M4, RF-06): cómo se presenta una norma para evaluarla.
 // Lógica pura: sin framework ni base de datos.
 
+/** Respuestas posibles de un ítem (RF-07): cumple, parcial, no cumple, no aplica. */
+export const VALORES = ["C", "P", "NC", "NA"] as const;
+export type ValorRespuesta = (typeof VALORES)[number];
+
+export const ETIQUETA_VALOR: Record<ValorRespuesta, string> = {
+  C: "Cumple",
+  P: "Cumple parcialmente",
+  NC: "No cumple",
+  NA: "No aplica",
+};
+
 export const SIN_PROCESO = "Sin proceso asignado";
 
 export interface GrupoProceso<T> {

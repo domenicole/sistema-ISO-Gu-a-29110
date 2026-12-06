@@ -3,6 +3,7 @@
 import { cache } from "react";
 import { z } from "zod";
 import { PATRON_SLUG, type NormaConApartados } from "@/domain/contenido";
+import { VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
 import { obtenerNorma } from "@/services/contenido";
@@ -18,6 +19,8 @@ export interface Evaluacion {
   /** Norma con sus apartados e ítems ordenados: es la lista de verificación. */
   norma: NormaConApartados;
   evaluador: string | null;
+  /** Valor marcado por id de ítem; un ítem sin responder no aparece. */
+  respuestas: Record<string, ValorRespuesta>;
 }
 
 /** A dónde lleva «Evaluar»: a la evaluación, o falta elegir organización o la norma no existe. */
@@ -28,6 +31,13 @@ export type ResultadoEvaluar =
 
 const slugValido = z.string().regex(PATRON_SLUG);
 const idValido = z.uuid();
+const respuesta = z.object({ evaluacionId: z.uuid(), itemId: z.uuid(), valor: z.enum(VALORES) });
+
+const FALLOS_AL_RESPONDER = {
+  sin_permiso: "Tu rol no permite responder esta evaluación.",
+  item_ajeno: "Ese ítem no pertenece a la norma de esta evaluación. Actualiza la página.",
+  servicio: "No se pudo guardar la respuesta. Inténtalo de nuevo.",
+};
 
 /**
  * «Evaluar» desde la ficha (contrato con JEA-04): reutiliza la evaluación sin cerrar
@@ -72,5 +82,17 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
     organizacion: fila.organizaciones,
     norma,
     evaluador: fila.usuarios?.nombre ?? null,
+    respuestas: Object.fromEntries(fila.respuestas.map((r) => [r.item_id, r.valor as ValorRespuesta])),
   };
 });
+
+/** Marca un ítem con C, P, NC o NA al hacer clic (RF-07). null si guardó, o el mensaje. */
+export async function responderItem(datos: unknown): Promise<string | null> {
+  await requireRol("administrador", "evaluador");
+  const validos = respuesta.safeParse(datos);
+  if (!validos.success) return "La respuesta no es válida. Actualiza la página.";
+
+  const { evaluacionId, itemId, valor } = validos.data;
+  const fallo = await evaluaciones.responder(evaluacionId, itemId, valor);
+  return fallo ? FALLOS_AL_RESPONDER[fallo] : null;
+}

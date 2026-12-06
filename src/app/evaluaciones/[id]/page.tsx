@@ -18,12 +18,18 @@ export async function generateMetadata({ params }: PageProps<"/evaluaciones/[id]
   };
 }
 
-/** Lista de verificación de una norma para una organización (M4). */
+/**
+ * Lista de verificación de una norma para una organización (M4). Administrador y
+ * evaluador marcan cada ítem con un clic; el consultor y las evaluaciones cerradas solo se leen.
+ */
 export default async function PaginaEvaluacion({ params }: PageProps<"/evaluaciones/[id]">) {
-  await requireRol();
+  const usuario = await requireRol();
   const evaluacion = await obtenerEvaluacion((await params).id);
   if (!evaluacion) notFound();
   const { norma, organizacion } = evaluacion;
+  const editable = !evaluacion.cerrada && (usuario.rol === "administrador" || usuario.rol === "evaluador");
+  const totalItems = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
+  const respondidos = Object.keys(evaluacion.respuestas).length;
 
   return (
     <>
@@ -58,12 +64,20 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
           <>
             <Badge tono="info">{evaluacion.estado}</Badge>
             {evaluacion.cerrada ? <Badge tono="neutral">Cerrada</Badge> : null}
+            <Badge tono="neutral">
+              {respondidos} de {totalItems} ítems respondidos
+            </Badge>
           </>
         }
       />
 
       {norma.apartados.length > 0 ? (
-        <ListaVerificacion apartados={norma.apartados} />
+        <ListaVerificacion
+          evaluacionId={evaluacion.id}
+          apartados={norma.apartados}
+          respuestas={evaluacion.respuestas}
+          editable={editable}
+        />
       ) : (
         <SinResultados titulo="Esta norma aún no tiene ítems en su lista de verificación." />
       )}

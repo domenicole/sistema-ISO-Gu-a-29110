@@ -3,13 +3,14 @@ import type { NormaConApartados } from "@/domain/contenido";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import * as usuarios from "@/repositories/usuarios";
 import { obtenerNorma } from "@/services/contenido";
-import { abrirEvaluacion, obtenerEvaluacion } from "@/services/evaluaciones";
+import { abrirEvaluacion, obtenerEvaluacion, responderItem } from "@/services/evaluaciones";
 import { obtenerOrganizacion, organizacionActiva, type Organizacion } from "@/services/organizaciones";
 
 vi.mock("@/repositories/evaluaciones", () => ({
   buscar: vi.fn(),
   buscarAbierta: vi.fn(),
   crear: vi.fn(),
+  responder: vi.fn(),
 }));
 vi.mock("@/repositories/usuarios", () => ({
   idDeLaSesion: vi.fn(),
@@ -32,6 +33,7 @@ vi.mock("next/navigation", () => ({
 
 const EVALUACION = "60000000-0000-4000-a000-000000000009";
 const NUEVA = "60000000-0000-4000-a000-000000000010";
+const ITEM = "40000000-0000-4000-a000-000000000001";
 const norma = { id: "n1", slug: "29110-5-1-2", codigo: "ISO/IEC 29110-5-1-2", apartados: [] } as unknown as NormaConApartados;
 const organizacion = { id: "o1", nombre: "Equipo Ágil" } as Organizacion;
 const otra = { id: "o2", nombre: "Otra" } as Organizacion;
@@ -55,6 +57,7 @@ beforeEach(() => {
   vi.mocked(obtenerOrganizacion).mockResolvedValue(otra);
   vi.mocked(evaluaciones.buscarAbierta).mockResolvedValue(null);
   vi.mocked(evaluaciones.crear).mockResolvedValue(NUEVA);
+  vi.mocked(evaluaciones.responder).mockResolvedValue(null);
 });
 
 describe("abrirEvaluacion (botón «Evaluar»)", () => {
@@ -120,12 +123,14 @@ describe("obtenerEvaluacion", () => {
       organizaciones: { id: "o1", nombre: "Equipo Ágil" },
       normas: { slug: "29110-5-1-2" },
       usuarios: { nombre: "Eva" },
+      respuestas: [{ item_id: ITEM, valor: "P" }],
     });
     await expect(obtenerEvaluacion(EVALUACION)).resolves.toMatchObject({
       id: EVALUACION,
       organizacion: { id: "o1", nombre: "Equipo Ágil" },
       norma: { slug: "29110-5-1-2" },
       evaluador: "Eva",
+      respuestas: { [ITEM]: "P" },
     });
     expect(obtenerNorma).toHaveBeenCalledWith("29110-5-1-2");
   });
@@ -133,5 +138,37 @@ describe("obtenerEvaluacion", () => {
   it("si no existe devuelve null", async () => {
     vi.mocked(evaluaciones.buscar).mockResolvedValue(null);
     await expect(obtenerEvaluacion(EVALUACION)).resolves.toBeNull();
+  });
+});
+
+describe("responderItem (un clic por opción)", () => {
+  const datos = { evaluacionId: EVALUACION, itemId: ITEM, valor: "C" };
+
+  it.each(["C", "P", "NC", "NA"])("guarda %s", async (valor) => {
+    await expect(responderItem({ ...datos, valor })).resolves.toBeNull();
+    expect(evaluaciones.responder).toHaveBeenCalledWith(EVALUACION, ITEM, valor);
+  });
+
+  it("el consultor no responde", async () => {
+    conRol("consultor");
+    await expect(responderItem(datos)).rejects.toThrow("redirect:/sin-permiso");
+    expect(evaluaciones.responder).not.toHaveBeenCalled();
+  });
+
+  it.each([{ valor: "SI" }, { valor: null }, { itemId: "x" }, { evaluacionId: undefined }])(
+    "rechaza %o sin llegar a la base",
+    async (cambios) => {
+      await expect(responderItem({ ...datos, ...cambios })).resolves.toContain("no es válida");
+      expect(evaluaciones.responder).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    ["sin_permiso", "Tu rol no permite"],
+    ["item_ajeno", "no pertenece a la norma"],
+    ["servicio", "No se pudo guardar"],
+  ] as const)("traduce el fallo %s", async (fallo, mensaje) => {
+    vi.mocked(evaluaciones.responder).mockResolvedValue(fallo);
+    await expect(responderItem(datos)).resolves.toContain(mensaje);
   });
 });
