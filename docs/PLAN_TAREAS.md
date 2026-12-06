@@ -90,8 +90,10 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(auth): inicio y cierre de sesión` · `feat(auth): protección de rutas y verificación de rol`
 
 ### DOM-04 · Políticas RLS y almacenamiento de evidencias
-- [ ] Dom 6 (primera tarea del día: desbloquea las escrituras de SAR-02, SAR-03 y JEA-06) · Depende de DOM-02, DOM-03
+- [x] Dom 6 (primera tarea del día: desbloquea las escrituras de SAR-02, SAR-03 y JEA-06) · Depende de DOM-02, DOM-03
 - Archivos: `supabase/migrations/`, `tests/integration/rls.test.ts`, `.github/workflows/ci.yml`
+- **Para el equipo:** al traer `main`, `npm run db:reset`. Cómo se comportan los permisos: «Acceso a la base» en la sección 6 del contexto.
+- **Tras fusionar:** aplicar las migraciones en la nube (`npx supabase db push --remote`).
 - Qué hacer:
   - Completar las políticas RLS de todas las tablas, incluidas las de escritura, según la matriz de roles (sección 7). También la lectura debe exigir una cuenta **activa**.
   - Bucket **privado** `evidencias` con límite de tamaño (5 MB) y tipos permitidos.

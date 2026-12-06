@@ -210,6 +210,22 @@ create policy ... ;
 ```
 Sin `grant`, la API responde «permission denied»; sin política, las consultas de un usuario devuelven vacío.
 
+Desde DOM-04 las políticas siguen la matriz de la sección 7 y exigen una cuenta **activa**. Una tabla nueva usa `privado.rol_activo()` (el rol, o `null`) y `privado.puede_evaluar()`:
+```sql
+create policy lectura on public.<tabla> for select to authenticated
+  using ((select privado.rol_activo()) is not null);
+create policy escritura on public.<tabla> for all to authenticated
+  using ((select privado.puede_evaluar()))   -- o: (select privado.rol_activo()) = 'administrador'
+  with check ((select privado.puede_evaluar()));
+```
+
+Al programar contra la base:
+- Un cambio o borrado sin permiso **no da error**: afecta 0 filas. Comprueba lo devuelto (`.select()`) antes de decir «guardado».
+- Una inserción sin permiso falla con el código `42501`.
+- Una respuesta con un ítem de otra norma se rechaza con el código `23514`.
+- Una evaluación o un apartado ya creados no cambian de norma, y un ítem no cambia de apartado (también `23514`): se borran y se crean de nuevo.
+- Archivos de evidencia: bucket privado `evidencias`, máximo 5 MB; PDF, PNG, JPG, WEBP, TXT, CSV, DOCX, XLSX y PPTX. Se sube con `createSignedUploadUrl` y se descarga con `createSignedUrl`, con el cliente de la sesión.
+
 ## 7. Roles y permisos
 
 | Acción | administrador | evaluador | consultor |
@@ -370,7 +386,14 @@ Definición de terminado (aplica a **todas** las tareas):
 - `npx playwright test --ui` para depurar; `npx playwright show-report` para la evidencia.
 - Contra producción: `PLAYWRIGHT_BASE_URL=https://… npm run test:e2e`.
 - Los resultados se copian al informe **tal como salen**. No se reportan pruebas que no se ejecutaron.
-- El CI aún no levanta Supabase: quien agregue la primera prueba que lo necesite coordina con Doménica (DOM-04).
+- El CI levanta Supabase local en cada PR y corre las pruebas de integración y E2E con los datos de `supabase/seed.sql`.
+- Sin Supabase local esas pruebas se **omiten**. Para ejecutarlas en tu equipo (Git Bash), después de `npm run db:reset` si hay migraciones nuevas:
+  ```bash
+  npm run db:start
+  eval "$(npx supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|SECRET_KEY)=')"
+  export NEXT_PUBLIC_SUPABASE_URL=$API_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY SUPABASE_SECRET_KEY=$SECRET_KEY
+  npm run verify
+  ```
 
 ## 12. Entregables y rúbrica
 
