@@ -9,18 +9,24 @@ import { formatearFecha } from "@/components/ui/formato";
 import { Table, Td, Th } from "@/components/ui/table";
 import { excedeVSE, LIMITE_VSE } from "@/domain/organizaciones";
 import { requireRol } from "@/services/auth";
+import { obtenerNorma } from "@/services/contenido";
 import { listarOrganizaciones, organizacionActiva, perfilesSugeridos } from "@/services/organizaciones";
 
 export const metadata: Metadata = { title: "Organizaciones · ISO-Guía 29110" };
 
-/** Registro de organizaciones o proyectos (RF-05). El consultor solo consulta. */
-export default async function PaginaOrganizaciones() {
+/**
+ * Registro de organizaciones o proyectos (RF-05). El consultor solo consulta.
+ * Con `?norma=<slug>` se llega desde «Evaluar» sin organización activa: se pide elegirla.
+ */
+export default async function PaginaOrganizaciones({ searchParams }: PageProps<"/organizaciones">) {
   const usuario = await requireRol();
   const puedeEditar = usuario.rol === "administrador" || usuario.rol === "evaluador";
-  const [organizaciones, activa, perfiles] = await Promise.all([
+  const { norma: slug } = await searchParams;
+  const [organizaciones, activa, perfiles, norma] = await Promise.all([
     listarOrganizaciones(),
     organizacionActiva(),
     puedeEditar ? perfilesSugeridos() : [],
+    puedeEditar && typeof slug === "string" ? obtenerNorma(slug) : null,
   ]);
 
   return (
@@ -30,12 +36,21 @@ export default async function PaginaOrganizaciones() {
         descripcion="Organizaciones o proyectos que se autoevalúan con las listas de verificación."
       />
 
+      {norma ? (
+        <p role="status" className="rounded-lg border border-corporate bg-light-blue p-4 text-body-md text-on-light-blue">
+          Para evaluar <strong>{norma.codigo}</strong>,{" "}
+          {organizaciones.length > 0
+            ? "elige la organización activa."
+            : "registra primero la organización y luego elígela como activa."}
+        </p>
+      ) : null}
+
       {puedeEditar && organizaciones.length > 0 ? (
         <Card
           titulo="Organización activa"
           descripcion="Es la que se evalúa al pulsar «Evaluar» en la ficha de una norma."
         >
-          <SelectorActiva organizaciones={organizaciones} activaId={activa?.id} />
+          <SelectorActiva organizaciones={organizaciones} activaId={activa?.id} norma={norma?.slug} />
         </Card>
       ) : null}
 

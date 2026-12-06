@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { EncabezadoPagina } from "@/components/ui/estados";
+import { formatearFecha } from "@/components/ui/formato";
+import { Icono } from "@/components/ui/icono";
+import { requireRol } from "@/services/auth";
+import { obtenerEvaluacion } from "@/services/evaluaciones";
+
+export async function generateMetadata({ params }: PageProps<"/evaluaciones/[id]">): Promise<Metadata> {
+  const evaluacion = await obtenerEvaluacion((await params).id);
+  return {
+    title: evaluacion
+      ? `${evaluacion.norma.codigo} · ${evaluacion.organizacion.nombre} · ISO-Guía 29110`
+      : "Evaluación no encontrada · ISO-Guía 29110",
+  };
+}
+
+/** Lista de verificación de una norma para una organización (M4). */
+export default async function PaginaEvaluacion({ params }: PageProps<"/evaluaciones/[id]">) {
+  await requireRol();
+  const evaluacion = await obtenerEvaluacion((await params).id);
+  if (!evaluacion) notFound();
+  const { norma, organizacion } = evaluacion;
+
+  return (
+    <>
+      <nav aria-label="Ruta de navegación">
+        <ol className="flex flex-wrap items-center gap-1.5 text-label-md text-on-surface-subtle">
+          <li>
+            <Link href="/organizaciones" className="hover:text-corporate">
+              Organizaciones
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <Icono nombre="chevron-right" className="size-3.5" />
+          </li>
+          <li>
+            <Link href={`/organizaciones/${organizacion.id}`} className="hover:text-corporate">
+              {organizacion.nombre}
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <Icono nombre="chevron-right" className="size-3.5" />
+          </li>
+          <li aria-current="page" className="text-on-surface">
+            {norma.codigo}
+          </li>
+        </ol>
+      </nav>
+
+      <EncabezadoPagina
+        titulo={`${norma.codigo} · ${norma.titulo}`}
+        descripcion={`${organizacion.nombre} · ${formatearFecha(evaluacion.fecha)} · Evaluador: ${evaluacion.evaluador ?? "sin registrar"}`}
+        acciones={
+          <>
+            <Badge tono="info">{evaluacion.estado}</Badge>
+            {evaluacion.cerrada ? <Badge tono="neutral">Cerrada</Badge> : null}
+          </>
+        }
+      />
+    </>
+  );
+}
