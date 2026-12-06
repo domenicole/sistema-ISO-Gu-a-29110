@@ -113,10 +113,12 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ### DOM-06 · Despliegue (entregable 2)
 - [ ] Dom 6 (primer despliegue temprano) · Cierre Mar 8
 - **Hecho (Sáb 5):** desplegado en <https://iso-guia-29110.vercel.app>; migraciones hasta `ultimo_administrador` aplicadas en la nube; región (`vercel.json`) y tarea programada en el repositorio.
-- **Tras fusionar:** aplicar la migración `latido` en la nube; crear en GitHub los secretos `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` y ejecutar una vez a mano «Mantener Supabase activo».
+- **Hecho (Dom 6):** migración `latido` aplicada en la nube.
+- **Pendiente:** crear en GitHub los secretos `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` y ejecutar una vez a mano «Mantener Supabase activo».
 - **POR VERIFICAR:** que una consulta diaria basta para que Supabase no pause el proyecto (observarlo más de 7 días). GitHub desactiva las tareas programadas tras 60 días sin actividad en el repositorio.
 - Comprobado: cada fusión a `main` se despliega (estado «Vercel» en GitHub) y las pruebas que no necesitan base pasan contra la URL.
-- **Pendiente, contenido:** todavía no existen los JSON de las normas (DOM-07, JEA-07, SAR-06, DAN-06); solo está `familia.json`. La biblioteca en producción sale vacía hasta ejecutar `npm run content:import`.
+- **Hecho (Dom 6):** importadas a la nube las 8 normas que ya tienen JSON (1-1, 1-2, 2-1, 3-1, 3-2, 4-1, 5-1-1 y 5-1-3: 32 apartados y 79 ítems).
+- **Pendiente, contenido:** faltan los JSON de SAR-06 y DAN-06; al fusionarlos, repetir `npm run content:import` (es idempotente).
 - **Pendiente:** usuario de prueba del docente (se crea en `/admin/usuarios`; la clave no va al repositorio).
 - Qué hacer:
   - **Paso manual:** importar el repo en Vercel con la cuenta dueña (`domenicole`) y cargar las 3 variables de `.env.example`.
@@ -127,7 +129,8 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `ci: despliegue y actividad programada de Supabase`
 
 ### DOM-07 · Contenido: 1-1, 1-2, 2-1, 3-1
-- [ ] Lun 7
+- [x] Lun 7 · Enlaces verificados el 2026-12-06: 1-1 y 1-2 gratuitas, 2-1 y 3-1 de pago. Redactadas con las vistas previas públicas de VDE Verlag (ISO bloquea la lectura automática); las cláusulas que la vista previa no incluye no se usaron en los ítems.
+- **POR VERIFICAR:** que no haya una edición posterior. En los catálogos consultados no aparece ninguna (la 2-1 tiene la enmienda 1:2022), pero una ficha de ISO mostró la 2-1 en revisión sistemática en 2026; comprobar su estado en la ficha oficial.
 - Archivos: `content/iso-29110/29110-{1-1,1-2,2-1,3-1}.json`
 - Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.
 - Commits (4): uno por norma, `content: ficha y lista 29110-X-Y`
