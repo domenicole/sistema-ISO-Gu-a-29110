@@ -256,7 +256,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (3): `feat(m4): observaciones y acción de mejora` · `feat(m4): evidencias por enlace` · `feat(m4): evidencias por archivo`
 
 ### SAR-05 · Historial de evaluaciones (RF-14)
-- [ ] Lun 7 · **Pendiente:** el porcentaje que conserva una evaluación cerrada depende del recálculo de SAR-03 (DAN-01)
+- [ ] Lun 7 · Historial por organización, cierre y nueva evaluación desde la anterior listos (E2E en `tests/e2e/evaluacion.spec.ts`) · La migración `evaluaciones_cerradas` debe aplicarse en la nube (Doménica) · **Pendiente:** el porcentaje que conserva una evaluación cerrada depende del recálculo de SAR-03 (DAN-01)
 - Qué hacer: cerrar evaluación (queda de solo lectura), crear una nueva copiando respuestas de la anterior, listar por organización y norma con fecha, porcentaje y evaluador.
 - Terminado cuando: hay dos evaluaciones comparables y la cerrada no se puede modificar.
 - Commits (2): `feat(historial): cierre de evaluaciones` · `feat(historial): nueva evaluación desde la anterior`
@@ -270,7 +270,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (3): `content: 29110-5-1-2 Gestión del Proyecto` · `content: 29110-5-1-2 Implementación de Software` · `content: ficha y lista 29110-5-1-4`
 
 ### SAR-07 · Pruebas E2E del flujo de evaluación
-- [ ] Mar 8
+- [x] Mar 8 · Cuando se fusione DAN-01, agregar la comprobación del porcentaje
 - Archivos: `tests/e2e/evaluacion.spec.ts`
 - Qué probar: crear organización, evaluar, 4 valores, evidencias, 2 clics, persistencia, cierre, bloqueo para consultor, carga < 2 s, accesibilidad.
 - Commits (1): `test(e2e): flujo de evaluación`
