@@ -1,0 +1,140 @@
+{
+  "codigo": "ISO/IEC 29110-4-1",
+  "slug": "29110-4-1",
+  "titulo": "Especificaciones de perfiles de software: grupo de perfiles genérico",
+  "edicion": "2018",
+  "tipo": "Perfiles",
+  "proposito": "Especificar como requisitos los elementos de los procesos de Gestión del Proyecto e Implementación de Software de ISO/IEC/IEEE 12207 que forman el Perfil Básico, para que una VSE pueda declarar conformidad o ser auditada.",
+  "introduccion": "La parte 4-1 es la especificación formal de los perfiles de software del grupo genérico de la familia ISO/IEC 29110. Las guías de la parte 5 explican cómo aplicar las prácticas; aquí, en cambio, las prácticas se expresan como requisitos. El documento selecciona, desde la perspectiva de un único proyecto, los elementos de los procesos de Gestión del Proyecto e Implementación de Software de ISO/IEC/IEEE 12207 que debe cumplir una VSE que desarrolla software. Es la referencia contra la que se declara conformidad o se audita a una VSE, por ejemplo con el esquema de certificación de la parte 3-2.\n\nLa segunda edición, de abril de 2018 y confirmada por ISO en 2024, sustituye a la de 2011 y especifica el Perfil Básico. Entre sus cambios: la cláusula 7 pasó a expresarse como requisitos, se añadieron tablas que relacionan cada requisito con las tareas de ISO/IEC 12207, las referencias a los documentos base pasaron a un anexo normativo y se incorporó un modelo de referencia de procesos (PRM) informativo. Sus referencias normativas son ISO/IEC 29110-2-1 e ISO/IEC 12207:2008.\n\nLas guías más recientes del grupo, la del Perfil de Entrada (29110-5-1-1:2025) y la del Perfil Intermedio (29110-5-1-3), remiten a la parte 4-1 para los requisitos de conformidad de sus perfiles. Conviene leerla junto con la guía 29110-5-1-2, que desarrolla en actividades y tareas los mismos procesos. Se publica como Norma Internacional, de pago, y no forma parte de los informes técnicos de libre acceso de la familia.",
+  "audiencia": "VSE y sus clientes, productores de normas, y proveedores de herramientas y de metodologías.",
+  "perfiles": [
+    "Básico"
+  ],
+  "contenidoPrincipal": [
+    "Situaciones de conformidad y cómo declarar conformidad con el documento (cap. 4)",
+    "Especificación del perfil, relación con las normas base y condiciones mínimas para usar el Perfil Básico (cap. 6)",
+    "Requisitos del proceso de Gestión del Proyecto: propósito y requisitos (7.2)",
+    "Requisitos del proceso de Implementación de Software: propósito y requisitos (7.3)",
+    "Anexo A (normativo): referencias a los documentos base y correspondencia con las tareas de ISO/IEC 12207",
+    "Anexo B (informativo): modelo de referencia de procesos (PRM) del Perfil Básico"
+  ],
+  "normasVinculadas": [
+    "29110-2-1",
+    "29110-3-2",
+    "29110-5-1-1",
+    "29110-5-1-2",
+    "29110-5-1-3"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 4-1: Software engineering — Profile specifications: Generic profile group (ISO/IEC Standard No. 29110-4-1:2018). ISO.",
+      "url": "https://www.iso.org/standard/67223.html"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). ISO/IEC 29110-4-1:2018 [Vista previa oficial: índice, prólogo, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-4-1%7Bed2.0%7Den.pdf"
+    },
+    {
+      "cita": "O'Connor, R. V., & Laporte, C. Y. (2017). The evolution of the ISO/IEC 29110 set of standards and guides. International Journal of Information Technologies and Systems Approach, 10(1), 1–21.",
+      "url": "https://doi.org/10.4018/IJITSA.2017010101"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/67223.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 6,
+  "apartados": [
+    {
+      "codigo": "PB.1",
+      "nombre": "Conformidad y condiciones de uso",
+      "proceso": "Especificación del Perfil Básico",
+      "actividad": "Conformidad y condiciones mínimas (cap. 4 y 6)",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "PB.1.1",
+          "enunciado": "Antes de adoptar el Perfil Básico, la VSE revisó si cumple las condiciones mínimas de uso que fija la especificación.",
+          "productoEsperado": "Registro de la revisión de condiciones mínimas",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 1
+        },
+        {
+          "codigo": "PB.1.2",
+          "enunciado": "La VSE definió qué tipo de conformidad declarará con la especificación y a qué proyectos se aplica.",
+          "productoEsperado": "Declaración de conformidad y su alcance",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "PB.2",
+      "nombre": "Requisitos de Gestión del Proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "Especificación del proceso (7.2)",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "PB.2.1",
+          "enunciado": "Para cada requisito de Gestión del Proyecto de la especificación, la VSE puede señalar la práctica que lo cumple.",
+          "productoEsperado": "Matriz requisito–práctica de Gestión del Proyecto",
+          "rolResponsable": "GP",
+          "orden": 1
+        },
+        {
+          "codigo": "PB.2.2",
+          "enunciado": "Los proyectos conservan los productos de trabajo de gestión que demuestran el cumplimiento de esos requisitos ante una auditoría.",
+          "productoEsperado": "Evidencias de gestión en el repositorio del proyecto",
+          "rolResponsable": "GP",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "PB.3",
+      "nombre": "Requisitos de Implementación de Software",
+      "proceso": "Implementación de Software",
+      "actividad": "Especificación del proceso (7.3)",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "PB.3.1",
+          "enunciado": "Para cada requisito de Implementación de Software de la especificación, la VSE puede señalar la práctica que lo cumple.",
+          "productoEsperado": "Matriz requisito–práctica de Implementación de Software",
+          "rolResponsable": "LT, ET",
+          "orden": 1
+        },
+        {
+          "codigo": "PB.3.2",
+          "enunciado": "Los proyectos conservan los productos de trabajo técnicos que demuestran el cumplimiento de esos requisitos ante una auditoría.",
+          "productoEsperado": "Evidencias técnicas en el repositorio del proyecto",
+          "rolResponsable": "LT, ET",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "PB.4",
+      "nombre": "Relación con las normas base",
+      "proceso": "Especificación del Perfil Básico",
+      "actividad": "Anexos A y B",
+      "orden": 4,
+      "items": [
+        {
+          "codigo": "PB.4.1",
+          "enunciado": "La VSE puede relacionar sus prácticas con las tareas de ISO/IEC 12207 usando el anexo A cuando un cliente o un auditor lo pide.",
+          "productoEsperado": "Correspondencia de prácticas con ISO/IEC 12207",
+          "rolResponsable": "GP, LT",
+          "orden": 1
+        },
+        {
+          "codigo": "PB.4.2",
+          "enunciado": "La VSE usa el modelo de referencia de procesos del anexo B como base para evaluar sus propios procesos.",
+          "productoEsperado": "Autoevaluación de procesos con base en el PRM",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 2
+        }
+      ]
+    }
+  ]
+}
