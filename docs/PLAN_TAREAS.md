@@ -195,7 +195,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (3): `feat(admin): familias y normas` · `feat(admin): apartados e ítems` · `test(admin): validaciones y extensibilidad`
 
 ### JEA-07 · Contenido: 3-2, 4-1, 5-1-1, 5-1-3
-- [ ] Lun 7
+- [x] Lun 7
 - Archivos: `content/iso-29110/29110-{3-2,4-1,5-1-1,5-1-3}.json`
 - Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.
 - Commits (4): uno por norma

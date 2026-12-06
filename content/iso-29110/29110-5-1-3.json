@@ -1,0 +1,167 @@
+{
+  "codigo": "ISO/IEC TR 29110-5-1-3",
+  "slug": "29110-5-1-3",
+  "titulo": "Guía de gestión e ingeniería del Perfil Intermedio",
+  "edicion": "2017",
+  "tipo": "Guías",
+  "proposito": "Guiar a las VSE que ya aplican el Perfil Básico y llevan varios proyectos en paralelo con más de un equipo, añadiendo la gestión del negocio y, cuando hace falta, la gestión de adquisiciones a los procesos de proyecto e implementación.",
+  "introduccion": "La parte 5-1-3 es la guía del Perfil Intermedio, el tercer escalón del grupo genérico de perfiles de software. Se dirige a VSE que ya conocen o aplican la guía del Perfil Básico (29110-5-1-2) y que desarrollan más de un proyecto a la vez, con más de un equipo de trabajo, siempre en software no crítico. Se construyó a partir de la guía del Perfil Básico, modificando y añadiendo procesos, tareas, productos de trabajo y roles, y puede usarse con cualquier enfoque de desarrollo, sea ágil, incremental o guiado por pruebas.\n\nA Gestión del Proyecto e Implementación de Software suma dos procesos. Gestión del Negocio busca oportunidades, evalúa los acuerdos y las solicitudes de los clientes frente a los objetivos y recursos de la organización, provee los recursos que necesitan los proyectos, los supervisa a todos, aprovecha las lecciones aprendidas y protege la propiedad intelectual y la seguridad de la información. Gestión de Adquisiciones es condicional: solo se aplica cuando la VSE necesita obtener un producto o servicio de un proveedor. Los beneficios que declara son controlar varios proyectos a la vez, reutilizar componentes existentes, como código y documentos, y medir y mejorar los procesos de forma continua.\n\nLa edición publicada es el informe técnico ISO/IEC TR 29110-5-1-3:2017 (primera edición, febrero de 2017), de pago en el catálogo de IEC. Según el catálogo de ISO, este informe está en revisión y será reemplazado en los próximos meses por una nueva edición como Norma Internacional, ISO/IEC 29110-5-1-3, «Software engineering guidelines for the generic Intermediate profile». Los ítems de esta lista se derivan de los objetivos del proceso de Gestión del Negocio y de los beneficios del perfil publicados en la vista previa oficial.",
+  "audiencia": "VSE de hasta 25 personas que conocen o aplican la guía del Perfil Básico, desarrollan software no crítico y gestionan más de un proyecto a la vez.",
+  "perfiles": [
+    "Intermedio"
+  ],
+  "contenidoPrincipal": [
+    "Proceso de Gestión del Negocio: propósito, objetivos, productos de trabajo, roles y actividades (cap. 6)",
+    "Proceso de Gestión del Proyecto para varios proyectos en paralelo (cap. 7)",
+    "Proceso de Implementación de Software (cap. 8)",
+    "Proceso condicional de Gestión de Adquisiciones, para obtener productos o servicios de un proveedor (cap. 9)",
+    "Roles, descripción de productos de trabajo y requisitos de las herramientas de software (cap. 10 a 12)",
+    "Anexo A: paquetes de despliegue; anexo B: correspondencia de objetivos con ISO/IEC/IEEE 12207 e ISO 9001"
+  ],
+  "normasVinculadas": [
+    "29110-4-1",
+    "29110-5-1-2",
+    "29110-5-3"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2017). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-1-3: Software engineering — Management and engineering guide: Generic profile group — Intermediate profile (ISO/IEC TR 29110-5-1-3:2017). ISO.",
+      "url": "https://www.iso.org/standard/69603.html"
+    },
+    {
+      "cita": "International Electrotechnical Commission. (2017). ISO/IEC TR 29110-5-1-3:2017 [Ficha de catálogo: edición 1.0, 78 páginas]. IEC Webstore.",
+      "url": "https://webstore.iec.ch/publication/60040"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2017). ISO/IEC TR 29110-5-1-3:2017 [Vista previa oficial: índice, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-5-1-3%7Bed1.0%7Den.pdf"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2017). ISO/IEC TR 29110-5-1-3:2017 [Vista previa: visión general y objetivos del proceso de Gestión del Negocio]. iTeh Standards.",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/cb449e62-000e-4dd4-9a93-18b8812f735f/iso-iec-tr-29110-5-1-3-2017"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (s. f.). Systems and software engineering — Life cycle profiles for very small entities (VSEs) — Part 5-1-3: Software engineering guidelines for the generic Intermediate profile (ISO/IEC 29110-5-1-3) [Nueva edición en preparación]. ISO.",
+      "url": "https://www.iso.org/standard/86298.html"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/69603.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 9,
+  "apartados": [
+    {
+      "codigo": "GN",
+      "nombre": "Gestión del Negocio",
+      "proceso": "Gestión del Negocio",
+      "actividad": "Objetivos del proceso",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GN-1",
+          "enunciado": "Las oportunidades y las solicitudes de los clientes se evalúan frente a los objetivos y recursos de la VSE antes de iniciar un proyecto.",
+          "productoEsperado": "Oportunidades evaluadas; propuesta o acuerdo",
+          "rolResponsable": "Dirección de la VSE, CL",
+          "orden": 1
+        },
+        {
+          "codigo": "GN-2",
+          "enunciado": "Lo que se entrega al cliente cumple los requisitos acordados.",
+          "productoEsperado": "Configuración de software aceptada por el cliente",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 2
+        },
+        {
+          "codigo": "GN-3",
+          "enunciado": "La VSE dispone del personal que necesitan sus proyectos y mantiene sus competencias según las necesidades del negocio.",
+          "productoEsperado": "Registro de recursos humanos",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 3
+        },
+        {
+          "codigo": "GN-4",
+          "enunciado": "Todos los proyectos cuentan con la infraestructura y los servicios que necesitan durante su ciclo de vida.",
+          "productoEsperado": "Solicitudes de recursos de infraestructura y servicios atendidas",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 4
+        },
+        {
+          "codigo": "GN-5",
+          "enunciado": "Se recogen y analizan medidas de todos los proyectos y se usan para mejorar o mantener los procesos de la VSE.",
+          "productoEsperado": "Medidas de los proyectos; registro de mejora de procesos",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 5
+        },
+        {
+          "codigo": "GN-6",
+          "enunciado": "La propiedad intelectual y la seguridad de los activos y de la información de la VSE están protegidas según un plan.",
+          "productoEsperado": "Plan de protección de seguridad y propiedad intelectual",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 6
+        },
+        {
+          "codigo": "GN-7",
+          "enunciado": "Existe un repositorio organizacional protegido que integra la documentación relevante de los proyectos.",
+          "productoEsperado": "Repositorio organizacional",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 7
+        }
+      ]
+    },
+    {
+      "codigo": "GP",
+      "nombre": "Gestión del Proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "Varios proyectos en paralelo",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "GP-1",
+          "enunciado": "Cada proyecto tiene su plan y lo comparte con Gestión del Negocio para que la dirección supervise todos los proyectos.",
+          "productoEsperado": "Plan del proyecto",
+          "rolResponsable": "GP",
+          "orden": 1
+        },
+        {
+          "codigo": "GP-2",
+          "enunciado": "Cada proyecto registra sus lecciones aprendidas y las incorpora al repositorio organizacional.",
+          "productoEsperado": "Registro de lecciones aprendidas del proyecto",
+          "rolResponsable": "GP, ET",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "IS",
+      "nombre": "Implementación de Software",
+      "proceso": "Implementación de Software",
+      "actividad": "Reutilización",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "IS-1",
+          "enunciado": "Los proyectos buscan en el repositorio organizacional componentes existentes, como código o documentos, y los reutilizan cuando conviene.",
+          "productoEsperado": "Componentes reutilizados identificados en el proyecto",
+          "rolResponsable": "LT, ET",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "GA",
+      "nombre": "Gestión de Adquisiciones",
+      "proceso": "Gestión de Adquisiciones",
+      "actividad": "Proceso condicional",
+      "orden": 4,
+      "items": [
+        {
+          "codigo": "GA-1",
+          "enunciado": "Cuando la VSE necesita un producto o servicio de un proveedor, lo obtiene mediante una solicitud de propuesta y una orden de compra registradas.",
+          "productoEsperado": "Solicitud de propuesta; orden de compra",
+          "rolResponsable": "GP, Proveedor",
+          "orden": 1
+        }
+      ]
+    }
+  ]
+}
