@@ -11,6 +11,7 @@ import { EnlaceExterno } from "@/components/ui/enlace-externo";
 import { Icono } from "@/components/ui/icono";
 import { Table, Td, Th } from "@/components/ui/table";
 import { capitulosVecinos } from "@/domain/biblioteca";
+import { contarItems } from "@/domain/contenido";
 import { requireRol } from "@/services/auth";
 import { listarNormas, obtenerNorma } from "@/services/contenido";
 
@@ -56,7 +57,7 @@ export default async function PaginaNorma({ params }: PageProps<"/normas/[slug]"
   const porSlug = new Map(normas.map((n) => [n.slug, n]));
   const { anterior, siguiente } = capitulosVecinos(normas, slug);
   const puedeEvaluar = usuario.rol === "administrador" || usuario.rol === "evaluador";
-  const totalItems = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
+  const totalItems = contarItems(norma);
 
   return (
     <>

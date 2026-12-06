@@ -1,9 +1,11 @@
 // Acceso a familias, normas, apartados e ítems.
-// Lectura: con la sesión del usuario (RLS). Escritura: recibe el cliente como parámetro,
-// porque la usa el importador (scripts/importar-contenido.ts) con crearClienteAdmin().
-import type { SupabaseClient } from "@supabase/supabase-js";
+// Lectura y administración (JEA-06): con la sesión del usuario, así RLS decide quién escribe.
+// Importador: recibe el cliente como parámetro, porque scripts/importar-contenido.ts usa
+// crearClienteAdmin().
+import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import type { FamiliaContenido, NormaContenido } from "@/domain/contenido";
-import type { Database } from "@/lib/supabase/database.types";
+import type { ItemFormulario, NormaFormulario } from "@/domain/formularios-contenido";
+import type { Database, TablesInsert, TablesUpdate } from "@/lib/supabase/database.types";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 export type ClienteSupabase = SupabaseClient<Database>;
@@ -61,6 +63,111 @@ export async function buscarNormaPorSlug(slug: string) {
   return data;
 }
 
+export async function buscarNormaPorId(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("normas")
+    .select(`${COLUMNAS_NORMA}, ${COLUMNAS_APARTADOS}`)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) fallo(`leer la norma ${id}`, error);
+  return data;
+}
+
+// Administración (JEA-06) ----------------------------------------------------
+
+export type TablaContenido = "familias" | "normas" | "apartados" | "items";
+
+/**
+ * Por qué la base rechazó una escritura. «sin_efecto»: no cambió ninguna fila, porque
+ * ya no existe o porque RLS no lo permite (un cambio sin permiso no da error).
+ */
+export type FalloEscritura = "repetido" | "en_uso" | "invalido" | "sin_efecto";
+
+const FALLOS: Record<string, FalloEscritura> = {
+  "23505": "repetido", // código o slug ya usado
+  "23503": "en_uso", // on delete restrict: tiene normas, evaluaciones o respuestas
+  "23514": "invalido", // restricción check o cambio de norma/apartado
+  "42501": "sin_efecto", // inserción sin permiso
+};
+
+function falloEscritura(accion: string, error: PostgrestError): FalloEscritura {
+  return FALLOS[error.code] ?? fallo(accion, error);
+}
+
+/** Columnas de una norma a partir de sus campos (formulario o JSON). */
+function filaNorma({
+  contenidoPrincipal,
+  normasVinculadas,
+  enlaceOficial,
+  tipoAcceso,
+  enlaceVerificadoEl,
+  ...campos
+}: NormaFormulario) {
+  return {
+    ...campos,
+    contenido_principal: contenidoPrincipal,
+    normas_vinculadas: normasVinculadas,
+    enlace_oficial: enlaceOficial,
+    tipo_acceso: tipoAcceso,
+    enlace_verificado_el: enlaceVerificadoEl,
+  };
+}
+
+/** Columnas de un ítem a partir de sus campos. */
+function filaItem<T extends { productoEsperado: string; rolResponsable: string }>({
+  productoEsperado,
+  rolResponsable,
+  ...item
+}: T) {
+  return { ...item, producto_esperado: productoEsperado, rol_responsable: rolResponsable };
+}
+
+/**
+ * El cliente tipado no acepta un nombre de tabla genérico: se trata como «familias»
+ * (todas tienen `id`) y la fila ya llega tipada por T.
+ */
+async function tablaContenido(tabla: TablaContenido) {
+  const supabase = await crearClienteServidor();
+  return supabase.from(tabla as "familias");
+}
+
+export async function insertar<T extends TablaContenido>(
+  tabla: T,
+  fila: TablesInsert<T>,
+): Promise<{ id: string } | { fallo: FalloEscritura }> {
+  const { data, error } = await (await tablaContenido(tabla)).insert(fila as never).select("id").single();
+  if (error) return { fallo: falloEscritura(`crear en ${tabla}`, error) };
+  return { id: data.id };
+}
+
+export async function actualizar<T extends TablaContenido>(
+  tabla: T,
+  id: string,
+  cambios: TablesUpdate<T>,
+): Promise<FalloEscritura | null> {
+  const { data, error } = await (await tablaContenido(tabla)).update(cambios as never).eq("id", id).select("id");
+  if (error) return falloEscritura(`guardar en ${tabla}`, error);
+  return data.length === 0 ? "sin_efecto" : null;
+}
+
+export async function eliminar(tabla: TablaContenido, id: string): Promise<FalloEscritura | null> {
+  const { data, error } = await (await tablaContenido(tabla)).delete().eq("id", id).select("id");
+  if (error) return falloEscritura(`eliminar en ${tabla}`, error);
+  return data.length === 0 ? "sin_efecto" : null;
+}
+
+export const crearNorma = (familiaId: string, norma: NormaFormulario) =>
+  insertar("normas", { ...filaNorma(norma), familia_id: familiaId });
+
+export const cambiarNorma = (id: string, familiaId: string, norma: NormaFormulario) =>
+  actualizar("normas", id, { ...filaNorma(norma), familia_id: familiaId });
+
+export const crearItem = (apartadoId: string, item: ItemFormulario) =>
+  insertar("items", { ...filaItem(item), apartado_id: apartadoId });
+
+export const cambiarItem = (id: string, item: ItemFormulario) => actualizar("items", id, filaItem(item));
+
 // Escritura (importador) -----------------------------------------------------
 
 /** Crea o actualiza la familia por su código. Devuelve su id. */
@@ -93,23 +200,11 @@ export async function guardarNorma(
   familiaId: string,
   norma: NormaContenido,
 ): Promise<ResumenNorma> {
-  const { apartados, contenidoPrincipal, normasVinculadas, enlaceOficial, tipoAcceso, enlaceVerificadoEl, ...campos } =
-    norma;
+  const { apartados, ...campos } = norma;
 
   const { data: fila, error } = await cliente
     .from("normas")
-    .upsert(
-      {
-        ...campos,
-        familia_id: familiaId,
-        contenido_principal: contenidoPrincipal,
-        normas_vinculadas: normasVinculadas,
-        enlace_oficial: enlaceOficial,
-        tipo_acceso: tipoAcceso,
-        enlace_verificado_el: enlaceVerificadoEl,
-      },
-      { onConflict: "codigo" },
-    )
+    .upsert({ ...filaNorma(campos), familia_id: familiaId }, { onConflict: "codigo" })
     .select("id")
     .single();
   if (error) fallo(`guardar la norma ${norma.codigo}`, error);
@@ -132,12 +227,7 @@ export async function guardarNorma(
 
   const idApartado = new Map(filasApartados.map((apartado) => [apartado.codigo, apartado.id]));
   const items = apartados.flatMap((apartado) =>
-    apartado.items.map(({ productoEsperado, rolResponsable, ...item }) => ({
-      ...item,
-      apartado_id: idApartado.get(apartado.codigo)!,
-      producto_esperado: productoEsperado,
-      rol_responsable: rolResponsable,
-    })),
+    apartado.items.map((item) => ({ ...filaItem(item), apartado_id: idApartado.get(apartado.codigo)! })),
   );
   const { error: errorItems } = await cliente.from("items").upsert(items, { onConflict: "apartado_id,codigo" });
   if (errorItems) fallo(`guardar los ítems de ${norma.codigo}`, errorItems);
