@@ -7,6 +7,11 @@ export function normalizar(texto: string): string {
   return texto.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es").replace(/\s+/g, " ").trim();
 }
 
+/** id de ancla legible a partir de un texto: «Visión general» → «vision-general». */
+export function ancla(...partes: string[]): string {
+  return normalizar(partes.join(" ")).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export interface GrupoBiblioteca<T extends Norma = Norma> {
   tipo: string;
   normas: T[];

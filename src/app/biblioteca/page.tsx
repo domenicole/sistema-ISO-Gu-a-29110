@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Buscador } from "@/components/biblioteca/buscador";
 import { IndiceFamilia } from "@/components/biblioteca/indice-familia";
 import { ResultadosBusqueda } from "@/components/biblioteca/resultados-busqueda";
+import { estilosBoton } from "@/components/ui/button";
 import { EncabezadoPagina } from "@/components/ui/estados";
 import { buscar } from "@/domain/biblioteca";
 import { requireRol } from "@/services/auth";
@@ -23,6 +25,11 @@ export default async function PaginaBiblioteca({ searchParams }: PageProps<"/bib
       <EncabezadoPagina
         titulo="Biblioteca"
         descripcion="Partes de cada familia de normas, organizadas por tipo como capítulos de un libro."
+        acciones={
+          <Link href="/biblioteca/mapa" className={estilosBoton("secundario")}>
+            Ver mapa
+          </Link>
+        }
       />
       <Buscador consulta={consulta} />
       {consulta ? <Busqueda consulta={consulta} /> : <Indice />}

@@ -182,7 +182,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(m2): ficha de norma` · `feat(m3): botón de acceso con tipo de acceso`
 
 ### JEA-05 · Mapa de la familia (RF-03)
-- [ ] Lun 7
+- [x] Lun 7
 - Archivos: `src/app/biblioteca/mapa/`
 - Qué hacer: mapa gráfico por grupos y relaciones, generado desde los datos (sin nombres fijos), cada nodo abre su ficha, operable con teclado y con alternativa textual.
 - Commits (1): `feat(m1): mapa gráfico navegable de la familia`

@@ -1,11 +1,6 @@
-import { agruparPorTipo, normalizar } from "@/domain/biblioteca";
+import { agruparPorTipo, ancla } from "@/domain/biblioteca";
 import type { Familia, Norma } from "@/domain/contenido";
 import { TarjetaNorma } from "./tarjeta-norma";
-
-/** id de ancla legible a partir de un texto: «Visión general» → «vision-general». */
-function ancla(...partes: string[]): string {
-  return normalizar(partes.join(" ")).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
 
 /**
  * Índice de una familia como libro: tabla de contenido con un capítulo por tipo
