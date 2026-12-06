@@ -168,7 +168,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(m1): índice por grupos y navegación por capítulos` · `feat(m1): buscador por palabra clave`
 
 ### JEA-04 · Ficha y acceso al documento (M2, M3, RF-02, RF-04)
-- [ ] Dom 6
+- [ ] Dom 6 · Código listo; falta comprobar las 14 fichas cuando estén todos los JSON. «Evaluar» envía un POST a `/evaluaciones/nueva` con `norma` = slug (acordado con SAR-03)
 - Archivos: `src/app/normas/[slug]/`
 - Qué hacer: todos los campos de M2, introducción y fuentes, botón «Descargar o consultar norma» (pestaña nueva) con etiqueta Gratuito / De pago / Institucional, botón «Evaluar» hacia la lista (coordinar con Saray).
 - Terminado cuando: las 14 fichas abren, ningún dato falta y cargan en menos de 2 s (RNF-04).

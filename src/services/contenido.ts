@@ -1,5 +1,6 @@
 // Servicio de contenido (contrato de CONTEXTO, sección 8): biblioteca, fichas y listas
 // de verificación leen las normas desde aquí. Convierte las filas a los tipos del dominio.
+import { cache } from "react";
 import {
   leerFuentes,
   porOrden,
@@ -68,8 +69,11 @@ export async function listarNormasConApartados(): Promise<NormaConApartados[]> {
   return (await contenido.listarNormasConApartados()).map(aNormaConApartados);
 }
 
-/** Norma con sus apartados e ítems ordenados, o null si el slug no existe. */
-export async function obtenerNorma(slug: string): Promise<NormaConApartados | null> {
+/**
+ * Norma con sus apartados e ítems ordenados, o null si el slug no existe.
+ * `cache`: la ficha la pide para el título y para la página con una sola consulta.
+ */
+export const obtenerNorma = cache(async (slug: string): Promise<NormaConApartados | null> => {
   const fila = await contenido.buscarNormaPorSlug(slug);
   return fila ? aNormaConApartados(fila) : null;
-}
+});
