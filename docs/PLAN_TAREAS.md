@@ -137,7 +137,8 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (4): uno por norma, `content: ficha y lista 29110-X-Y`
 
 ### DOM-08 · Pruebas E2E de acceso por rol
-- [ ] Mar 8
+- [x] Mar 8 · Hecho el Dom 6: 24 pruebas que pasan contra Supabase local (también repetidas junto a `usuarios` y `estructura`). Las 3 de «sin sesión» no usan la base y sirven contra un despliegue. POR VERIFICAR: el resultado en el CI al abrir el PR.
+- **Aviso (Dom 6):** en Windows falla `biblioteca.spec.ts` («contenido real de content/») con `spawnSync npx ENOENT`: allí `npx` es `npx.cmd`. No es de DOM-08; lo corrige quien tenga esa prueba (JEA).
 - Archivos: `tests/e2e/auth.spec.ts`
 - Qué probar: login correcto e incorrecto, redirecciones, cada rol frente a rutas prohibidas, accesibilidad del login y de usuarios.
 - Commits (1): `test(e2e): acceso y permisos por rol`
