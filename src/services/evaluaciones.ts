@@ -205,3 +205,20 @@ export async function cerrarEvaluacion(id: unknown): Promise<string | null> {
     ? "No se encontró la evaluación o ya estaba cerrada. Actualiza la página."
     : "No se pudo cerrar la evaluación. Inténtalo de nuevo.";
 }
+
+/**
+ * Nueva evaluación a partir de una cerrada (RF-14): copia sus respuestas con responsable,
+ * fecha, observación y acción de mejora, para registrar solo lo que cambió. Las evidencias
+ * no se copian: se adjuntan las vigentes. Si ya hay una abierta de esa organización y norma,
+ * lleva a ella en vez de duplicarla.
+ */
+export async function nuevaDesdeAnterior(id: unknown): Promise<{ evaluacionId: string } | { error: string }> {
+  await requireRol("administrador", "evaluador");
+  const valido = idValido.safeParse(id);
+  const anterior = valido.success ? await evaluaciones.buscarParaCopiar(valido.data) : null;
+  if (!anterior) return { error: "No se encontró la evaluación. Actualiza la página." };
+  if (!anterior.cerrada) return { error: "Cierra esta evaluación antes de iniciar la siguiente." };
+
+  const abierta = await evaluaciones.buscarAbierta(anterior.organizacion_id, anterior.norma_id);
+  return { evaluacionId: abierta ?? (await evaluaciones.copiar(anterior)) };
+}

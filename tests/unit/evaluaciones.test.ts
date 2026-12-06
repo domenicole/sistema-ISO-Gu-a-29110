@@ -8,6 +8,7 @@ import {
   cerrarEvaluacion,
   guardarDetalle,
   historialDeOrganizacion,
+  nuevaDesdeAnterior,
   obtenerEvaluacion,
   responderItem,
 } from "@/services/evaluaciones";
@@ -21,6 +22,8 @@ vi.mock("@/repositories/evaluaciones", () => ({
   responder: vi.fn(),
   guardarDetalle: vi.fn(),
   cerrar: vi.fn(),
+  buscarParaCopiar: vi.fn(),
+  copiar: vi.fn(),
 }));
 vi.mock("@/repositories/usuarios", () => ({
   idDeLaSesion: vi.fn(),
@@ -332,5 +335,58 @@ describe("cerrarEvaluacion (RF-14)", () => {
   ] as const)("traduce el fallo %s", async (fallo, mensaje) => {
     vi.mocked(evaluaciones.cerrar).mockResolvedValue(fallo);
     await expect(cerrarEvaluacion(EVALUACION)).resolves.toContain(mensaje);
+  });
+});
+
+describe("nuevaDesdeAnterior (RF-14)", () => {
+  const anterior = {
+    organizacion_id: "o1",
+    norma_id: "n1",
+    porcentaje: 50,
+    estado: "En progreso",
+    cerrada: true,
+    respuestas: [
+      { item_id: ITEM, valor: "P", observacion: "", responsable: "Ana", fecha: null, accion_mejora: "Completar" },
+    ],
+  };
+
+  beforeEach(() => {
+    vi.mocked(evaluaciones.buscarParaCopiar).mockResolvedValue(anterior);
+    vi.mocked(evaluaciones.copiar).mockResolvedValue(NUEVA);
+  });
+
+  it("copia la evaluación cerrada y devuelve la nueva", async () => {
+    await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ evaluacionId: NUEVA });
+    expect(evaluaciones.buscarAbierta).toHaveBeenCalledWith("o1", "n1");
+    expect(evaluaciones.copiar).toHaveBeenCalledWith(anterior);
+  });
+
+  it("si ya hay una abierta de esa organización y norma, lleva a ella", async () => {
+    vi.mocked(evaluaciones.buscarAbierta).mockResolvedValue(EVALUACION);
+    await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ evaluacionId: EVALUACION });
+    expect(evaluaciones.copiar).not.toHaveBeenCalled();
+  });
+
+  it("no parte de una evaluación abierta", async () => {
+    vi.mocked(evaluaciones.buscarParaCopiar).mockResolvedValue({ ...anterior, cerrada: false });
+    await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ error: expect.stringContaining("Cierra") });
+    expect(evaluaciones.copiar).not.toHaveBeenCalled();
+  });
+
+  it("el consultor no la crea", async () => {
+    conRol("consultor");
+    await expect(nuevaDesdeAnterior(EVALUACION)).rejects.toThrow("redirect:/sin-permiso");
+    expect(evaluaciones.copiar).not.toHaveBeenCalled();
+  });
+
+  it.each(["1;drop", undefined])("con un id inválido (%o) no consulta la base", async (id) => {
+    await expect(nuevaDesdeAnterior(id)).resolves.toEqual({ error: expect.stringContaining("No se encontró") });
+    expect(evaluaciones.buscarParaCopiar).not.toHaveBeenCalled();
+  });
+
+  it("si no existe no crea nada", async () => {
+    vi.mocked(evaluaciones.buscarParaCopiar).mockResolvedValue(null);
+    await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ error: expect.stringContaining("No se encontró") });
+    expect(evaluaciones.copiar).not.toHaveBeenCalled();
   });
 });

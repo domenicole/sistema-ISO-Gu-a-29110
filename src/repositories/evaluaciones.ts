@@ -109,3 +109,43 @@ export async function cerrar(id: string) {
   // Sin permiso, con un id que no existe o ya cerrada no hay error: no cambia ninguna fila.
   return data.length === 1 ? null : "no_encontrada";
 }
+
+/** Lo que se copia de una evaluación para empezar la siguiente (RF-14), o null si no existe. */
+export async function buscarParaCopiar(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .select(
+      "organizacion_id, norma_id, porcentaje, estado, cerrada, respuestas(item_id, valor, observacion, responsable, fecha, accion_mejora)",
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (error) fallo("leer la evaluación anterior", error);
+  return data;
+}
+
+export type EvaluacionACopiar = NonNullable<Awaited<ReturnType<typeof buscarParaCopiar>>>;
+
+/**
+ * Crea una evaluación con el resultado y las respuestas de `anterior`; el evaluador y la
+ * fecha los pone la base. Si no se pueden copiar las respuestas, la borra. Devuelve su id.
+ */
+export async function copiar(anterior: EvaluacionACopiar): Promise<string> {
+  const { organizacion_id, norma_id, porcentaje, estado, respuestas } = anterior;
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .insert({ organizacion_id, norma_id, porcentaje, estado })
+    .select("id")
+    .single();
+  if (error) fallo("crear la evaluación", error);
+
+  if (respuestas.length > 0) {
+    const copia = await supabase.from("respuestas").insert(respuestas.map((r) => ({ ...r, evaluacion_id: data.id })));
+    if (copia.error) {
+      await supabase.from("evaluaciones").delete().eq("id", data.id);
+      fallo("copiar las respuestas", copia.error);
+    }
+  }
+  return data.id;
+}
