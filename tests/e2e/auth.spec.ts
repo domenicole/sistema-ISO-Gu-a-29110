@@ -1,19 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
+import { entrar } from "./apoyo";
 
 // Necesita Supabase LOCAL con los datos de desarrollo: se omite en cualquier otro caso,
 // para no tocar nunca cuentas de la nube. DOM-04 lo levanta también en el CI.
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const secreta = process.env.SUPABASE_SECRET_KEY ?? "";
 test.skip(!url.startsWith("http://127.0.0.1") || !secreta, "Requiere Supabase local");
-
-const CLAVE = "Local-29110";
-
-async function entrar(page: Page, correo: string, clave = CLAVE) {
-  await page.goto("/login");
-  await page.getByLabel("Correo").fill(correo);
-  await page.getByLabel("Contraseña").fill(clave);
-  await page.getByRole("button", { name: "Iniciar sesión" }).click();
-}
 
 // El aviso de Next también usa role="alert": se busca solo el del formulario.
 const aviso = (page: Page) => page.locator("form [role=alert]");

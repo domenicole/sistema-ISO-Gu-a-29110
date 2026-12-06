@@ -1,7 +1,7 @@
 // Permisos por rol aplicados por la base (RNF-03): se llama a la API directamente,
 // sin pasar por la aplicación.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { clienteAnonimo, clienteDe, clienteServicio, CLAVE, hayLocal } from "./apoyo";
+import { borrarCuentas, clienteAnonimo, clienteDe, clienteServicio, CLAVE, hayLocal } from "./apoyo";
 
 type Cliente = ReturnType<typeof clienteAnonimo>;
 
@@ -47,8 +47,7 @@ describe.skipIf(!hayLocal)("políticas RLS (Supabase local)", () => {
     await servicio.from("organizaciones").delete().in("id", ids);
     await servicio.from("normas").delete().eq("codigo", FAMILIA);
     await servicio.from("familias").delete().eq("codigo", FAMILIA);
-    const { data: perfiles } = await servicio.from("usuarios").select("id").eq("correo", INACTIVA);
-    for (const { id } of perfiles ?? []) await servicio.auth.admin.deleteUser(id);
+    await borrarCuentas(INACTIVA);
   }
 
   beforeAll(async () => {
