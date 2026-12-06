@@ -235,7 +235,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(org): registro y listado` · `feat(org): edición, baja y organización activa`
 
 ### SAR-03 · Lista de verificación (M4, RF-06, RF-07, RNF-01, RNF-02)
-- [ ] Dom 6 · Depende de DOM-02, JEA-02, DAN-01
+- [ ] Dom 6 · Depende de DOM-02, JEA-02, DAN-01 · Crear, listar y marcar listos; falta recalcular porcentaje y estado con `calcularCumplimiento` cuando se fusione DAN-01
 - Archivos: `src/app/evaluaciones/`, `src/{services,repositories}/evaluaciones.ts`
 - Qué hacer:
   - Crear evaluación para organización activa + norma.

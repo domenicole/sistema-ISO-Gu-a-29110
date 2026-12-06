@@ -5,18 +5,24 @@ import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { accionElegirActiva } from "./acciones";
 
-/** Elige la organización con la que se evalúa al pulsar «Evaluar» en una ficha. */
+/**
+ * Elige la organización con la que se evalúa al pulsar «Evaluar» en una ficha.
+ * Con `norma` (slug), al elegirla abre directamente la lista de verificación.
+ */
 export function SelectorActiva({
   organizaciones,
   activaId,
+  norma,
 }: {
   organizaciones: { id: string; nombre: string }[];
   activaId?: string;
+  norma?: string;
 }) {
   const [estado, accion, pendiente] = useActionState(accionElegirActiva, {});
 
   return (
     <form action={accion} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+      {norma ? <input type="hidden" name="norma" value={norma} /> : null}
       <div className="sm:w-80">
         {/* key: tras guardar, el <select> se vuelve a montar con la organización real. */}
         <Select
@@ -31,7 +37,7 @@ export function SelectorActiva({
       </div>
       <div>
         <Button type="submit" variante="secundario" disabled={pendiente}>
-          Usar como activa
+          {norma ? "Usar y evaluar" : "Usar como activa"}
         </Button>
       </div>
       {/* Siempre presente para que los lectores de pantalla anuncien el mensaje. */}

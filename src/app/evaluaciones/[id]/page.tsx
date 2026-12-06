@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ListaVerificacion } from "@/components/evaluaciones/lista-verificacion";
+import { Badge } from "@/components/ui/badge";
+import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
+import { formatearFecha } from "@/components/ui/formato";
+import { Icono } from "@/components/ui/icono";
+import { requireRol } from "@/services/auth";
+import { obtenerEvaluacion } from "@/services/evaluaciones";
+
+export async function generateMetadata({ params }: PageProps<"/evaluaciones/[id]">): Promise<Metadata> {
+  const evaluacion = await obtenerEvaluacion((await params).id);
+  return {
+    title: evaluacion
+      ? `${evaluacion.norma.codigo} · ${evaluacion.organizacion.nombre} · ISO-Guía 29110`
+      : "Evaluación no encontrada · ISO-Guía 29110",
+  };
+}
+
+/**
+ * Lista de verificación de una norma para una organización (M4). Administrador y
+ * evaluador marcan cada ítem con un clic; el consultor y las evaluaciones cerradas solo se leen.
+ */
+export default async function PaginaEvaluacion({ params }: PageProps<"/evaluaciones/[id]">) {
+  const usuario = await requireRol();
+  const evaluacion = await obtenerEvaluacion((await params).id);
+  if (!evaluacion) notFound();
+  const { norma, organizacion } = evaluacion;
+  const editable = !evaluacion.cerrada && (usuario.rol === "administrador" || usuario.rol === "evaluador");
+  const totalItems = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
+  const respondidos = Object.keys(evaluacion.respuestas).length;
+
+  return (
+    <>
+      <nav aria-label="Ruta de navegación">
+        <ol className="flex flex-wrap items-center gap-1.5 text-label-md text-on-surface-subtle">
+          <li>
+            <Link href="/organizaciones" className="hover:text-corporate">
+              Organizaciones
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <Icono nombre="chevron-right" className="size-3.5" />
+          </li>
+          <li>
+            <Link href={`/organizaciones/${organizacion.id}`} className="hover:text-corporate">
+              {organizacion.nombre}
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <Icono nombre="chevron-right" className="size-3.5" />
+          </li>
+          <li aria-current="page" className="text-on-surface">
+            {norma.codigo}
+          </li>
+        </ol>
+      </nav>
+
+      <EncabezadoPagina
+        titulo={`${norma.codigo} · ${norma.titulo}`}
+        descripcion={`${organizacion.nombre} · ${formatearFecha(evaluacion.fecha)} · Evaluador: ${evaluacion.evaluador ?? "sin registrar"}`}
+        acciones={
+          <>
+            <Badge tono="info">{evaluacion.estado}</Badge>
+            {evaluacion.cerrada ? <Badge tono="neutral">Cerrada</Badge> : null}
+            <Badge tono="neutral">
+              {respondidos} de {totalItems} ítems respondidos
+            </Badge>
+          </>
+        }
+      />
+
+      {norma.apartados.length > 0 ? (
+        <ListaVerificacion
+          evaluacionId={evaluacion.id}
+          apartados={norma.apartados}
+          respuestas={evaluacion.respuestas}
+          editable={editable}
+        />
+      ) : (
+        <SinResultados titulo="Esta norma aún no tiene ítems en su lista de verificación." />
+      )}
+    </>
+  );
+}

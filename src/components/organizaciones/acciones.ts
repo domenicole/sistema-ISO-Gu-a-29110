@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { excedeVSE } from "@/domain/organizaciones";
+import { abrirEvaluacion } from "@/services/evaluaciones";
 import {
   crearOrganizacion,
   editarOrganizacion,
@@ -53,8 +54,17 @@ export async function accionEliminarOrganizacion(_previo: EstadoCambio, datos: F
   redirect("/organizaciones");
 }
 
+/** Elige la organización activa; si se llegó desde «Evaluar», sigue a la lista de verificación. */
 export async function accionElegirActiva(_previo: EstadoCambio, datos: FormData): Promise<EstadoCambio> {
-  const mensaje = await elegirOrganizacionActiva(datos.get("id"));
+  const id = datos.get("id");
+  const mensaje = await elegirOrganizacionActiva(id);
+  if (mensaje) return { mensaje };
+
+  const norma = datos.get("norma");
+  if (norma !== null) {
+    const resultado = await abrirEvaluacion(norma, id);
+    if ("evaluacionId" in resultado) redirect(`/evaluaciones/${resultado.evaluacionId}`);
+  }
   refresh();
-  return mensaje ? { mensaje } : {};
+  return {};
 }
