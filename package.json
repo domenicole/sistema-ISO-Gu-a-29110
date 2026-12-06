@@ -18,6 +18,7 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript > src/lib/supabase/database.types.ts",
     "content:import": "tsx --conditions=react-server --env-file=.env.local scripts/importar-contenido.ts",
+    "content:links": "tsx scripts/verificar-enlaces.ts",
     "graph": "graphify update ."
   },
   "dependencies": {
