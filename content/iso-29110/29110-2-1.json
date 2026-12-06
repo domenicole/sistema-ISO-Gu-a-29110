@@ -1,0 +1,128 @@
+{
+  "codigo": "ISO/IEC 29110-2-1",
+  "slug": "29110-2-1",
+  "titulo": "Marco y taxonomía de perfiles",
+  "edicion": "2015 + Amd 1:2022",
+  "tipo": "Perfiles",
+  "proposito": "Establecer la lógica con la que se definen y se aplican los perfiles para entidades muy pequeñas, los elementos comunes a todos los perfiles normalizados (estructura, conformidad y evaluación) y la taxonomía que los clasifica.",
+  "introduccion": "La parte 2-1 es el marco de la familia: no explica cómo trabajar en un proyecto, sino cómo se construyen los perfiles. Describe qué es un perfil (un paquete de elementos tomados de normas base como la ISO/IEC/IEEE 12207 y la 15288), cómo se seleccionan y se preparan esas normas base, cómo se relacionan las normas de proceso con las de producto y cómo un grupo de perfiles puede graduarse, de menor a mayor exigencia, o empaquetarse. Con esa base presenta la taxonomía: el grupo de ingeniería de software (Entrada, Básico, Intermedio y Avanzado), el de ingeniería de sistemas, el de gestión organizacional y el de prestación de servicios. El último capítulo da pautas para especificar nuevos perfiles.\n\nEn conformidad fija reglas que sorprenden a quien viene de otras normas. Los perfiles normalizados ya vienen adaptados, así que no se permite adaptarlos ni cumplirlos parcialmente (salvo los casos excepcionales que la propia norma señala) y no existen niveles de conformidad. Sí se aceptan extensiones, siempre que no cambien el significado de lo definido ni impidan cumplir el perfil. La organización que declare conformidad debe indicar con qué perfil y demostrarla con evidencias: productos de entrada y salida de los procesos y productos de trabajo con el contenido obligatorio. Si no alcanza el perfil completo, puede declarar conformidad limitada con las normas base incluidas, siempre que estas admitan cumplimiento parcial o adaptado.\n\nSe dirige a quienes redactan y revisan perfiles, a los autores de otras partes de la serie y a los de perfiles propios de un dominio; la propia norma señala que no está pensada para las entidades muy pequeñas, que encuentran su orientación en la visión general y en las guías de cada perfil. La edición de noviembre de 2015 reemplaza a la ISO/IEC 29110-2:2011, y la enmienda 1 de 2022 solo actualiza referencias y hace mejoras editoriales.",
+  "audiencia": "Autores y revisores de perfiles normalizados, autores de otras partes de la serie y de perfiles propios de un dominio, proveedores de herramientas y de metodologías. No está dirigida a las entidades muy pequeñas.",
+  "perfiles": ["Entrada", "Básico", "Intermedio", "Avanzado"],
+  "contenidoPrincipal": [
+    "Alcance y público objetivo (cláusula 1)",
+    "Conformidad con perfiles normalizados: adaptación y exclusiones, extensiones y relación con las normas base (cláusula 2)",
+    "Términos y definiciones, como perfil Avanzado, evaluador e indicador de evaluación (cláusula 4)",
+    "Conceptos básicos, propósito y preparación de perfiles: selección de normas base y de elementos, y refinamiento (cláusula 6)",
+    "Cómo preparar perfiles de normas de software y de sistemas: productos, procesos y su relación, perfiles graduados y empaquetados (cláusula 7)",
+    "Principios de la taxonomía: dimensiones para clasificar las VSE, graduar y empaquetar un grupo de perfiles (cláusula 8)",
+    "Taxonomía de perfiles: grupos de ingeniería de software, de sistemas, de gestión organizacional y de prestación de servicios (cláusula 9)",
+    "Guía para especificar perfiles: reglas, proceso, contenido y tablas de ejemplo (cláusula 10)"
+  ],
+  "normasVinculadas": ["29110-1-1", "29110-4-1"],
+  "fuentes": [
+    {
+      "cita": "ISO/IEC. (2015). Software Engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 2-1: Framework and taxonomy (ISO/IEC 29110-2-1:2015). Vista previa pública del editor VDE Verlag (portada, índice, prólogo, introducción y cláusulas 1 a 4). Consultado el 6 de diciembre de 2026.",
+      "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-2-1%7Bed1.0%7Den.pdf"
+    },
+    {
+      "cita": "ISO/IEC. (2022). Software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 2-1: Framework and taxonomy — Amendment 1: Update of references and editorial improvements (ISO/IEC 29110-2-1:2015/Amd 1:2022). Ficha del catálogo de ISO. Consultado el 6 de diciembre de 2026.",
+      "url": "https://www.iso.org/standard/82492.html"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/62712.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 3,
+  "apartados": [
+    {
+      "codigo": "MT.1",
+      "nombre": "Conformidad con un perfil normalizado",
+      "proceso": "Declarar conformidad",
+      "actividad": "Cláusula 2",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "MT.1.1",
+          "enunciado": "La organización identifica con qué perfil concreto reclama conformidad y lo declara de forma explícita.",
+          "productoEsperado": "Declaración de conformidad que nombra el perfil",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "MT.1.2",
+          "enunciado": "La organización entiende que un perfil normalizado no se adapta ni se cumple parcialmente (salvo los casos que la norma indica) y que no hay niveles de conformidad, por lo que planifica cubrir todos sus requisitos obligatorios.",
+          "productoEsperado": "Plan que cubre todos los requisitos obligatorios del perfil",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "MT.1.3",
+          "enunciado": "Los requisitos obligatorios de los procesos del ciclo de vida están respaldados por los productos de entrada y de salida que se usan como evidencia.",
+          "productoEsperado": "Productos de entrada y salida de cada proceso",
+          "rolResponsable": "",
+          "orden": 3
+        },
+        {
+          "codigo": "MT.1.4",
+          "enunciado": "Los productos de información obligatorios y su contenido están respaldados por productos de trabajo conformes, aunque no se publiquen como documento aparte (pueden estar en un repositorio, repartidos en varios documentos o combinados).",
+          "productoEsperado": "Productos de trabajo con el contenido obligatorio",
+          "rolResponsable": "",
+          "orden": 4
+        },
+        {
+          "codigo": "MT.1.5",
+          "enunciado": "Si la organización añade elementos propios más allá del perfil, están descritos en la documentación y marcados como extensiones, y no cambian el significado de los elementos del perfil ni impiden cumplirlo.",
+          "productoEsperado": "Documentación que describe y marca las extensiones",
+          "rolResponsable": "",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "codigo": "MT.2",
+      "nombre": "Taxonomía y elección del perfil",
+      "proceso": "Elegir el perfil",
+      "actividad": "Cláusulas 8 y 9",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "MT.2.1",
+          "enunciado": "El equipo ubicó su situación en la taxonomía de perfiles (grupo de ingeniería de software, de sistemas, de gestión organizacional o de prestación de servicios) y dejó registrada la razón de la elección.",
+          "productoEsperado": "Registro del grupo de perfiles elegido y su justificación",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "MT.2.2",
+          "enunciado": "Dentro del grupo elegido, el equipo eligió entre los perfiles graduados (Entrada, Básico, Intermedio, Avanzado) según su situación actual y lo que quiere lograr.",
+          "productoEsperado": "Decisión documentada sobre el perfil que se aplicará",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "MT.2.3",
+          "enunciado": "Si no puede cumplir el perfil completo, la organización valoró si puede declarar conformidad limitada con las normas base incluidas, que solo procede cuando la norma base admite cumplimiento parcial o adaptado y no se incluyó entera en el perfil.",
+          "productoEsperado": "Análisis de conformidad limitada con las normas base",
+          "rolResponsable": "",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "MT.3",
+      "nombre": "Normas base del perfil",
+      "proceso": "Elegir el perfil",
+      "actividad": "Cláusulas 2.2.3 y 6",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "MT.3.1",
+          "enunciado": "El equipo conoce las normas base en que se apoya el perfil (por ejemplo ISO/IEC/IEEE 12207, 15288 y 15289) y sabe que, salvo indicación contraria del perfil, cumplir el perfil implica cumplir esas normas base.",
+          "productoEsperado": "Lista de normas base del perfil elegido",
+          "rolResponsable": "",
+          "orden": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "codigo": "ISO/IEC 29110-1-1",
+  "slug": "29110-1-1",
+  "titulo": "Visión general",
+  "edicion": "2024",
+  "tipo": "Visión general",
+  "proposito": "Explicar los conceptos necesarios para entender y usar la familia ISO/IEC 29110: qué es una entidad muy pequeña (VSE), por qué conviene ofrecerle perfiles hechos a su medida y cómo se organizan los documentos de la serie.",
+  "introduccion": "La familia ISO/IEC 29110 parte de una observación: la mayoría de las normas internacionales de ingeniería de software y de sistemas resulta difícil de aplicar en organizaciones pequeñas, que no tienen el personal, el presupuesto ni el tiempo para montar procesos complejos. La parte 1-1 es la puerta de entrada a la serie. Define a la entidad muy pequeña (VSE) como una empresa, organización, departamento o proyecto de hasta 25 personas y justifica por qué hacen falta perfiles, documentos y guías pensados para ellas. También indica que puede usarla una entidad más grande.\n\nUn perfil es un subconjunto de procesos, actividades, tareas y resultados tomados de normas más generales: la ISO/IEC/IEEE 12207 para software, la 15288 para sistemas y la 15289 para los productos de información. La parte 1-1 presenta el catálogo de perfiles (en ingeniería de software: Entrada, Básico, Intermedio, Avanzado y Ágil; además los grupos de ingeniería de sistemas, gestión organizacional, prestación de servicios y el perfil espacial) y explica cómo se reparten las demás partes de la serie. Aclara que la familia sirve con cualquier ciclo de vida (cascada, iterativo, incremental, evolutivo o ágil) y que quien ya sabe adaptar la 12207 o la 15288 puede usar directamente esas normas.\n\nEsta edición, junto con la parte 1-2, reemplaza al informe técnico ISO/IEC TR 29110-1:2016 e incorpora los conceptos de las partes publicadas después de él.",
+  "audiencia": "Público general que quiere entender la familia ISO/IEC 29110 y, más en concreto, quienes la usan: entidades muy pequeñas y sus clientes, evaluadores, productores de normas y proveedores de herramientas y de metodologías.",
+  "perfiles": ["Entrada", "Básico", "Intermedio", "Avanzado", "Ágil"],
+  "contenidoPrincipal": [
+    "Alcance y definición de entidad muy pequeña (VSE): hasta 25 personas",
+    "Características de una VSE y beneficios potenciales, agrupados en finanzas y recursos, relación con el cliente, procesos internos, y aprendizaje y crecimiento (cláusula 5)",
+    "Conceptos de procesos del ciclo de vida: sistemas, modelos y etapas, y tipos de productos (cláusula 6)",
+    "Conceptos de mejora de procesos, evaluación de la capacidad y evaluación de la conformidad (cláusula 7)",
+    "Conceptos de normalización: norma, guía, perfil, grupo de perfiles, grupo genérico, uso de perfiles y conformidad con ellos (cláusula 8)",
+    "Catálogo de documentos basados en perfiles: ingeniería de software (Entrada, Básico, Intermedio, Avanzado y Ágil), ingeniería de sistemas, gestión organizacional, prestación de servicios y perfil espacial (cláusula 9)",
+    "Panorama de la serie: documentos introductorios, marco, especificaciones y guías de perfiles, y guías de certificación y evaluación (cláusula 10)",
+    "Anexo A (informativo): trabajos de referencia"
+  ],
+  "normasVinculadas": ["29110-1-2", "29110-2-1", "29110-3-1", "29110-4-1"],
+  "fuentes": [
+    {
+      "cita": "ISO/IEC. (2024). Systems and software engineering — Lifecycle profiles for very small entities (VSEs) — Part 1-1: Overview (ISO/IEC 29110-1-1:2024). Vista previa pública del editor VDE Verlag (portada, índice, prólogo, introducción y alcance). Consultado el 6 de diciembre de 2026.",
+      "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-1-1%7Bed1.0%7Den.pdf"
+    },
+    {
+      "cita": "ISO/IEC. (2024). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 1-2: Vocabulary (ISO/IEC 29110-1-2:2024). Vista previa pública del editor VDE Verlag (introducción, que describe las demás partes de la serie). Consultado el 6 de diciembre de 2026.",
+      "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-1-2%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/85337.html",
+  "tipoAcceso": "gratuito",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 1,
+  "apartados": [
+    {
+      "codigo": "VG.1",
+      "nombre": "Entidad muy pequeña (VSE)",
+      "proceso": "Entender la serie",
+      "actividad": "Cláusula 5",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "VG.1.1",
+          "enunciado": "La organización comprobó si encaja en la definición de VSE de la serie: empresa, organización, departamento o proyecto de hasta 25 personas.",
+          "productoEsperado": "Nota que clasifica a la organización o al proyecto como VSE (o no)",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "VG.1.2",
+          "enunciado": "La organización describió sus características y necesidades en las cuatro categorías que usa la norma: finanzas y recursos, relación con el cliente, procesos internos, y aprendizaje y crecimiento.",
+          "productoEsperado": "Resumen de características y necesidades de la organización",
+          "rolResponsable": "",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "VG.2",
+      "nombre": "Perfiles y su catálogo",
+      "proceso": "Entender la serie",
+      "actividad": "Cláusulas 8 y 9",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "VG.2.1",
+          "enunciado": "El equipo sabe explicar qué es un perfil: un subconjunto de procesos, actividades, tareas y resultados de normas más generales (12207 para software, 15288 para sistemas y 15289 para productos de información).",
+          "productoEsperado": "Resumen del concepto de perfil escrito por el equipo",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "VG.2.2",
+          "enunciado": "El equipo ubicó en el catálogo de perfiles el grupo y el perfil que corresponde a su situación (por ejemplo, en ingeniería de software: Entrada, Básico, Intermedio, Avanzado o Ágil).",
+          "productoEsperado": "Registro del grupo y del perfil elegidos, con la razón de la elección",
+          "rolResponsable": "",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "VG.3",
+      "nombre": "Uso de la serie",
+      "proceso": "Usar la serie",
+      "actividad": "Introducción y cláusulas 7 y 10",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "VG.3.1",
+          "enunciado": "La organización sabe que la serie se puede usar con cualquier ciclo de vida (cascada, iterativo, incremental, evolutivo o ágil) y que no impide añadir otros procesos que le resulten útiles.",
+          "productoEsperado": "Nota sobre el ciclo de vida que sigue el proyecto",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "VG.3.2",
+          "enunciado": "La organización identificó qué documentos de la serie necesita según su papel (perfiles, guías de gestión e ingeniería, evaluación y certificación), apoyándose en el panorama de la serie.",
+          "productoEsperado": "Lista de las partes de la serie que el equipo usará",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "VG.3.3",
+          "enunciado": "La organización distingue los tipos de evaluación que contempla la serie (capacidad de los procesos, conformidad y autoevaluación para mejorar) y decidió cuál le interesa.",
+          "productoEsperado": "Decisión documentada sobre el tipo de evaluación",
+          "rolResponsable": "",
+          "orden": 3
+        },
+        {
+          "codigo": "VG.3.4",
+          "enunciado": "Si la organización ya sabe adaptar la 12207 o la 15288 a sus proyectos, valoró si le conviene usar directamente esas normas en lugar de la serie 29110.",
+          "productoEsperado": "Nota de decisión sobre las normas que se usarán",
+          "rolResponsable": "",
+          "orden": 4
+        }
+      ]
+    }
+  ]
+}

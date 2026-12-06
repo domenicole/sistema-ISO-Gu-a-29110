@@ -1,0 +1,114 @@
+{
+  "codigo": "ISO/IEC TR 29110-3-1",
+  "slug": "29110-3-1",
+  "titulo": "Guía de evaluación de procesos",
+  "edicion": "2020",
+  "tipo": "Evaluación y certificación",
+  "proposito": "Orientar cómo evaluar los procesos de una entidad muy pequeña frente a los perfiles de la serie: fija las pautas de evaluación, un marco para medir la capacidad de los procesos y modelos de evaluación de ejemplo para software y para sistemas.",
+  "introduccion": "Este informe técnico responde a la pregunta «¿cómo comprobamos que los procesos de una VSE cumplen un perfil?». Tiene dos usos previstos: evaluar la capacidad de los procesos de una organización que quiere saber si cumple un perfil (por ejemplo el Básico) y evaluar la capacidad de un proveedor cuando un cliente pide a un tercero que lo haga. Se aplica a todos los perfiles de VSE y es compatible con la ISO/IEC 33002. Al ser un informe técnico, orienta; no es una norma de requisitos.\n\nSu estructura sigue el recorrido de una evaluación: primero el marco de evaluación de procesos y después, en la cláusula 6, cómo realizarla (entradas, roles y responsabilidades, proceso de evaluación), cómo usar los resultados, cómo se alcanza un perfil de VSE y cómo aplicar modelos de evaluación. Tres anexos informativos aportan el marco de medición de la capacidad de los procesos y de los perfiles (anexo A) y dos modelos de ejemplo: uno para procesos de ciclo de vida de software (anexo B) y otro para sistemas (anexo C).\n\nLa segunda edición, de abril de 2020, reemplaza a la de 2015. Entre otros cambios incorpora los niveles de madurez y de capacidad de proceso, el modelo de ejemplo para sistemas, los indicadores de los atributos de proceso PA.1 a PA.4 y reglas para derivar el perfil alcanzado a partir de los niveles de capacidad, y alinea los indicadores de software con las ediciones recientes de la 29110-4-1 y de las guías 5-1-2 y 5-2-1. Quien la lee por primera vez dentro de la serie debería empezar por la visión general.",
+  "audiencia": "Quienes realizan evaluaciones de procesos de VSE o se relacionan directamente con ellas (evaluadores y patrocinadores de la evaluación), y quienes desarrollan métodos y herramientas de evaluación.",
+  "perfiles": ["Todos los perfiles de VSE"],
+  "contenidoPrincipal": [
+    "Alcance: usos de la guía (evaluar la capacidad de los procesos y la capacidad de un proveedor) y público objetivo (cláusula 1)",
+    "Términos, abreviaturas y marco de evaluación de procesos (cláusulas 3 a 5)",
+    "Cómo realizar una evaluación: entradas, roles y responsabilidades y proceso de evaluación (cláusula 6.1)",
+    "Uso de los resultados, logro de un perfil de VSE y aplicación de modelos de evaluación (cláusulas 6.2 a 6.4)",
+    "Anexo A (informativo): marco de medición de la capacidad de los procesos y de los perfiles de VSE",
+    "Anexo B (informativo): modelo de evaluación de ejemplo para procesos de ciclo de vida de software",
+    "Anexo C (informativo): modelo de evaluación de ejemplo para procesos de ciclo de vida de sistemas"
+  ],
+  "normasVinculadas": ["29110-1-1", "29110-4-1", "29110-5-1-2"],
+  "fuentes": [
+    {
+      "cita": "ISO/IEC. (2020). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 3-1: Process assessment guidelines (ISO/IEC TR 29110-3-1:2020; 2.ª ed.). Vista previa pública del editor VDE Verlag (portada, índice, prólogo, introducción y cláusulas 1 a 3). Consultado el 6 de diciembre de 2026.",
+      "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiectr29110-3-1%7Bed2.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/71951.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 4,
+  "apartados": [
+    {
+      "codigo": "EV.1",
+      "nombre": "Preparar la evaluación",
+      "proceso": "Evaluar procesos",
+      "actividad": "Cláusulas 1 y 6.1",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "EV.1.1",
+          "enunciado": "La organización definió para qué evalúa: conocer la capacidad de sus procesos frente a un perfil, o responder a un cliente que pide a un tercero evaluar al proveedor.",
+          "productoEsperado": "Objetivo de la evaluación por escrito",
+          "rolResponsable": "Patrocinador de la evaluación",
+          "orden": 1
+        },
+        {
+          "codigo": "EV.1.2",
+          "enunciado": "Se eligió el perfil de VSE que se evaluará (por ejemplo el Básico) y el modelo de evaluación de ejemplo que sirve de referencia, de software o de sistemas.",
+          "productoEsperado": "Decisión documentada de perfil y modelo de evaluación",
+          "rolResponsable": "Evaluador; patrocinador de la evaluación",
+          "orden": 2
+        },
+        {
+          "codigo": "EV.1.3",
+          "enunciado": "Están definidos los roles de la evaluación (al menos quien evalúa y quien la patrocina) y sus responsabilidades.",
+          "productoEsperado": "Asignación de roles de la evaluación",
+          "rolResponsable": "Patrocinador de la evaluación",
+          "orden": 3
+        },
+        {
+          "codigo": "EV.1.4",
+          "enunciado": "Quien participa en la evaluación leyó antes la visión general de la serie (29110-1-1), como recomienda la guía.",
+          "productoEsperado": "Registro de la lectura previa de la visión general",
+          "rolResponsable": "Evaluador",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "codigo": "EV.2",
+      "nombre": "Capacidad, indicadores y resultado",
+      "proceso": "Evaluar procesos",
+      "actividad": "Cláusulas 5 y 6; anexos A, B y C",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "EV.2.1",
+          "enunciado": "El equipo conoce los niveles de madurez y de capacidad de proceso que usa la guía y sabe a qué nivel aspira la organización.",
+          "productoEsperado": "Nota con el nivel objetivo de capacidad de cada proceso",
+          "rolResponsable": "Evaluador",
+          "orden": 1
+        },
+        {
+          "codigo": "EV.2.2",
+          "enunciado": "El resultado de la evaluación se expresa como el perfil de VSE alcanzado, derivado de los niveles de capacidad de los procesos con las reglas de la guía.",
+          "productoEsperado": "Informe de evaluación con el perfil alcanzado",
+          "rolResponsable": "Evaluador",
+          "orden": 2
+        },
+        {
+          "codigo": "EV.2.3",
+          "enunciado": "Se identificaron los indicadores de los atributos de proceso (PA.1 a PA.4) del marco de medición del anexo A que se usarán para valorar la capacidad.",
+          "productoEsperado": "Lista de indicadores de atributos de proceso aplicables",
+          "rolResponsable": "Evaluador",
+          "orden": 3
+        },
+        {
+          "codigo": "EV.2.4",
+          "enunciado": "En el modelo de evaluación elegido se identificaron los indicadores de prácticas base y las características de los productos de trabajo que servirán de evidencia.",
+          "productoEsperado": "Lista de prácticas base y productos de trabajo esperados como evidencia",
+          "rolResponsable": "Evaluador; organización evaluada",
+          "orden": 4
+        },
+        {
+          "codigo": "EV.2.5",
+          "enunciado": "El equipo sabe que la guía es un informe técnico compatible con la ISO/IEC 33002 y que los modelos de los anexos B y C son ejemplos informativos, no requisitos.",
+          "productoEsperado": "Nota sobre el alcance y el carácter de la guía",
+          "rolResponsable": "Evaluador",
+          "orden": 5
+        }
+      ]
+    }
+  ]
+}
