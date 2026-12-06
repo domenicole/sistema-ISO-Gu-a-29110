@@ -222,7 +222,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `docs(gp): enunciado y plan del proyecto` · `docs(gp): acta de inicio`
 
 ### SAR-02 · Organizaciones o proyectos (RF-05)
-- [ ] Dom 6 · Depende de DOM-02, JEA-01
+- [x] Dom 6 · Depende de DOM-02, JEA-01
 - Archivos: `src/app/organizaciones/`, `src/{services,repositories}/organizaciones.ts`
 - Qué hacer: alta, listado, edición y baja con nombre, número de personas y perfil objetivo; aviso si pasa de 25 (ya no es VSE); selector de **organización activa**. Una organización con evaluaciones no se elimina: se muestra un mensaje.
 - Terminado cuando: el consultor solo ve; los datos persisten (RNF-02).

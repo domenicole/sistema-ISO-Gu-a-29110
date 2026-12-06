@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FormularioOrganizacion } from "@/components/organizaciones/formulario-organizacion";
+import { SelectorActiva } from "@/components/organizaciones/selector-activa";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
@@ -7,8 +9,7 @@ import { formatearFecha } from "@/components/ui/formato";
 import { Table, Td, Th } from "@/components/ui/table";
 import { excedeVSE, LIMITE_VSE } from "@/domain/organizaciones";
 import { requireRol } from "@/services/auth";
-import { listarNormas } from "@/services/contenido";
-import { listarOrganizaciones } from "@/services/organizaciones";
+import { listarOrganizaciones, organizacionActiva, perfilesSugeridos } from "@/services/organizaciones";
 
 export const metadata: Metadata = { title: "Organizaciones · ISO-Guía 29110" };
 
@@ -16,11 +17,11 @@ export const metadata: Metadata = { title: "Organizaciones · ISO-Guía 29110" }
 export default async function PaginaOrganizaciones() {
   const usuario = await requireRol();
   const puedeEditar = usuario.rol === "administrador" || usuario.rol === "evaluador";
-  const [organizaciones, normas] = await Promise.all([
+  const [organizaciones, activa, perfiles] = await Promise.all([
     listarOrganizaciones(),
-    puedeEditar ? listarNormas() : [],
+    organizacionActiva(),
+    puedeEditar ? perfilesSugeridos() : [],
   ]);
-  const perfiles = [...new Set(normas.flatMap((norma) => norma.perfiles))].sort((a, b) => a.localeCompare(b, "es"));
 
   return (
     <>
@@ -28,6 +29,15 @@ export default async function PaginaOrganizaciones() {
         titulo="Organizaciones"
         descripcion="Organizaciones o proyectos que se autoevalúan con las listas de verificación."
       />
+
+      {puedeEditar && organizaciones.length > 0 ? (
+        <Card
+          titulo="Organización activa"
+          descripcion="Es la que se evalúa al pulsar «Evaluar» en la ficha de una norma."
+        >
+          <SelectorActiva organizaciones={organizaciones} activaId={activa?.id} />
+        </Card>
+      ) : null}
 
       {puedeEditar ? (
         <Card titulo="Nueva organización">
@@ -52,7 +62,15 @@ export default async function PaginaOrganizaciones() {
             {organizaciones.map((organizacion) => (
               <tr key={organizacion.id}>
                 <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
-                  {organizacion.nombre}
+                  <span className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/organizaciones/${organizacion.id}`}
+                      className="text-corporate hover:text-corporate-hover"
+                    >
+                      {organizacion.nombre}
+                    </Link>
+                    {organizacion.id === activa?.id ? <Badge tono="info">Activa</Badge> : null}
+                  </span>
                 </th>
                 <Td className="text-right tabular-nums">
                   <span className="flex flex-col items-end gap-1">
