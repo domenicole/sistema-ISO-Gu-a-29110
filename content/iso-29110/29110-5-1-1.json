@@ -1,0 +1,252 @@
+{
+  "codigo": "ISO/IEC 29110-5-1-1",
+  "slug": "29110-5-1-1",
+  "titulo": "Guía de ingeniería de software del Perfil de Entrada",
+  "edicion": "2025",
+  "tipo": "Guías",
+  "proposito": "Dar pautas de gestión e ingeniería para aplicar el Perfil de Entrada de software a través de los procesos de Gestión del Proyecto e Implementación de Software, pensadas para VSE que empiezan o que trabajan en proyectos pequeños.",
+  "introduccion": "La parte 5-1-1 es la guía del Perfil de Entrada, el primero de los cuatro perfiles de software del grupo genérico (Entrada, Básico, Intermedio y Avanzado). Está pensada para VSE que recién empiezan, por ejemplo con menos de tres años de operación, o que trabajan en proyectos pequeños, del orden de menos de seis personas-mes, y que no desarrollan software crítico para la seguridad. Organiza el trabajo en dos procesos, Gestión del Proyecto e Implementación de Software, sirve tanto para acuerdos con clientes externos como internos y puede aplicarse con cualquier ciclo de vida, incluido el ágil.\n\nLa edición vigente es la primera como Norma Internacional, de febrero de 2025, y sustituye al informe técnico ISO/IEC TR 29110-5-1-1:2012. Según su prólogo, se reformularon muchas tareas para que se entiendan mejor y se eliminaron otras para que el perfil sea ligero y facilite el paso al Perfil Básico. Las tareas opcionales pasaron a ser condicionales: se realizan solo cuando el cliente pide el producto correspondiente, como una solicitud de cambio. También se añadieron términos y notas para que el documento sea autónomo y quede alineado con ISO/IEC/IEEE 12207 e ISO/IEC/IEEE 15289.\n\nCon esta guía una VSE busca tres resultados: entregar al cliente un conjunto acordado de requisitos y productos, gestionar el proyecto con visibilidad y acciones correctivas ante desviaciones, e implementar el software de forma sistemática. Los ítems de esta lista siguen las actividades del perfil descritas para la primera edición (Galvan-Cruz et al., 2017); como la edición de 2025 reformuló sus tareas, la redacción exacta debe contrastarse con la norma. Los requisitos de conformidad del perfil están en la parte 29110-4-1. ISO ofrece esta guía sin costo en su tienda en línea.",
+  "audiencia": "VSE de reciente creación (menos de tres años) o con proyectos pequeños (menos de seis personas-mes) que no desarrollan software crítico, y sus clientes.",
+  "perfiles": [
+    "Entrada"
+  ],
+  "contenidoPrincipal": [
+    "Condiciones de entrada para usar el Perfil de Entrada y visión general de sus procesos y actividades (cap. 5)",
+    "Proceso de Gestión del Proyecto: propósito, resultados, roles, actividades y tareas (cap. 6)",
+    "Proceso de Implementación de Software: propósito, resultados, roles, actividades y tareas (cap. 7)",
+    "Descripción de roles y de productos de trabajo (cap. 8 y 9)",
+    "Herramientas de software de apoyo a cada proceso (cap. 10)",
+    "Anexo A: paquetes de despliegue para el Perfil de Entrada"
+  ],
+  "normasVinculadas": [
+    "29110-4-1",
+    "29110-5-1-2",
+    "29110-5-6-1"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2025). Systems and software engineering — Life cycle profiles for very small entities (VSEs) — Part 5-1-1: Software engineering guidelines for the generic Entry profile (ISO/IEC Standard No. 29110-5-1-1:2025). ISO.",
+      "url": "https://www.iso.org/standard/85420.html"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2025). ISO/IEC 29110-5-1-1:2025 [Vista previa oficial: índice, prólogo, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-5-1-1%7Bed1.0%7Den.pdf"
+    },
+    {
+      "cita": "Galvan-Cruz, S., Mora, M., O'Connor, R. V., Acosta, F., & Álvarez, F. (2017). An objective compliance analysis of project management process in main agile methodologies with the ISO/IEC 29110 Entry profile. International Journal of Information Technologies and Systems Approach, 10(1), 75–106.",
+      "url": "https://doi.org/10.4018/IJITSA.2017010105"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2012). Software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-1-1: Management and engineering guide: Generic profile group: Entry profile (ISO/IEC TR 29110-5-1-1:2012) [Edición anterior, retirada]. ISO.",
+      "url": "https://www.iso.org/standard/60389.html"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/85420.html",
+  "tipoAcceso": "gratuito",
+  "enlaceVerificadoEl": "2026-12-06",
+  "orden": 7,
+  "apartados": [
+    {
+      "codigo": "GP.1",
+      "nombre": "Planificación del proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "GP.1",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GP.1.1",
+          "enunciado": "El enunciado del trabajo que entregó el cliente se revisó y quedó registrado como revisado.",
+          "productoEsperado": "Enunciado del trabajo revisado",
+          "rolResponsable": "GP, CL",
+          "orden": 1
+        },
+        {
+          "codigo": "GP.1.2",
+          "enunciado": "Existe un plan del proyecto elaborado a partir del enunciado del trabajo revisado.",
+          "productoEsperado": "Plan del proyecto",
+          "rolResponsable": "GP",
+          "orden": 2
+        },
+        {
+          "codigo": "GP.1.3",
+          "enunciado": "Se creó el repositorio del proyecto donde se guardan sus productos de trabajo.",
+          "productoEsperado": "Repositorio del proyecto",
+          "rolResponsable": "GP",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "GP.2",
+      "nombre": "Ejecución del plan del proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "GP.2",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "GP.2.1",
+          "enunciado": "El avance del proyecto se supervisa y se registra durante la ejecución.",
+          "productoEsperado": "Registro del estado de avance",
+          "rolResponsable": "GP, ET",
+          "orden": 1
+        },
+        {
+          "codigo": "GP.2.2",
+          "enunciado": "Se hacen reuniones con el cliente y se deja constancia de los acuerdos y de los cambios que pide.",
+          "productoEsperado": "Actas de reunión con el cliente",
+          "rolResponsable": "GP, CL",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "GP.3",
+      "nombre": "Evaluación y control del proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "GP.3",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "GP.3.1",
+          "enunciado": "Se analizan las diferencias entre el avance real y el plan para detectar desviaciones.",
+          "productoEsperado": "Registro del estado de avance con las desviaciones analizadas",
+          "rolResponsable": "GP",
+          "orden": 1
+        },
+        {
+          "codigo": "GP.3.2",
+          "enunciado": "Cuando el cliente presenta solicitudes de cambio, se evalúan y se les da seguimiento.",
+          "productoEsperado": "Solicitudes de cambio con seguimiento",
+          "rolResponsable": "GP, CL",
+          "orden": 2
+        },
+        {
+          "codigo": "GP.3.3",
+          "enunciado": "Ante desviaciones del plan se definen acciones correctivas y se les da seguimiento hasta cerrarlas.",
+          "productoEsperado": "Acciones correctivas registradas",
+          "rolResponsable": "GP, ET",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "GP.4",
+      "nombre": "Cierre del proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "GP.4",
+      "orden": 4,
+      "items": [
+        {
+          "codigo": "GP.4.1",
+          "enunciado": "El cliente aceptó formalmente lo entregado y esa aceptación quedó registrada.",
+          "productoEsperado": "Registro de aceptación firmado por el cliente",
+          "rolResponsable": "GP, CL",
+          "orden": 1
+        },
+        {
+          "codigo": "GP.4.2",
+          "enunciado": "El repositorio del proyecto se actualizó con los productos finales al cerrar el proyecto.",
+          "productoEsperado": "Repositorio del proyecto actualizado",
+          "rolResponsable": "GP",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "IS.1",
+      "nombre": "Inicio de la implementación",
+      "proceso": "Implementación de Software",
+      "actividad": "IS.1",
+      "orden": 5,
+      "items": [
+        {
+          "codigo": "IS.1.1",
+          "enunciado": "El equipo revisó el plan del proyecto y se comprometió con él antes de empezar la implementación.",
+          "productoEsperado": "Plan del proyecto revisado por el equipo",
+          "rolResponsable": "GP, ET",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "IS.2",
+      "nombre": "Análisis de requisitos del software",
+      "proceso": "Implementación de Software",
+      "actividad": "IS.2",
+      "orden": 6,
+      "items": [
+        {
+          "codigo": "IS.2.1",
+          "enunciado": "Los requisitos del software están documentados y fueron revisados con el cliente.",
+          "productoEsperado": "Especificación de requisitos",
+          "rolResponsable": "ET, CL",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "IS.3",
+      "nombre": "Identificación de componentes de software",
+      "proceso": "Implementación de Software",
+      "actividad": "IS.3",
+      "orden": 7,
+      "items": [
+        {
+          "codigo": "IS.3.1",
+          "enunciado": "Se identificaron los componentes de software que cubren los requisitos.",
+          "productoEsperado": "Lista de componentes de software",
+          "rolResponsable": "ET",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "IS.4",
+      "nombre": "Construcción del software",
+      "proceso": "Implementación de Software",
+      "actividad": "IS.4",
+      "orden": 8,
+      "items": [
+        {
+          "codigo": "IS.4.1",
+          "enunciado": "Los componentes identificados se construyeron y se guardan en el repositorio del proyecto.",
+          "productoEsperado": "Componentes de software",
+          "rolResponsable": "ET",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "IS.5",
+      "nombre": "Integración y pruebas del software",
+      "proceso": "Implementación de Software",
+      "actividad": "IS.5",
+      "orden": 9,
+      "items": [
+        {
+          "codigo": "IS.5.1",
+          "enunciado": "Los componentes se integraron y el software se probó contra los requisitos; los defectos encontrados se corrigieron.",
+          "productoEsperado": "Registro de pruebas",
+          "rolResponsable": "ET",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "IS.6",
+      "nombre": "Entrega del producto",
+      "proceso": "Implementación de Software",
+      "actividad": "IS.6",
+      "orden": 10,
+      "items": [
+        {
+          "codigo": "IS.6.1",
+          "enunciado": "La configuración de software se entregó al cliente según lo acordado.",
+          "productoEsperado": "Configuración de software entregada",
+          "rolResponsable": "GP, ET",
+          "orden": 1
+        }
+      ]
+    }
+  ]
+}
