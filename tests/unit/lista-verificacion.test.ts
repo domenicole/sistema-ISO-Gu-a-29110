@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agruparPorProceso, SIN_PROCESO } from "@/domain/evaluaciones";
+import { agruparPorProceso, cumpleSinEvidencia, SIN_PROCESO } from "@/domain/evaluaciones";
 
 const apartado = (codigo: string, proceso: string) => ({ codigo, proceso });
 
@@ -25,5 +25,17 @@ describe("agruparPorProceso", () => {
 
   it("sin apartados no hay grupos", () => {
     expect(agruparPorProceso([])).toEqual([]);
+  });
+});
+
+describe("cumpleSinEvidencia", () => {
+  it.each([
+    ["C", 0, true],
+    ["C", 1, false],
+    ["P", 0, false],
+    ["NC", 0, false],
+    ["NA", 0, false],
+  ] as const)("%s con %i evidencias → %s", (valor, cantidad, esperado) => {
+    expect(cumpleSinEvidencia({ valor, evidencias: Array(cantidad).fill({}) })).toBe(esperado);
   });
 });

@@ -12,6 +12,14 @@ export const ETIQUETA_VALOR: Record<ValorRespuesta, string> = {
   NA: "No aplica",
 };
 
+/**
+ * «Cumple» sin evidencia: el estado sigue al porcentaje, pero se advierte, porque la guía
+ * describe «Conforme» como cumplido con evidencia (CONTEXTO, sección 5, decisión 4).
+ */
+export function cumpleSinEvidencia(respuesta: { valor: ValorRespuesta; evidencias: unknown[] }): boolean {
+  return respuesta.valor === "C" && respuesta.evidencias.length === 0;
+}
+
 export const SIN_PROCESO = "Sin proceso asignado";
 
 export interface GrupoProceso<T> {

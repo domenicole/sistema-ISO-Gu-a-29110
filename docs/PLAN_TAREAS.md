@@ -221,7 +221,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ## Saray · Evaluaciones y gestión del proyecto
 
 ### SAR-01 · Documentos de inicio (GP.1, IS.1)
-- [ ] Sáb 5 · No depende de código
+- [ ] Sáb 5 · No depende de código · **Pendiente (Lun 7):** el acta necesita los datos reales de la reunión (asistentes, fecha y acuerdos)
 - Archivos: `docs/evidencias/{01-enunciado-trabajo,02-plan-proyecto}.md`, `docs/evidencias/03-actas/2026-12-05-inicio.md`
 - Qué hacer: enunciado del trabajo con instrucciones de entrega; plan con tareas (tomar este documento), estimaciones, calendario, recursos, riesgos (plazo corto, 4 integrantes, pausa de Supabase, contenido sin verificar) y control de versiones; acta de arranque donde el equipo revisa el plan.
 - Terminado cuando: las 4 personas lo revisaron y el acta refleja la reunión real.
@@ -235,7 +235,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(org): registro y listado` · `feat(org): edición, baja y organización activa`
 
 ### SAR-03 · Lista de verificación (M4, RF-06, RF-07, RNF-01, RNF-02)
-- [ ] Dom 6 · Depende de DOM-02, JEA-02, DAN-01 · Crear, listar y marcar listos; falta recalcular porcentaje y estado con `calcularCumplimiento` cuando se fusione DAN-01
+- [ ] Dom 6 · Depende de DOM-02, JEA-02, DAN-01 · Crear, listar y marcar listos (E2E en `tests/e2e/lista-verificacion.spec.ts`) · **Pendiente (Lun 7):** recalcular porcentaje y estado con `calcularCumplimiento` cuando se fusione DAN-01
 - Archivos: `src/app/evaluaciones/`, `src/{services,repositories}/evaluaciones.ts`
 - Qué hacer:
   - Crear evaluación para organización activa + norma.
@@ -245,20 +245,20 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (3): `feat(m4): crear evaluación` · `feat(m4): lista por proceso y actividad` · `feat(m4): marcar respuestas y recalcular`
 
 ### SAR-04 · Detalle y evidencias (RF-08, RF-12)
-- [ ] Lun 7 · Depende de SAR-03, DOM-04
+- [x] Lun 7 · Depende de SAR-03, DOM-04 · E2E en `tests/e2e/evidencias.spec.ts`
 - Archivos: `src/app/evaluaciones/`, `src/{services,repositories}/evidencias.ts`
 - Qué hacer: observación, responsable, fecha y acción de mejora; evidencia por enlace (solo `http`/`https`); evidencia por archivo con **URL firmada de subida** (no pasar el archivo por una Server Action); descarga con URL firmada; advertencia de «Cumple» sin evidencia.
 - Terminado cuando: se sube, abre y elimina un archivo; un archivo demasiado grande o de tipo no permitido muestra un mensaje.
 - Commits (3): `feat(m4): observaciones y acción de mejora` · `feat(m4): evidencias por enlace` · `feat(m4): evidencias por archivo`
 
 ### SAR-05 · Historial de evaluaciones (RF-14)
-- [ ] Lun 7
+- [ ] Lun 7 · **Pendiente:** el porcentaje que conserva una evaluación cerrada depende del recálculo de SAR-03 (DAN-01)
 - Qué hacer: cerrar evaluación (queda de solo lectura), crear una nueva copiando respuestas de la anterior, listar por organización y norma con fecha, porcentaje y evaluador.
 - Terminado cuando: hay dos evaluaciones comparables y la cerrada no se puede modificar.
 - Commits (2): `feat(historial): cierre de evaluaciones` · `feat(historial): nueva evaluación desde la anterior`
 
 ### SAR-06 · Contenido: 5-1-2 completa y 5-1-4
-- [ ] 5-1-2 Dom 6 (la necesitan las pruebas) · 5-1-4 Lun 7
+- [ ] 5-1-2 Dom 6 (la necesitan las pruebas) · 5-1-4 Lun 7 · **Pendiente:** hace falta el documento de ISO Publicly Available Standards para cotejar las tareas
 - Archivos: `content/iso-29110/29110-{5-1-2,5-1-4}.json`
 - Qué hacer: la 5-1-2 incluye **todas las tareas** de GP e IS, partiendo de la tabla obligatoria del contexto. Obtener el documento desde ISO Publicly Available Standards, redactar con palabras propias y no subir el PDF. Si Claude Code no tiene el documento delante, no debe listar tareas de memoria.
 - Terminado cuando: cada tarea de la norma tiene al menos un ítem con producto esperado y rol, y se cotejó contra el documento.

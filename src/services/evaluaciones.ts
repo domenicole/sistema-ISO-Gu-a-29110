@@ -7,6 +7,7 @@ import { VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
 import { obtenerNorma } from "@/services/contenido";
+import type { Evidencia } from "@/services/evidencias";
 import { obtenerOrganizacion, organizacionActiva } from "@/services/organizaciones";
 
 export interface Evaluacion {
@@ -19,8 +20,20 @@ export interface Evaluacion {
   /** Norma con sus apartados e ítems ordenados: es la lista de verificación. */
   norma: NormaConApartados;
   evaluador: string | null;
-  /** Valor marcado por id de ítem; un ítem sin responder no aparece. */
-  respuestas: Record<string, ValorRespuesta>;
+  /** Respuesta por id de ítem; un ítem sin responder no aparece. */
+  respuestas: Record<string, Respuesta>;
+}
+
+/** Respuesta a un ítem con su detalle (RF-08, RF-12). */
+export interface Respuesta {
+  id: string;
+  valor: ValorRespuesta;
+  observacion: string;
+  responsable: string;
+  fecha: string | null;
+  accionMejora: string;
+  /** En el orden en que se agregaron. */
+  evidencias: Evidencia[];
 }
 
 /** A dónde lleva «Evaluar»: a la evaluación, o falta elegir organización o la norma no existe. */
@@ -32,6 +45,17 @@ export type ResultadoEvaluar =
 const slugValido = z.string().regex(PATRON_SLUG);
 const idValido = z.uuid();
 const respuesta = z.object({ evaluacionId: z.uuid(), itemId: z.uuid(), valor: z.enum(VALORES) });
+
+const texto = (maximo: number, campo: string) =>
+  z.string().trim().max(maximo, `${campo} admite hasta ${maximo} caracteres.`);
+const detalle = z.object({
+  respuestaId: z.uuid("La respuesta no es válida. Actualiza la página."),
+  observacion: texto(2000, "La observación"),
+  responsable: texto(120, "El responsable"),
+  // El campo de fecha vacío llega como "".
+  fecha: z.union([z.literal(""), z.iso.date("Escribe una fecha válida.")]).transform((fecha) => fecha || null),
+  accionMejora: texto(2000, "La acción de mejora"),
+});
 
 const FALLOS_AL_RESPONDER = {
   sin_permiso: "Tu rol no permite responder esta evaluación.",
@@ -82,7 +106,22 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
     organizacion: fila.organizaciones,
     norma,
     evaluador: fila.usuarios?.nombre ?? null,
-    respuestas: Object.fromEntries(fila.respuestas.map((r) => [r.item_id, r.valor as ValorRespuesta])),
+    respuestas: Object.fromEntries(
+      fila.respuestas.map((r) => [
+        r.item_id,
+        {
+          id: r.id,
+          valor: r.valor as ValorRespuesta,
+          observacion: r.observacion,
+          responsable: r.responsable,
+          fecha: r.fecha,
+          accionMejora: r.accion_mejora,
+          evidencias: r.evidencias
+            .toSorted((a, b) => a.creado_en.localeCompare(b.creado_en))
+            .map(({ id, tipo, ruta, descripcion }) => ({ id, tipo: tipo as Evidencia["tipo"], ruta, descripcion })),
+        },
+      ]),
+    ),
   };
 });
 
@@ -95,4 +134,18 @@ export async function responderItem(datos: unknown): Promise<string | null> {
   const { evaluacionId, itemId, valor } = validos.data;
   const fallo = await evaluaciones.responder(evaluacionId, itemId, valor);
   return fallo ? FALLOS_AL_RESPONDER[fallo] : null;
+}
+
+/** Guarda observación, responsable, fecha y acción de mejora (RF-08, RF-12). null o el mensaje. */
+export async function guardarDetalle(datos: unknown): Promise<string | null> {
+  await requireRol("administrador", "evaluador");
+  const validos = detalle.safeParse(datos);
+  if (!validos.success) return validos.error.issues[0].message;
+
+  const { respuestaId, accionMejora, ...resto } = validos.data;
+  const fallo = await evaluaciones.guardarDetalle(respuestaId, { ...resto, accion_mejora: accionMejora });
+  if (!fallo) return null;
+  return fallo === "no_encontrado"
+    ? "No se encontró la respuesta. Actualiza la página."
+    : "No se pudo guardar el detalle. Inténtalo de nuevo.";
 }

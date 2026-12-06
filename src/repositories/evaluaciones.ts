@@ -3,7 +3,14 @@
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 const COLUMNAS =
-  "id, fecha, porcentaje, estado, cerrada, organizaciones(id, nombre), normas(slug), usuarios(nombre), respuestas(item_id, valor)";
+  "id, fecha, porcentaje, estado, cerrada, organizaciones(id, nombre), normas(slug), usuarios(nombre), respuestas(id, item_id, valor, observacion, responsable, fecha, accion_mejora, evidencias(id, tipo, ruta, descripcion, creado_en))";
+
+export interface DetalleRespuesta {
+  observacion: string;
+  responsable: string;
+  fecha: string | null;
+  accion_mejora: string;
+}
 
 function fallo(accion: string, error: { message: string }): never {
   throw new Error(`No se pudo ${accion}: ${error.message}`);
@@ -57,4 +64,13 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
   // 42501: RLS (rol sin permiso). 23514: el ítem no es de la norma de la evaluación.
   if (error) return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
   return data.length === 1 ? null : "sin_permiso";
+}
+
+/** Guarda observación, responsable, fecha y acción de mejora. null si guardó. */
+export async function guardarDetalle(respuestaId: string, detalle: DetalleRespuesta) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase.from("respuestas").update(detalle).eq("id", respuestaId).select("id");
+  if (error) return "servicio";
+  // Sin permiso o con un id que no existe no hay error: no cambia ninguna fila.
+  return data.length === 1 ? null : "no_encontrado";
 }
