@@ -112,6 +112,12 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 
 ### DOM-06 · Despliegue (entregable 2)
 - [ ] Dom 6 (primer despliegue temprano) · Cierre Mar 8
+- **Hecho (Sáb 5):** desplegado en <https://iso-guia-29110.vercel.app>; migraciones hasta `ultimo_administrador` aplicadas en la nube; región (`vercel.json`) y tarea programada en el repositorio.
+- **Tras fusionar:** aplicar la migración `latido` en la nube; crear en GitHub los secretos `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` y ejecutar una vez a mano «Mantener Supabase activo».
+- **POR VERIFICAR:** que una consulta diaria basta para que Supabase no pause el proyecto (observarlo más de 7 días). GitHub desactiva las tareas programadas tras 60 días sin actividad en el repositorio.
+- Comprobado: cada fusión a `main` se despliega (estado «Vercel» en GitHub) y las pruebas que no necesitan base pasan contra la URL.
+- **Pendiente, contenido:** todavía no existen los JSON de las normas (DOM-07, JEA-07, SAR-06, DAN-06); solo está `familia.json`. La biblioteca en producción sale vacía hasta ejecutar `npm run content:import`.
+- **Pendiente:** usuario de prueba del docente (se crea en `/admin/usuarios`; la clave no va al repositorio).
 - Qué hacer:
   - **Paso manual:** importar el repo en Vercel con la cuenta dueña (`domenicole`) y cargar las 3 variables de `.env.example`.
   - En Vercel, elegir la región de funciones de Portland (`pdx1`): Supabase está en `us-west-2` (RNF-04).

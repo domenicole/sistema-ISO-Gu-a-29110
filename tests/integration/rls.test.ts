@@ -104,6 +104,12 @@ describe.skipIf(!hayLocal)("políticas RLS (Supabase local)", () => {
     }
   });
 
+  it("sin sesión solo responde la consulta de actividad (keep-alive)", async () => {
+    const { data, error } = await clienteAnonimo().rpc("latido");
+    expect(error).toBeNull();
+    expect(data).toBe(true);
+  });
+
   it("una cuenta desactivada solo ve su propio perfil, aunque fuera administrador", async () => {
     for (const tabla of TABLAS.filter((t) => t !== "usuarios")) {
       const { data } = await inactiva.from(tabla).select("id");
