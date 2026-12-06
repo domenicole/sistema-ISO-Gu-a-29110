@@ -5,6 +5,7 @@ import * as usuarios from "@/repositories/usuarios";
 import { obtenerNorma } from "@/services/contenido";
 import {
   abrirEvaluacion,
+  cerrarEvaluacion,
   guardarDetalle,
   historialDeOrganizacion,
   obtenerEvaluacion,
@@ -19,6 +20,7 @@ vi.mock("@/repositories/evaluaciones", () => ({
   crear: vi.fn(),
   responder: vi.fn(),
   guardarDetalle: vi.fn(),
+  cerrar: vi.fn(),
 }));
 vi.mock("@/repositories/usuarios", () => ({
   idDeLaSesion: vi.fn(),
@@ -201,6 +203,7 @@ describe("responderItem (un clic por opción)", () => {
   it.each([
     ["sin_permiso", "Tu rol no permite"],
     ["item_ajeno", "no pertenece a la norma"],
+    ["cerrada", "está cerrada"],
     ["servicio", "No se pudo guardar"],
   ] as const)("traduce el fallo %s", async (fallo, mensaje) => {
     vi.mocked(evaluaciones.responder).mockResolvedValue(fallo);
@@ -252,6 +255,11 @@ describe("guardarDetalle", () => {
     vi.mocked(evaluaciones.guardarDetalle).mockResolvedValue("no_encontrado");
     await expect(guardarDetalle(datos)).resolves.toContain("No se encontró la respuesta");
   });
+
+  it("en una evaluación cerrada avisa que es de solo lectura", async () => {
+    vi.mocked(evaluaciones.guardarDetalle).mockResolvedValue("cerrada");
+    await expect(guardarDetalle(datos)).resolves.toContain("está cerrada");
+  });
 });
 
 describe("historialDeOrganizacion (RF-14)", () => {
@@ -297,5 +305,32 @@ describe("historialDeOrganizacion (RF-14)", () => {
   it("con un id que no es uuid devuelve vacío sin consultar", async () => {
     await expect(historialDeOrganizacion("../otra")).resolves.toEqual([]);
     expect(evaluaciones.listarDeOrganizacion).not.toHaveBeenCalled();
+  });
+});
+
+describe("cerrarEvaluacion (RF-14)", () => {
+  it("cierra la evaluación", async () => {
+    vi.mocked(evaluaciones.cerrar).mockResolvedValue(null);
+    await expect(cerrarEvaluacion(EVALUACION)).resolves.toBeNull();
+    expect(evaluaciones.cerrar).toHaveBeenCalledWith(EVALUACION);
+  });
+
+  it("el consultor no cierra", async () => {
+    conRol("consultor");
+    await expect(cerrarEvaluacion(EVALUACION)).rejects.toThrow("redirect:/sin-permiso");
+    expect(evaluaciones.cerrar).not.toHaveBeenCalled();
+  });
+
+  it("un id manipulado no llega a la base", async () => {
+    await expect(cerrarEvaluacion("1;drop")).resolves.toContain("No se encontró");
+    expect(evaluaciones.cerrar).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["no_encontrada", "ya estaba cerrada"],
+    ["servicio", "No se pudo cerrar"],
+  ] as const)("traduce el fallo %s", async (fallo, mensaje) => {
+    vi.mocked(evaluaciones.cerrar).mockResolvedValue(fallo);
+    await expect(cerrarEvaluacion(EVALUACION)).resolves.toContain(mensaje);
   });
 });

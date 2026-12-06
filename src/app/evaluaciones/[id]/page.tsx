@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BotonCerrar } from "@/components/evaluaciones/boton-cerrar";
 import { ListaVerificacion } from "@/components/evaluaciones/lista-verificacion";
 import { cumpleSinEvidencia } from "@/domain/evaluaciones";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
@@ -21,7 +23,8 @@ export async function generateMetadata({ params }: PageProps<"/evaluaciones/[id]
 
 /**
  * Lista de verificación de una norma para una organización (M4). Administrador y
- * evaluador marcan cada ítem con un clic; el consultor y las evaluaciones cerradas solo se leen.
+ * evaluador marcan cada ítem con un clic y, al terminar, la cierran (RF-14); el consultor y
+ * las evaluaciones cerradas solo se leen.
  */
 export default async function PaginaEvaluacion({ params }: PageProps<"/evaluaciones/[id]">) {
   const usuario = await requireRol();
@@ -32,6 +35,7 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
   const totalItems = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
   const respuestas = Object.values(evaluacion.respuestas);
   const sinEvidencia = respuestas.filter(cumpleSinEvidencia).length;
+  const sinResponder = totalItems - respuestas.length;
 
   return (
     <>
@@ -86,6 +90,20 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
       ) : (
         <SinResultados titulo="Esta norma aún no tiene ítems en su lista de verificación." />
       )}
+
+      {editable ? (
+        <Card
+          titulo="Cerrar evaluación"
+          descripcion="Al cerrarla queda de solo lectura y conserva su porcentaje y estado para compararla en el historial de la organización."
+        >
+          {sinResponder > 0 ? (
+            <p className="text-body-md text-on-surface">
+              Ítems sin responder: {sinResponder}. Cuentan en el total aunque la cierres.
+            </p>
+          ) : null}
+          <BotonCerrar evaluacionId={evaluacion.id} />
+        </Card>
+      ) : null}
     </>
   );
 }

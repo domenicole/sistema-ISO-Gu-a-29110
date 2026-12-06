@@ -3,7 +3,7 @@
 import { cache } from "react";
 import { z } from "zod";
 import { PATRON_SLUG, type NormaConApartados } from "@/domain/contenido";
-import { VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
+import { AVISO_CERRADA, VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
 import { obtenerNorma } from "@/services/contenido";
@@ -77,6 +77,7 @@ const detalle = z.object({
 const FALLOS_AL_RESPONDER = {
   sin_permiso: "Tu rol no permite responder esta evaluación.",
   item_ajeno: "Ese ítem no pertenece a la norma de esta evaluación. Actualiza la página.",
+  cerrada: AVISO_CERRADA,
   servicio: "No se pudo guardar la respuesta. Inténtalo de nuevo.",
 };
 
@@ -185,7 +186,22 @@ export async function guardarDetalle(datos: unknown): Promise<string | null> {
   const { respuestaId, accionMejora, ...resto } = validos.data;
   const fallo = await evaluaciones.guardarDetalle(respuestaId, { ...resto, accion_mejora: accionMejora });
   if (!fallo) return null;
+  if (fallo === "cerrada") return AVISO_CERRADA;
   return fallo === "no_encontrado"
     ? "No se encontró la respuesta. Actualiza la página."
     : "No se pudo guardar el detalle. Inténtalo de nuevo.";
+}
+
+/**
+ * Cierra la evaluación (RF-14): queda de solo lectura, también en la base, y conserva su
+ * porcentaje y estado para compararla con las siguientes. null si la cerró, o el mensaje.
+ */
+export async function cerrarEvaluacion(id: unknown): Promise<string | null> {
+  await requireRol("administrador", "evaluador");
+  const valido = idValido.safeParse(id);
+  const fallo = valido.success ? await evaluaciones.cerrar(valido.data) : "no_encontrada";
+  if (!fallo) return null;
+  return fallo === "no_encontrada"
+    ? "No se encontró la evaluación o ya estaba cerrada. Actualiza la página."
+    : "No se pudo cerrar la evaluación. Inténtalo de nuevo.";
 }

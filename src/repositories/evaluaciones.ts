@@ -12,6 +12,12 @@ export interface DetalleRespuesta {
   accion_mejora: string;
 }
 
+/**
+ * Código con el que la base rechaza cambios en una evaluación cerrada, en sus respuestas
+ * o en sus evidencias (migración evaluaciones_cerradas).
+ */
+export const EVALUACION_CERRADA = "55000";
+
 function fallo(accion: string, error: { message: string }): never {
   throw new Error(`No se pudo ${accion}: ${error.message}`);
 }
@@ -73,8 +79,11 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
     .from("respuestas")
     .upsert({ evaluacion_id: evaluacionId, item_id: itemId, valor }, { onConflict: "evaluacion_id,item_id" })
     .select("id");
-  // 42501: RLS (rol sin permiso). 23514: el ítem no es de la norma de la evaluación.
-  if (error) return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
+  if (error) {
+    if (error.code === EVALUACION_CERRADA) return "cerrada";
+    // 42501: RLS (rol sin permiso). 23514: el ítem no es de la norma de la evaluación.
+    return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
+  }
   return data.length === 1 ? null : "sin_permiso";
 }
 
@@ -82,7 +91,21 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
 export async function guardarDetalle(respuestaId: string, detalle: DetalleRespuesta) {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase.from("respuestas").update(detalle).eq("id", respuestaId).select("id");
-  if (error) return "servicio";
+  if (error) return error.code === EVALUACION_CERRADA ? "cerrada" : "servicio";
   // Sin permiso o con un id que no existe no hay error: no cambia ninguna fila.
   return data.length === 1 ? null : "no_encontrado";
+}
+
+/** Cierra la evaluación si sigue abierta (RF-14). null si la cerró. */
+export async function cerrar(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .update({ cerrada: true })
+    .eq("id", id)
+    .eq("cerrada", false)
+    .select("id");
+  if (error) return "servicio";
+  // Sin permiso, con un id que no existe o ya cerrada no hay error: no cambia ninguna fila.
+  return data.length === 1 ? null : "no_encontrada";
 }

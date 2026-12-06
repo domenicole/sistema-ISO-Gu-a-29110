@@ -76,6 +76,11 @@ describe("agregarEnlace", () => {
     vi.mocked(evidencias.crear).mockResolvedValue("sin_respuesta");
     await expect(agregarEnlace(enlace)).resolves.toContain("ya no existe");
   });
+
+  it("en una evaluación cerrada avisa que es de solo lectura", async () => {
+    vi.mocked(evidencias.crear).mockResolvedValue("cerrada");
+    await expect(agregarEnlace(enlace)).resolves.toContain("está cerrada");
+  });
 });
 
 describe("eliminarEvidencia", () => {
@@ -102,6 +107,12 @@ describe("eliminarEvidencia", () => {
 
   it("al quitar un enlace no toca el bucket", async () => {
     await eliminarEvidencia(EVIDENCIA);
+    expect(evidencias.quitarArchivo).not.toHaveBeenCalled();
+  });
+
+  it("en una evaluación cerrada no quita nada", async () => {
+    vi.mocked(evidencias.eliminar).mockResolvedValue("cerrada");
+    await expect(eliminarEvidencia(EVIDENCIA)).resolves.toContain("está cerrada");
     expect(evidencias.quitarArchivo).not.toHaveBeenCalled();
   });
 });
