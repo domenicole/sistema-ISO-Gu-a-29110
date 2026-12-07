@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HistorialEvaluaciones } from "@/components/evaluaciones/historial-evaluaciones";
 import { BotonEliminar } from "@/components/organizaciones/boton-eliminar";
 import { FormularioOrganizacion } from "@/components/organizaciones/formulario-organizacion";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +11,7 @@ import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
 import { excedeVSE, LIMITE_VSE } from "@/domain/organizaciones";
 import { requireRol } from "@/services/auth";
+import { historialDeOrganizacion } from "@/services/evaluaciones";
 import { obtenerOrganizacion, organizacionActiva, perfilesSugeridos } from "@/services/organizaciones";
 
 export async function generateMetadata({ params }: PageProps<"/organizaciones/[id]">): Promise<Metadata> {
@@ -17,15 +19,19 @@ export async function generateMetadata({ params }: PageProps<"/organizaciones/[i
   return { title: `${organizacion?.nombre ?? "Organización no encontrada"} · ISO-Guía 29110` };
 }
 
-/** Datos de una organización: edición y baja para administrador y evaluador (RF-05). */
+/**
+ * Datos de una organización: edición y baja para administrador y evaluador (RF-05),
+ * y su historial de evaluaciones para todos los roles (RF-14).
+ */
 export default async function PaginaOrganizacion({ params }: PageProps<"/organizaciones/[id]">) {
   const usuario = await requireRol();
   const puedeEditar = usuario.rol === "administrador" || usuario.rol === "evaluador";
   const { id } = await params;
-  const [organizacion, activa, perfiles] = await Promise.all([
+  const [organizacion, activa, perfiles, historial] = await Promise.all([
     obtenerOrganizacion(id),
     organizacionActiva(),
     puedeEditar ? perfilesSugeridos() : [],
+    historialDeOrganizacion(id),
   ]);
   if (!organizacion) notFound();
 
@@ -51,6 +57,13 @@ export default async function PaginaOrganizacion({ params }: PageProps<"/organiz
           </>
         }
       />
+
+      <Card
+        titulo="Historial de evaluaciones"
+        descripcion="Por norma, de la más reciente a la más antigua. Una evaluación cerrada conserva su resultado."
+      >
+        <HistorialEvaluaciones historial={historial} />
+      </Card>
 
       {puedeEditar ? (
         <>

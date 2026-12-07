@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BotonCerrar } from "@/components/evaluaciones/boton-cerrar";
+import { BotonNuevaDesde } from "@/components/evaluaciones/boton-nueva-desde";
 import { ListaVerificacion } from "@/components/evaluaciones/lista-verificacion";
 import { cumpleSinEvidencia } from "@/domain/evaluaciones";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
@@ -21,17 +24,20 @@ export async function generateMetadata({ params }: PageProps<"/evaluaciones/[id]
 
 /**
  * Lista de verificación de una norma para una organización (M4). Administrador y
- * evaluador marcan cada ítem con un clic; el consultor y las evaluaciones cerradas solo se leen.
+ * evaluador marcan cada ítem con un clic y, al terminar, la cierran (RF-14); de una cerrada
+ * parte la siguiente. El consultor y las evaluaciones cerradas solo se leen.
  */
 export default async function PaginaEvaluacion({ params }: PageProps<"/evaluaciones/[id]">) {
   const usuario = await requireRol();
   const evaluacion = await obtenerEvaluacion((await params).id);
   if (!evaluacion) notFound();
   const { norma, organizacion } = evaluacion;
-  const editable = !evaluacion.cerrada && (usuario.rol === "administrador" || usuario.rol === "evaluador");
+  const puedeEvaluar = usuario.rol === "administrador" || usuario.rol === "evaluador";
+  const editable = puedeEvaluar && !evaluacion.cerrada;
   const totalItems = norma.apartados.reduce((suma, apartado) => suma + apartado.items.length, 0);
   const respuestas = Object.values(evaluacion.respuestas);
   const sinEvidencia = respuestas.filter(cumpleSinEvidencia).length;
+  const sinResponder = totalItems - respuestas.length;
 
   return (
     <>
@@ -86,6 +92,29 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
       ) : (
         <SinResultados titulo="Esta norma aún no tiene ítems en su lista de verificación." />
       )}
+
+      {editable ? (
+        <Card
+          titulo="Cerrar evaluación"
+          descripcion="Al cerrarla queda de solo lectura y conserva su porcentaje y estado para compararla en el historial de la organización."
+        >
+          {sinResponder > 0 ? (
+            <p className="text-body-md text-on-surface">
+              Ítems sin responder: {sinResponder}. Cuentan en el total aunque la cierres.
+            </p>
+          ) : null}
+          <BotonCerrar evaluacionId={evaluacion.id} />
+        </Card>
+      ) : null}
+
+      {puedeEvaluar && evaluacion.cerrada ? (
+        <Card
+          titulo="Siguiente evaluación"
+          descripcion="Copia las respuestas de esta evaluación con su responsable, fecha, observación y acción de mejora, para registrar solo lo que cambió. Las evidencias no se copian: adjunta las vigentes. Si ya hay una evaluación abierta de esta norma, te lleva a ella."
+        >
+          <BotonNuevaDesde evaluacionId={evaluacion.id} />
+        </Card>
+      ) : null}
     </>
   );
 }

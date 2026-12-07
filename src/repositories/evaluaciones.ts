@@ -12,6 +12,12 @@ export interface DetalleRespuesta {
   accion_mejora: string;
 }
 
+/**
+ * Código con el que la base rechaza cambios en una evaluación cerrada, en sus respuestas
+ * o en sus evidencias (migración evaluaciones_cerradas).
+ */
+export const EVALUACION_CERRADA = "55000";
+
 function fallo(accion: string, error: { message: string }): never {
   throw new Error(`No se pudo ${accion}: ${error.message}`);
 }
@@ -20,6 +26,18 @@ export async function buscar(id: string) {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase.from("evaluaciones").select(COLUMNAS).eq("id", id).maybeSingle();
   if (error) fallo("leer la evaluación", error);
+  return data;
+}
+
+/** Evaluaciones de una organización, de la más reciente a la más antigua (RF-14). */
+export async function listarDeOrganizacion(organizacionId: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .select("id, fecha, porcentaje, estado, cerrada, normas(slug, codigo, titulo, orden), usuarios(nombre)")
+    .eq("organizacion_id", organizacionId)
+    .order("creado_en", { ascending: false });
+  if (error) fallo("leer el historial de evaluaciones", error);
   return data;
 }
 
@@ -61,8 +79,11 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
     .from("respuestas")
     .upsert({ evaluacion_id: evaluacionId, item_id: itemId, valor }, { onConflict: "evaluacion_id,item_id" })
     .select("id");
-  // 42501: RLS (rol sin permiso). 23514: el ítem no es de la norma de la evaluación.
-  if (error) return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
+  if (error) {
+    if (error.code === EVALUACION_CERRADA) return "cerrada";
+    // 42501: RLS (rol sin permiso). 23514: el ítem no es de la norma de la evaluación.
+    return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
+  }
   return data.length === 1 ? null : "sin_permiso";
 }
 
@@ -70,7 +91,61 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
 export async function guardarDetalle(respuestaId: string, detalle: DetalleRespuesta) {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase.from("respuestas").update(detalle).eq("id", respuestaId).select("id");
-  if (error) return "servicio";
+  if (error) return error.code === EVALUACION_CERRADA ? "cerrada" : "servicio";
   // Sin permiso o con un id que no existe no hay error: no cambia ninguna fila.
   return data.length === 1 ? null : "no_encontrado";
+}
+
+/** Cierra la evaluación si sigue abierta (RF-14). null si la cerró. */
+export async function cerrar(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .update({ cerrada: true })
+    .eq("id", id)
+    .eq("cerrada", false)
+    .select("id");
+  if (error) return "servicio";
+  // Sin permiso, con un id que no existe o ya cerrada no hay error: no cambia ninguna fila.
+  return data.length === 1 ? null : "no_encontrada";
+}
+
+/** Lo que se copia de una evaluación para empezar la siguiente (RF-14), o null si no existe. */
+export async function buscarParaCopiar(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .select(
+      "organizacion_id, norma_id, porcentaje, estado, cerrada, respuestas(item_id, valor, observacion, responsable, fecha, accion_mejora)",
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (error) fallo("leer la evaluación anterior", error);
+  return data;
+}
+
+export type EvaluacionACopiar = NonNullable<Awaited<ReturnType<typeof buscarParaCopiar>>>;
+
+/**
+ * Crea una evaluación con el resultado y las respuestas de `anterior`; el evaluador y la
+ * fecha los pone la base. Si no se pueden copiar las respuestas, la borra. Devuelve su id.
+ */
+export async function copiar(anterior: EvaluacionACopiar): Promise<string> {
+  const { organizacion_id, norma_id, porcentaje, estado, respuestas } = anterior;
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .insert({ organizacion_id, norma_id, porcentaje, estado })
+    .select("id")
+    .single();
+  if (error) fallo("crear la evaluación", error);
+
+  if (respuestas.length > 0) {
+    const copia = await supabase.from("respuestas").insert(respuestas.map((r) => ({ ...r, evaluacion_id: data.id })));
+    if (copia.error) {
+      await supabase.from("evaluaciones").delete().eq("id", data.id);
+      fallo("copiar las respuestas", copia.error);
+    }
+  }
+  return data.id;
 }

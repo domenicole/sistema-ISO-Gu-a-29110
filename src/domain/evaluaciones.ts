@@ -20,6 +20,9 @@ export function cumpleSinEvidencia(respuesta: { valor: ValorRespuesta; evidencia
   return respuesta.valor === "C" && respuesta.evidencias.length === 0;
 }
 
+/** Una evaluación cerrada es de solo lectura: conserva su resultado para el historial (RF-14). */
+export const AVISO_CERRADA = "La evaluación está cerrada: ya no se puede modificar.";
+
 export const SIN_PROCESO = "Sin proceso asignado";
 
 export interface GrupoProceso<T> {

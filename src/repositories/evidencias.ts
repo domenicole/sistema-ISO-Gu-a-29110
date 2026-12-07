@@ -1,6 +1,7 @@
 // Acceso a evidencias de las respuestas (RF-08). Con la sesión del usuario: RLS deja
 // escribir solo a administrador y evaluador. Solo lo usa src/services/evidencias.ts.
 import { crearClienteServidor } from "@/lib/supabase/server";
+import { EVALUACION_CERRADA } from "@/repositories/evaluaciones";
 
 /** Bucket privado; sus permisos son los mismos que los de la tabla evidencias (DOM-04). */
 const BUCKET = "evidencias";
@@ -18,6 +19,7 @@ export async function crear(fila: FilaNuevaEvidencia) {
   const { error } = await supabase.from("evidencias").insert(fila);
   if (!error) return null;
   // 42501: RLS (rol sin permiso). 23503: la respuesta ya no existe.
+  if (error.code === EVALUACION_CERRADA) return "cerrada";
   return error.code === "42501" ? "sin_permiso" : error.code === "23503" ? "sin_respuesta" : "servicio";
 }
 
@@ -28,10 +30,14 @@ export async function buscar(id: string) {
   return data;
 }
 
-/** Borra la evidencia y devuelve lo borrado (para quitar también su archivo), o null si no borró nada. */
-export async function eliminar(id: string): Promise<{ tipo: string; ruta: string } | null> {
+/**
+ * Borra la evidencia y devuelve lo borrado (para quitar también su archivo), null si no
+ * borró nada, o "cerrada" si la evaluación ya está cerrada.
+ */
+export async function eliminar(id: string): Promise<{ tipo: string; ruta: string } | null | "cerrada"> {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase.from("evidencias").delete().eq("id", id).select("tipo, ruta");
+  if (error?.code === EVALUACION_CERRADA) return "cerrada";
   if (error) throw new Error(`No se pudo eliminar la evidencia: ${error.message}`);
   return data[0] ?? null;
 }

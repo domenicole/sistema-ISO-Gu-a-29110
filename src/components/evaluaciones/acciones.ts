@@ -1,7 +1,8 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { guardarDetalle, responderItem } from "@/services/evaluaciones";
+import { redirect } from "next/navigation";
+import { cerrarEvaluacion, guardarDetalle, nuevaDesdeAnterior, responderItem } from "@/services/evaluaciones";
 import { agregarEnlace, eliminarEvidencia, prepararSubida, registrarArchivo, type Subida } from "@/services/evidencias";
 
 export interface EstadoDetalle {
@@ -32,6 +33,21 @@ export async function accionGuardarDetalle(_previo: EstadoDetalle, datos: FormDa
   if (error) return { error };
   refresh();
   return { guardado: true };
+}
+
+/** Cierra la evaluación; la página se vuelve a pintar en solo lectura. */
+export async function accionCerrarEvaluacion(_previo: EstadoDetalle, datos: FormData): Promise<EstadoDetalle> {
+  const error = await cerrarEvaluacion(datos.get("id"));
+  if (error) return { error };
+  refresh();
+  return {};
+}
+
+/** Inicia la siguiente evaluación a partir de una cerrada y lleva a ella. */
+export async function accionNuevaDesdeAnterior(_previo: EstadoDetalle, datos: FormData): Promise<EstadoDetalle> {
+  const resultado = await nuevaDesdeAnterior(datos.get("id"));
+  if ("error" in resultado) return resultado;
+  redirect(`/evaluaciones/${resultado.evaluacionId}`);
 }
 
 export async function accionAgregarEnlace(_previo: EstadoDetalle, datos: FormData): Promise<EstadoDetalle> {

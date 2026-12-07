@@ -2,6 +2,7 @@
 // Todos los roles las consultan; solo administrador y evaluador las agregan o quitan.
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { AVISO_CERRADA } from "@/domain/evaluaciones";
 import { MAXIMO_BYTES, nombreSeguro, problemaDelArchivo } from "@/domain/evidencias";
 import * as evidencias from "@/repositories/evidencias";
 import { requireRol } from "@/services/auth";
@@ -40,6 +41,7 @@ const SEGUNDOS_DESCARGA = 60;
 const FALLOS_AL_CREAR = {
   sin_permiso: "Tu rol no permite agregar evidencias.",
   sin_respuesta: "La respuesta ya no existe. Actualiza la página.",
+  cerrada: AVISO_CERRADA,
   servicio: "No se pudo guardar la evidencia. Inténtalo de nuevo.",
 };
 
@@ -108,6 +110,7 @@ export async function eliminarEvidencia(id: unknown): Promise<string | null> {
   if (!valido.success) return "No se encontró la evidencia. Actualiza la página.";
 
   const borrada = await evidencias.eliminar(valido.data);
+  if (borrada === "cerrada") return AVISO_CERRADA;
   if (!borrada) return "No se encontró la evidencia. Actualiza la página.";
   if (borrada.tipo === "archivo") await evidencias.quitarArchivo(borrada.ruta);
   return null;

@@ -3,7 +3,7 @@
 import { cache } from "react";
 import { z } from "zod";
 import { PATRON_SLUG, type NormaConApartados } from "@/domain/contenido";
-import { VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
+import { AVISO_CERRADA, VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
 import { obtenerNorma } from "@/services/contenido";
@@ -36,6 +36,23 @@ export interface Respuesta {
   evidencias: Evidencia[];
 }
 
+/** Una evaluación del historial (RF-14), sin su lista de verificación. */
+export interface ResumenEvaluacion {
+  id: string;
+  fecha: string;
+  porcentaje: number;
+  estado: string;
+  cerrada: boolean;
+  evaluador: string | null;
+}
+
+/** Evaluaciones de una organización para una norma: permiten comparar el avance. */
+export interface HistorialNorma {
+  norma: { slug: string; codigo: string; titulo: string };
+  /** De la más reciente a la más antigua. */
+  evaluaciones: ResumenEvaluacion[];
+}
+
 /** A dónde lleva «Evaluar»: a la evaluación, o falta elegir organización o la norma no existe. */
 export type ResultadoEvaluar =
   | { evaluacionId: string }
@@ -60,6 +77,7 @@ const detalle = z.object({
 const FALLOS_AL_RESPONDER = {
   sin_permiso: "Tu rol no permite responder esta evaluación.",
   item_ajeno: "Ese ítem no pertenece a la norma de esta evaluación. Actualiza la página.",
+  cerrada: AVISO_CERRADA,
   servicio: "No se pudo guardar la respuesta. Inténtalo de nuevo.",
 };
 
@@ -125,6 +143,29 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
   };
 });
 
+/**
+ * Historial de una organización (RF-14): sus evaluaciones agrupadas por norma, con las
+ * normas en el orden de la biblioteca. Vacío si el id no es válido.
+ */
+export async function historialDeOrganizacion(organizacionId: unknown): Promise<HistorialNorma[]> {
+  await requireRol();
+  const valido = idValido.safeParse(organizacionId);
+  if (!valido.success) return [];
+
+  const grupos = new Map<string, { orden: number; historial: HistorialNorma }>();
+  for (const { normas: norma, usuarios, ...fila } of await evaluaciones.listarDeOrganizacion(valido.data)) {
+    if (!norma) continue;
+    const { slug, codigo, titulo, orden } = norma;
+    let grupo = grupos.get(slug);
+    if (!grupo) {
+      grupo = { orden, historial: { norma: { slug, codigo, titulo }, evaluaciones: [] } };
+      grupos.set(slug, grupo);
+    }
+    grupo.historial.evaluaciones.push({ ...fila, evaluador: usuarios?.nombre ?? null });
+  }
+  return [...grupos.values()].toSorted((a, b) => a.orden - b.orden).map((grupo) => grupo.historial);
+}
+
 /** Marca un ítem con C, P, NC o NA al hacer clic (RF-07). null si guardó, o el mensaje. */
 export async function responderItem(datos: unknown): Promise<string | null> {
   await requireRol("administrador", "evaluador");
@@ -145,7 +186,39 @@ export async function guardarDetalle(datos: unknown): Promise<string | null> {
   const { respuestaId, accionMejora, ...resto } = validos.data;
   const fallo = await evaluaciones.guardarDetalle(respuestaId, { ...resto, accion_mejora: accionMejora });
   if (!fallo) return null;
+  if (fallo === "cerrada") return AVISO_CERRADA;
   return fallo === "no_encontrado"
     ? "No se encontró la respuesta. Actualiza la página."
     : "No se pudo guardar el detalle. Inténtalo de nuevo.";
+}
+
+/**
+ * Cierra la evaluación (RF-14): queda de solo lectura, también en la base, y conserva su
+ * porcentaje y estado para compararla con las siguientes. null si la cerró, o el mensaje.
+ */
+export async function cerrarEvaluacion(id: unknown): Promise<string | null> {
+  await requireRol("administrador", "evaluador");
+  const valido = idValido.safeParse(id);
+  const fallo = valido.success ? await evaluaciones.cerrar(valido.data) : "no_encontrada";
+  if (!fallo) return null;
+  return fallo === "no_encontrada"
+    ? "No se encontró la evaluación o ya estaba cerrada. Actualiza la página."
+    : "No se pudo cerrar la evaluación. Inténtalo de nuevo.";
+}
+
+/**
+ * Nueva evaluación a partir de una cerrada (RF-14): copia sus respuestas con responsable,
+ * fecha, observación y acción de mejora, para registrar solo lo que cambió. Las evidencias
+ * no se copian: se adjuntan las vigentes. Si ya hay una abierta de esa organización y norma,
+ * lleva a ella en vez de duplicarla.
+ */
+export async function nuevaDesdeAnterior(id: unknown): Promise<{ evaluacionId: string } | { error: string }> {
+  await requireRol("administrador", "evaluador");
+  const valido = idValido.safeParse(id);
+  const anterior = valido.success ? await evaluaciones.buscarParaCopiar(valido.data) : null;
+  if (!anterior) return { error: "No se encontró la evaluación. Actualiza la página." };
+  if (!anterior.cerrada) return { error: "Cierra esta evaluación antes de iniciar la siguiente." };
+
+  const abierta = await evaluaciones.buscarAbierta(anterior.organizacion_id, anterior.norma_id);
+  return { evaluacionId: abierta ?? (await evaluaciones.copiar(anterior)) };
 }
