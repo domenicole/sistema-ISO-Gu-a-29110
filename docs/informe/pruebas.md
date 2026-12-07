@@ -27,3 +27,29 @@ Cada requisito RF y RNF tiene al menos un caso de prueba. `npm run verify` encad
 | Defectos registrados | 4, todos corregidos |
 
 Los cuatro defectos fueron un desbordamiento de los filtros de brechas, un fallo al importar contenido desde las E2E en Windows y dos pruebas que suponían un comportamiento distinto al real (estado HTTP con *streaming* y foco inicial). Su corrección y la prueba que los cubre están en la sección 5 del informe de pruebas.
+
+## Portabilidad (RNF-06, caso CP-26)
+
+Prueba manual hecha por Danny el 7 de diciembre de 2026 en su propio equipo. Se partió de un clon limpio de la rama `feat/DAN-08-cierre` en una carpeta nueva y se siguieron solo los pasos de la sección «Instalación» del `README.md`.
+
+| Elemento | Versión |
+|---|---|
+| Sistema operativo | Windows 11 Pro 10.0.26300 |
+| Node.js / npm | 24.15.0 / 11.12.1 (el README pide 22.20 o superior) |
+| Docker / Supabase CLI | 29.8.2 / 3.5.0 |
+
+| Paso del README | Resultado |
+|---|---|
+| `git clone` | Correcto |
+| `npm ci` | 509 paquetes en 3 min 6 s. Solo avisos `ERESOLVE` de dependencias *peer* de `eslint-plugin-import`, sin errores |
+| `npx playwright install chromium` | Correcto |
+| `cp .env.example .env.local` y completar valores | Valores tomados de `npx supabase status -o env` (base local ya levantada con `npm run db:start`) |
+| Comprobación: `npm run typecheck` | Sin errores |
+| Comprobación: `npm run test` | 315 aprobadas y 23 omitidas (las de integración, que piden las variables en el entorno de la terminal) |
+| Comprobación: `npm run build` y `next start` | Compila; `/login` responde 200 y `/` redirige a `/login` |
+
+**Observación.** En el primer intento se compiló antes de completar `.env.local` y todas las páginas respondieron 500 con el mensaje «Falta la variable NEXT_PUBLIC_SUPABASE_URL». No es un defecto: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar, así que hay que completar `.env.local` **antes** de `npm run build`. El manual técnico debería decirlo de forma explícita.
+
+**Resultado.** Aprobado con la guía del README. La suite completa con base local (`npm run verify` con `CI=1`) también pasa en este equipo: 338 pruebas de Vitest y 100 de Playwright.
+
+**Pendiente.** El plan pide repetir la instalación siguiendo solo el manual técnico (DOM-09), que aún no existe. Esa repetición queda **POR VERIFICAR**.
