@@ -328,7 +328,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (4): uno por norma
 
 ### DAN-07 · Pruebas E2E, rendimiento y accesibilidad
-- [ ] Mar 8
+- [x] Mar 8 · **Hecho (Lun 7):** `tablero.spec.ts` y `reportes.spec.ts` con una organización propia de resultados calculados a mano (`datos-tablero.ts`); `calidad.spec.ts` con axe en las 11 rutas en claro y oscuro, ficha y lista < 2 s y recorrido con teclado hasta descargar un reporte. `CI=1 npm run verify` con Supabase local el 2026-12-07: 338 pruebas de Vitest y 100 E2E pasan. La revisión visual encontró que los filtros de brechas desbordaban la tarjeta (corregido)
 - Archivos: `tests/e2e/{tablero,reportes,calidad}.spec.ts`
 - Qué probar: tablero con datos conocidos, descargas, tiempos < 2 s en ficha y lista (RNF-04), axe en todas las rutas y recorrido con teclado (RNF-07).
 - Commits (2): `test(e2e): tablero y reportes` · `test: rendimiento y accesibilidad`
