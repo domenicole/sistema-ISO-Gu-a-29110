@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { Table, Td, Th } from "@/components/ui/table";
-import { EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
+import { barra, EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
+import { GraficoCumplimiento } from "@/components/tablero/grafico-cumplimiento";
 import { resumenOrganizaciones } from "@/services/tablero";
 
 export const metadata: Metadata = { title: "Tablero de estado · ISO-Guía 29110" };
@@ -22,37 +23,47 @@ export default async function PaginaTablero() {
       <Card titulo="Organizaciones" descripcion="Elige una organización para ver el detalle por norma y por proceso.">
         {resumen.length === 0 ? (
           <SinResultados titulo="Aún no hay organizaciones registradas.">
-            Regístralas en <Link href="/organizaciones" className="text-corporate underline">Organizaciones</Link>.
+            Regístralas en{" "}
+            <Link href="/organizaciones" className="text-corporate underline">
+              Organizaciones
+            </Link>
+            .
           </SinResultados>
         ) : (
-          <Table titulo="Cumplimiento por organización" ocultarTitulo>
-            <thead>
-              <tr>
-                <Th>Organización</Th>
-                <Th className="text-right">Normas evaluadas</Th>
-                <Th className="text-right">Cumplimiento</Th>
-                <Th>Estado</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {resumen.map(({ organizacion, resultado, normasEvaluadas, totalNormas }) => (
-                <tr key={organizacion.id}>
-                  <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
-                    <Link href={`/tablero/${organizacion.id}`} className="text-corporate hover:text-corporate-hover">
-                      {organizacion.nombre}
-                    </Link>
-                  </th>
-                  <Td className="text-right tabular-nums">
-                    {normasEvaluadas} de {totalNormas}
-                  </Td>
-                  <Td className="text-right tabular-nums">{formatearPorcentaje(resultado.porcentaje)}</Td>
-                  <Td>
-                    <EstadoBadge estado={resultado.estado} />
-                  </Td>
+          <>
+            <GraficoCumplimiento
+              titulo="Cumplimiento por organización"
+              barras={resumen.map(({ organizacion, resultado }) => barra(organizacion.nombre, resultado))}
+            />
+            <Table titulo="Cumplimiento por organización" ocultarTitulo>
+              <thead>
+                <tr>
+                  <Th>Organización</Th>
+                  <Th className="text-right">Normas evaluadas</Th>
+                  <Th className="text-right">Cumplimiento</Th>
+                  <Th>Estado</Th>
                 </tr>
-              ))}
-            </tbody>
-          </Table>
+              </thead>
+              <tbody>
+                {resumen.map(({ organizacion, resultado, normasEvaluadas, totalNormas }) => (
+                  <tr key={organizacion.id}>
+                    <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
+                      <Link href={`/tablero/${organizacion.id}`} className="text-corporate hover:text-corporate-hover">
+                        {organizacion.nombre}
+                      </Link>
+                    </th>
+                    <Td className="text-right tabular-nums">
+                      {normasEvaluadas} de {totalNormas}
+                    </Td>
+                    <Td className="text-right tabular-nums">{formatearPorcentaje(resultado.porcentaje)}</Td>
+                    <Td>
+                      <EstadoBadge estado={resultado.estado} />
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </>
         )}
       </Card>
     </>

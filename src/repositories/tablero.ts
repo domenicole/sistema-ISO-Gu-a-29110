@@ -10,7 +10,9 @@ export async function listarEvaluaciones(organizacionId?: string) {
   const supabase = await crearClienteServidor();
   let consulta = supabase
     .from("evaluaciones")
-    .select("id, organizacion_id, norma_id, fecha, cerrada, usuarios(nombre), respuestas(item_id, valor, evidencias(count))")
+    .select(
+      "id, organizacion_id, norma_id, fecha, cerrada, usuarios(nombre), respuestas(item_id, valor, evidencias(count))",
+    )
     .order("creado_en", { ascending: false });
   if (organizacionId) consulta = consulta.eq("organizacion_id", organizacionId);
   const { data, error } = await consulta;

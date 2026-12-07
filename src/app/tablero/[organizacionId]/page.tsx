@@ -7,7 +7,8 @@ import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
 import { Table, Td, Th } from "@/components/ui/table";
-import { EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
+import { barra, EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
+import { GraficoCumplimiento } from "@/components/tablero/grafico-cumplimiento";
 import { AVISO_SIN_APLICABLES, sinItemsAplicables } from "@/domain/cumplimiento";
 import { tableroDeOrganizacion } from "@/services/tablero";
 
@@ -50,14 +51,24 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
 
       <dl className="grid gap-4 sm:grid-cols-3">
         {indicadores.map(({ etiqueta, valor }) => (
-          <div key={etiqueta} className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card">
+          <div
+            key={etiqueta}
+            className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card"
+          >
             <dt className="text-label-md text-secondary-text">{etiqueta}</dt>
             <dd className="font-headline text-headline-lg text-on-surface tabular-nums">{valor}</dd>
           </div>
         ))}
       </dl>
 
-      <Card titulo="Estado por norma" descripcion="C cumple · P parcial · NC no cumple · NA no aplica · S/R sin responder.">
+      <Card
+        titulo="Estado por norma"
+        descripcion="C cumple · P parcial · NC no cumple · NA no aplica · S/R sin responder."
+      >
+        <GraficoCumplimiento
+          titulo="Cumplimiento por norma"
+          barras={normas.map(({ norma, resultado: r }) => barra(norma.codigo, r))}
+        />
         <Table titulo="Estado por norma" ocultarTitulo>
           <thead>
             <tr>
@@ -103,7 +114,9 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
                     {evaluacion && sinItemsAplicables(r) ? <Badge tono="neutral">{AVISO_SIN_APLICABLES}</Badge> : null}
                     {cumpleSinEvidencia > 0 ? (
                       <Badge tono="advertencia">
-                        {cumpleSinEvidencia === 1 ? "1 «Cumple» sin evidencia" : `${cumpleSinEvidencia} «Cumple» sin evidencia`}
+                        {cumpleSinEvidencia === 1
+                          ? "1 «Cumple» sin evidencia"
+                          : `${cumpleSinEvidencia} «Cumple» sin evidencia`}
                       </Badge>
                     ) : null}
                   </div>
@@ -125,30 +138,36 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
         ) : (
           <div className="flex flex-col gap-6">
             {evaluadas.map(({ norma, procesos }) => (
-              <Table key={norma.slug} titulo={`${norma.codigo} · ${norma.titulo}`}>
-                <thead>
-                  <tr>
-                    <Th>Proceso</Th>
-                    <Th className="text-right">Ítems</Th>
-                    <Th className="text-right">Cumplimiento</Th>
-                    <Th>Estado</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {procesos.map(({ proceso, resultado: r }) => (
-                    <tr key={proceso}>
-                      <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
-                        {proceso}
-                      </th>
-                      <Td className="text-right tabular-nums">{r.c + r.p + r.nc + r.na + r.sinResponder}</Td>
-                      <Td className="text-right tabular-nums">{formatearPorcentaje(r.porcentaje)}</Td>
-                      <Td>
-                        <EstadoBadge estado={r.estado} />
-                      </Td>
+              <div key={norma.slug} className="flex flex-col gap-3">
+                <GraficoCumplimiento
+                  titulo={`Avance por proceso de ${norma.codigo}`}
+                  barras={procesos.map(({ proceso, resultado: r }) => barra(proceso, r))}
+                />
+                <Table titulo={`${norma.codigo} · ${norma.titulo}`}>
+                  <thead>
+                    <tr>
+                      <Th>Proceso</Th>
+                      <Th className="text-right">Ítems</Th>
+                      <Th className="text-right">Cumplimiento</Th>
+                      <Th>Estado</Th>
                     </tr>
-                  ))}
-                </tbody>
-              </Table>
+                  </thead>
+                  <tbody>
+                    {procesos.map(({ proceso, resultado: r }) => (
+                      <tr key={proceso}>
+                        <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
+                          {proceso}
+                        </th>
+                        <Td className="text-right tabular-nums">{r.c + r.p + r.nc + r.na + r.sinResponder}</Td>
+                        <Td className="text-right tabular-nums">{formatearPorcentaje(r.porcentaje)}</Td>
+                        <Td>
+                          <EstadoBadge estado={r.estado} />
+                        </Td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
+              </div>
             ))}
           </div>
         )}

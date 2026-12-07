@@ -16,6 +16,11 @@ export function formatearPorcentaje(valor: number): string {
   return `${PORCENTAJE.format(valor)} %`;
 }
 
+/** Barra del gráfico con su etiqueta escrita: «62,5 % · En progreso». */
+export function barra(nombre: string, { porcentaje, estado }: { porcentaje: number; estado: EstadoAplicacion }) {
+  return { nombre, porcentaje, estado, etiqueta: `${formatearPorcentaje(porcentaje)} · ${estado}` };
+}
+
 /** Estado de aplicación (RF-10). El texto siempre va visible: el color no es el único indicador. */
 export function EstadoBadge({ estado }: { estado: EstadoAplicacion }) {
   return <Badge tono={TONO[estado]}>{estado}</Badge>;

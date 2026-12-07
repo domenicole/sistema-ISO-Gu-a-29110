@@ -54,11 +54,21 @@ function evaluacion(datos: Partial<FilaEvaluacion> & Pick<FilaEvaluacion, "respu
   };
 }
 
-const respuesta = (item_id: string, valor: string, evidencias = 0) => ({ item_id, valor, evidencias: [{ count: evidencias }] });
+const respuesta = (item_id: string, valor: string, evidencias = 0) => ({
+  item_id,
+  valor,
+  evidencias: [{ count: evidencias }],
+});
 
 /** Las respuestas del seed: C, C, P, NC, NA y una sin responder; solo la primera C tiene evidencia. */
 const delSeed = evaluacion({
-  respuestas: [respuesta("i1", "C", 1), respuesta("i2", "C"), respuesta("i3", "P"), respuesta("i4", "NC"), respuesta("i5", "NA")],
+  respuestas: [
+    respuesta("i1", "C", 1),
+    respuesta("i2", "C"),
+    respuesta("i3", "P"),
+    respuesta("i4", "NC"),
+    respuesta("i5", "NA"),
+  ],
 });
 
 beforeEach(() => {
@@ -93,8 +103,14 @@ describe("tableroDeOrganizacion (M5, RF-09)", () => {
     const resultado = await tableroDeOrganizacion(ORG);
 
     expect(resultado?.normas[0].procesos).toEqual([
-      { proceso: "Gestión de ejemplo", resultado: expect.objectContaining({ porcentaje: 83.33, estado: "Casi conforme" }) },
-      { proceso: "Implementación de ejemplo", resultado: expect.objectContaining({ porcentaje: 0, estado: "En inicio" }) },
+      {
+        proceso: "Gestión de ejemplo",
+        resultado: expect.objectContaining({ porcentaje: 83.33, estado: "Casi conforme" }),
+      },
+      {
+        proceso: "Implementación de ejemplo",
+        resultado: expect.objectContaining({ porcentaje: 0, estado: "En inicio" }),
+      },
     ]);
   });
 
@@ -145,7 +161,12 @@ describe("resumenOrganizaciones (portada del tablero)", () => {
       { id: ORG, nombre: "Organización de ejemplo" },
       { id: OTRA, nombre: "Sin evaluaciones" },
     ] as Organizacion[]);
-    const deOtra = evaluacion({ id: "e3", organizacion_id: OTRA, norma_id: "n2", respuestas: [respuesta("j1", "C"), respuesta("j2", "C")] });
+    const deOtra = evaluacion({
+      id: "e3",
+      organizacion_id: OTRA,
+      norma_id: "n2",
+      respuestas: [respuesta("j1", "C"), respuesta("j2", "C")],
+    });
     vi.mocked(tablero.listarEvaluaciones).mockResolvedValue([delSeed, deOtra]);
 
     const resumen = await resumenOrganizaciones();
