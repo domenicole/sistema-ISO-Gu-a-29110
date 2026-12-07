@@ -14,7 +14,6 @@ test.skip(!hayLocal, "Requiere Supabase local");
 const TIPO_ACCESO = { gratuito: "Gratuito", pago: "De pago", institucional: "Institucional" } as const;
 
 test.beforeEach(async ({ page }) => {
-  // Evaluador: auth.spec.ts desactiva al consultor durante una de sus pruebas.
   await entrar(page, "evaluador@ejemplo.test");
   await expect(page).toHaveURL("/");
 });
@@ -82,7 +81,8 @@ test.describe("contenido real de content/", () => {
     agregadas.familias = familias.map((f) => f.familia.codigo).filter((codigo) => !codigosPrevios.has(codigo));
 
     // El mismo comando que npm run content:import, pero con la base local de la prueba.
-    execFileSync("npx", ["tsx", "--conditions=react-server", "scripts/importar-contenido.ts"], {
+    // Node y el CLI de tsx directamente, sin npx: en Windows npx es npx.cmd y no se encuentra.
+    execFileSync(process.execPath, [require.resolve("tsx/cli"), "--conditions=react-server", "scripts/importar-contenido.ts"], {
       env: process.env,
       stdio: "pipe",
     });

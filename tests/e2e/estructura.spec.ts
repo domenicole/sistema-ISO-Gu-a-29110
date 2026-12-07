@@ -52,7 +52,6 @@ test.describe("con sesión", () => {
     await expect(cabecera.getByRole("button", { name: "Cerrar sesión" })).toBeVisible();
   });
 
-  // Evaluador y no consultor: auth.spec.ts desactiva al consultor durante una de sus pruebas.
   test("quien no es administrador no ve la administración", async ({ page }) => {
     await entrar(page, "evaluador@ejemplo.test");
     await expect(nav(page).getByRole("link", { name: "Biblioteca" })).toBeVisible();
