@@ -130,13 +130,22 @@ export default async function PaginaTableroOrganizacion({
                 </Td>
                 <Td>
                   {evaluacion ? (
-                    <a
-                      href={`/reportes/${evaluacion.id}/pdf`}
-                      className="text-corporate underline hover:text-corporate-hover"
-                      aria-label={`Descargar el reporte PDF de ${norma.codigo}`}
-                    >
-                      PDF
-                    </a>
+                    <span className="flex gap-3">
+                      <a
+                        href={`/reportes/${evaluacion.id}/pdf`}
+                        className="text-corporate underline hover:text-corporate-hover"
+                        aria-label={`Descargar el reporte PDF de ${norma.codigo}`}
+                      >
+                        PDF
+                      </a>
+                      <a
+                        href={`/reportes/${evaluacion.id}/xlsx`}
+                        className="text-corporate underline hover:text-corporate-hover"
+                        aria-label={`Descargar el reporte en hoja de cálculo de ${norma.codigo}`}
+                      >
+                        XLSX
+                      </a>
+                    </span>
                   ) : (
                     "—"
                   )}

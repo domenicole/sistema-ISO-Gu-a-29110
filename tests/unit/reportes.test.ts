@@ -2,7 +2,7 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { documentoReporte } from "@/components/reportes/reporte-pdf";
 import { obtenerEvaluacion, type Evaluacion } from "@/services/evaluaciones";
-import { nombreArchivo, obtenerReporte } from "@/services/reportes";
+import { generarXlsx, hojasReporte, nombreArchivo, obtenerReporte } from "@/services/reportes";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/services/evaluaciones", () => ({ obtenerEvaluacion: vi.fn() }));
@@ -122,4 +122,40 @@ describe("reporte en PDF", () => {
     // El título del documento va en el diccionario Info, sin comprimir.
     expect(pdf.toString("latin1")).toContain("/Title");
   }, 30_000);
+});
+
+describe("reporte en hoja de cálculo", () => {
+  it("tiene las hojas Resumen, Respuestas y Brechas con fecha, responsable, porcentaje y estado", async () => {
+    const hojas = hojasReporte((await obtenerReporte(ID, AHORA))!);
+    expect(hojas.map((h) => h.sheet)).toEqual(["Resumen", "Respuestas", "Brechas"]);
+
+    const resumen = Object.fromEntries(
+      hojas[0].data
+        .slice(1, 15)
+        .map(([campo, valor]) => [(campo as { value: string }).value, (valor as { value: unknown }).value]),
+    );
+    expect(resumen).toMatchObject({
+      Organización: "Organización de ejemplo",
+      "Fecha de la evaluación": "2026-12-06",
+      "Responsable (evaluador)": "Evaluador de ejemplo",
+      "Cumplimiento (%)": 50,
+      Estado: "En progreso",
+    });
+    expect(hojas[1].data).toHaveLength(1 + 6);
+    expect(hojas[2].data).toHaveLength(1 + 2);
+  });
+
+  it("escribe todo el texto como String, nunca como fórmula (inyección en celdas)", async () => {
+    const hojas = hojasReporte((await obtenerReporte(ID, AHORA))!);
+    const celdas = hojas.flatMap((h) => h.data.flat()) as { type?: unknown; value?: unknown }[];
+
+    expect(celdas.some((c) => c.type === "Formula")).toBe(false);
+    const inyectada = celdas.find((c) => typeof c.value === "string" && c.value.startsWith("="));
+    expect(inyectada).toMatchObject({ type: String, value: '=HYPERLINK("x")' });
+  });
+
+  it("genera un .xlsx válido (archivo ZIP)", async () => {
+    const xlsx = await generarXlsx((await obtenerReporte(ID, AHORA))!);
+    expect(xlsx.subarray(0, 2).toString("latin1")).toBe("PK");
+  });
 });
