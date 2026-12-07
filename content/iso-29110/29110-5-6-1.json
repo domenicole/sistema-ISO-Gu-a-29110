@@ -1,0 +1,104 @@
+{
+  "codigo": "ISO/IEC TR 29110-5-6-1",
+  "slug": "29110-5-6-1",
+  "titulo": "Guía de ingeniería de sistemas del Perfil de Entrada",
+  "edicion": "2015",
+  "tipo": "Guías",
+  "proposito": "Guiar a las VSE que empiezan, o que llevan proyectos pequeños, en la gestión del proyecto y la definición y realización de sistemas no críticos, como versión de entrada de la ingeniería de sistemas en la familia 29110.",
+  "introduccion": "La parte 5-6-1 es la guía de gestión e ingeniería del Perfil de Entrada para ingeniería de sistemas. Está pensada para VSE que recién comienzan, con menos de tres años de operación, o para proyectos pequeños, de menos de seis personas-mes, que construyen sistemas no críticos. Funciona como guía independiente y describe dos procesos: Gestión del Proyecto y Definición y Realización del Sistema, con su propósito, objetivos, productos de entrada, salida e internos, roles y actividades, y con la incorporación de los productos al repositorio del proyecto.\n\nLa guía promete tres beneficios: que los requisitos del sistema, que forman la parte técnica del acuerdo, y los productos esperados se pacten con el adquiriente; que la gestión del proyecto sea disciplinada, con visibilidad del avance y acciones correctivas cuando hace falta; y que el sistema se defina y realice de forma sistemática para satisfacer al adquiriente con calidad. Cuando el sistema incluye software, remite a la guía de software del mismo perfil, la 29110-5-1-1. Sus anexos describen paquetes de despliegue de ingeniería de sistemas y la correspondencia de sus objetivos con ISO/IEC/IEEE 15288:2015.\n\nLa edición publicada es el informe técnico ISO/IEC TR 29110-5-6-1:2015 (primera edición, diciembre de 2015). La propia introducción indica que las guías de gestión e ingeniería se ofrecen como informes técnicos de libre acceso, y la ficha de IEC la muestra a CHF 0. Los ítems de esta lista se derivan de los beneficios declarados en el alcance y de los capítulos que muestra el índice de la vista previa oficial, que no incluye las tareas de cada actividad; los roles se dejan vacíos por la misma razón.",
+  "audiencia": "VSE de hasta 25 personas, que inician operaciones o llevan proyectos pequeños, y que desarrollan sistemas no críticos.",
+  "perfiles": [
+    "Entrada"
+  ],
+  "contenidoPrincipal": [
+    "Pensamiento sistémico y conceptos de ingeniería de sistemas para VSE",
+    "Proceso de Gestión del Proyecto: propósito, objetivos, productos, roles, actividades e incorporación al repositorio del proyecto (cap. 7)",
+    "Proceso de Definición y Realización del Sistema, con la misma estructura (cap. 8)",
+    "Roles, descripción de productos y requisitos de las herramientas (cap. 9 a 11)",
+    "Anexo A: paquetes de despliegue de ingeniería de sistemas; anexo B: correspondencia con ISO/IEC/IEEE 15288:2015"
+  ],
+  "normasVinculadas": [
+    "29110-5-1-1",
+    "29110-5-6-2"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2015). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-6-1: Systems engineering — Management and engineering guide: Generic profile group: Entry profile (ISO/IEC TR 29110-5-6-1:2015). ISO.",
+      "url": "https://www.iso.org/standard/66342.html"
+    },
+    {
+      "cita": "International Electrotechnical Commission. (2015). ISO/IEC TR 29110-5-6-1:2015 [Ficha de catálogo: edición 1.0, 50 páginas, CHF 0]. IEC Webstore.",
+      "url": "https://webstore.iec.ch/publication/23861"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2015). ISO/IEC TR 29110-5-6-1:2015 [Vista previa oficial: índice, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiectr29110-5-6-1%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/66342.html",
+  "tipoAcceso": "gratuito",
+  "enlaceVerificadoEl": null,
+  "orden": 13,
+  "apartados": [
+    {
+      "codigo": "GP",
+      "nombre": "Gestión del Proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "Alcance y cap. 7",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GP-1",
+          "enunciado": "Los requisitos del sistema, como parte técnica del acuerdo, y los productos esperados están pactados con el adquiriente.",
+          "productoEsperado": "Acuerdo con el adquiriente; requisitos del sistema acordados",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "GP-2",
+          "enunciado": "El proyecto se gestiona con disciplina: el avance es visible y se toman acciones correctivas cuando hace falta.",
+          "productoEsperado": "Registro de avance; acciones correctivas",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "GP-3",
+          "enunciado": "Los productos de la gestión del proyecto se incorporan al repositorio del proyecto.",
+          "productoEsperado": "Repositorio del proyecto actualizado",
+          "rolResponsable": "",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "DR",
+      "nombre": "Definición y Realización del Sistema",
+      "proceso": "Definición y Realización del Sistema",
+      "actividad": "Alcance y cap. 8",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "DR-1",
+          "enunciado": "El sistema se define y se realiza de forma sistemática hasta satisfacer al adquiriente.",
+          "productoEsperado": "Sistema aceptado por el adquiriente",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "DR-2",
+          "enunciado": "Los productos de la definición y realización del sistema se incorporan al repositorio del proyecto.",
+          "productoEsperado": "Repositorio del proyecto actualizado",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "DR-3",
+          "enunciado": "Si el sistema incluye software, este se desarrolla con la guía del Perfil de Entrada para software (29110-5-1-1).",
+          "productoEsperado": "Software desarrollado según la 29110-5-1-1",
+          "rolResponsable": "",
+          "orden": 3
+        }
+      ]
+    }
+  ]
+}
