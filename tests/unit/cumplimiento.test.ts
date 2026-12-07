@@ -64,7 +64,73 @@ describe("calcularCumplimiento (RF-09, RF-10)", () => {
   });
 });
 
+describe("calcularCumplimiento: límites de la tabla de rangos", () => {
+  /** Resultado con `c` ítems C de `total` (el resto NC): porcentaje = c / total × 100. */
+  const conC = (c: number, total: number) =>
+    calcularCumplimiento(total, [...repetir("C", c), ...repetir("NC", total - c)]);
+
+  it.each([
+    [39, 100, 39, "En inicio"],
+    [40, 100, 40, "En progreso"],
+    [79, 100, 79, "En progreso"],
+    [80, 100, 80, "Casi conforme"],
+    [99, 100, 99, "Casi conforme"],
+    [100, 100, 100, "Conforme"],
+  ] as const)("%i de %i C: %d % → %s", (c, total, porcentaje, estado) => {
+    expect(conC(c, total)).toMatchObject({ porcentaje, estado });
+  });
+
+  it("clasifica con el valor sin redondear: 39,5 % es «En inicio» (decisión 1)", () => {
+    // (79 + 0,5 × 0) / 200 × 100 = 39,5
+    expect(conC(79, 200)).toMatchObject({ porcentaje: 39.5, estado: "En inicio" });
+  });
+
+  it("clasifica con el valor sin redondear: 99,6 % es «Casi conforme» (decisión 1)", () => {
+    expect(conC(249, 250)).toMatchObject({ porcentaje: 99.6, estado: "Casi conforme" });
+  });
+
+  it("99,999 % se muestra como 100 pero sigue «Casi conforme»", () => {
+    expect(conC(99_999, 100_000)).toMatchObject({ porcentaje: 100, estado: "Casi conforme" });
+  });
+
+  it("los P cuentan la mitad también en los límites: 39 C + 2 P de 100 = 40 %", () => {
+    const r = calcularCumplimiento(100, [...repetir("C", 39), "P", "P"]);
+    expect(r).toMatchObject({ porcentaje: 40, estado: "En progreso", sinResponder: 59 });
+  });
+
+  it("los NA no penalizan: 8 C y 2 NA de 10 = 100 % «Conforme»", () => {
+    const r = calcularCumplimiento(10, [...repetir("C", 8), "NA", "NA"]);
+    expect(r).toMatchObject({ porcentaje: 100, estado: "Conforme" });
+  });
+});
+
+describe("calcularCumplimiento: totales y entradas inválidas", () => {
+  it("total cero: 0 %, «No iniciado» y sin ítems aplicables", () => {
+    const r = calcularCumplimiento(0, []);
+    expect(r).toEqual({ porcentaje: 0, estado: "No iniciado", c: 0, p: 0, nc: 0, na: 0, sinResponder: 0 });
+    expect(sinItemsAplicables(r)).toBe(true);
+  });
+
+  it("solo NA con ítems pendientes: 0 % «En inicio» y todavía hay ítems aplicables", () => {
+    const r = calcularCumplimiento(3, ["NA"]);
+    expect(r).toMatchObject({ porcentaje: 0, estado: "En inicio", sinResponder: 2 });
+    expect(sinItemsAplicables(r)).toBe(false);
+  });
+
+  it.each([-1, 2.5, Number.NaN])("rechaza un total inválido (%d)", (total) => {
+    expect(() => calcularCumplimiento(total, [])).toThrow(RangeError);
+  });
+
+  it("rechaza más respuestas que ítems", () => {
+    expect(() => calcularCumplimiento(1, ["C", "C"])).toThrow(RangeError);
+  });
+});
+
 describe("calcularPorProceso (decisión 5)", () => {
+  it("sin ítems devuelve una lista vacía", () => {
+    expect(calcularPorProceso([])).toEqual([]);
+  });
+
   it("aplica la fórmula a los ítems de cada proceso, en el orden en que aparecen", () => {
     const resultado = calcularPorProceso([
       { proceso: "Gestión del Proyecto", valor: "C" },
