@@ -1,0 +1,93 @@
+{
+  "codigo": "ISO/IEC TR 29110-5-6-2",
+  "slug": "29110-5-6-2",
+  "titulo": "Guía de ingeniería de sistemas del Perfil Básico",
+  "edicion": "2014",
+  "tipo": "Guías",
+  "proposito": "Guiar a las VSE que desarrollan sistemas no críticos en la gestión del proyecto y en la definición y realización del sistema, conforme al Perfil Básico de ingeniería de sistemas de la familia 29110.",
+  "introduccion": "La parte 5-6-2 es la guía de gestión e ingeniería del Perfil Básico para ingeniería de sistemas. Acompaña a la especificación del Perfil Básico de sistemas, la 29110-4-6, y explica cómo aplicarla en VSE de hasta 25 personas mediante dos procesos: Gestión del Proyecto y Definición y Realización del Sistema. Para cada proceso describe propósito, objetivos, productos de entrada, salida e internos, roles, actividades y un diagrama, y puede usarse como guía independiente para sistemas no críticos.\n\nComo la guía de entrada, declara tres beneficios: pactar con el adquiriente los requisitos del sistema, que forman la parte técnica del contrato, y los productos esperados; gestionar el proyecto con disciplina, con visibilidad y acciones correctivas; y definir y realizar el sistema de forma sistemática para satisfacer al adquiriente con calidad. Introduce el Plan de Ingeniería de Sistemas (SEP) como término propio y, cuando el sistema incluye software, recomienda usar la guía de software del Perfil Básico, la 29110-5-1-2. Sus anexos describen paquetes de despliegue de ingeniería de sistemas y la correspondencia de sus objetivos con ISO/IEC 15288:2008.\n\nLa edición publicada es el informe técnico ISO/IEC TR 29110-5-6-2:2014 (primera edición, agosto de 2014). Se registra como de libre acceso porque así se ofrecen las guías de gestión e ingeniería, pero queda POR VERIFICAR el precio en la ficha del catálogo. Los ítems de esta lista se derivan de los beneficios declarados en el alcance, de los términos definidos y de los capítulos que muestra el índice de la vista previa oficial, que no incluye las tareas de cada actividad; los roles se dejan vacíos por la misma razón.",
+  "audiencia": "VSE de hasta 25 personas que desarrollan sistemas no críticos y no tienen experiencia previa en ingeniería de sistemas con ISO/IEC 15288.",
+  "perfiles": [
+    "Básico"
+  ],
+  "contenidoPrincipal": [
+    "Pensamiento sistémico y conceptos de ingeniería de sistemas para VSE",
+    "Proceso de Gestión del Proyecto: propósito, objetivos, productos, roles, actividades y diagrama (cap. 7)",
+    "Proceso de Definición y Realización del Sistema, con la misma estructura (cap. 8)",
+    "Roles, descripción de productos y requisitos de las herramientas (cap. 9 a 11)",
+    "Anexo A: paquetes de despliegue de ingeniería de sistemas; anexo B: correspondencia con ISO/IEC 15288:2008"
+  ],
+  "normasVinculadas": [
+    "29110-5-1-2",
+    "29110-5-6-1"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2014). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-6-2: Systems engineering — Management and engineering guide: Generic profile group: Basic profile (ISO/IEC TR 29110-5-6-2:2014). ISO.",
+      "url": "https://www.iso.org/standard/63371.html"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2014). ISO/IEC TR 29110-5-6-2:2014 [Vista previa oficial: índice, introducción, alcance y términos]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiectr29110-5-6-2%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/63371.html",
+  "tipoAcceso": "gratuito",
+  "enlaceVerificadoEl": null,
+  "orden": 14,
+  "apartados": [
+    {
+      "codigo": "GP",
+      "nombre": "Gestión del Proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "Alcance y cap. 7",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GP-1",
+          "enunciado": "Los requisitos del sistema, como parte técnica del contrato, y los productos esperados están pactados con el adquiriente.",
+          "productoEsperado": "Contrato con el adquiriente; requisitos del sistema acordados",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "GP-2",
+          "enunciado": "El proyecto cuenta con un Plan de Ingeniería de Sistemas (SEP).",
+          "productoEsperado": "Plan de Ingeniería de Sistemas (SEP)",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "GP-3",
+          "enunciado": "El proyecto se gestiona con disciplina: el avance es visible y se toman acciones correctivas cuando hace falta.",
+          "productoEsperado": "Registro de avance; acciones correctivas",
+          "rolResponsable": "",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "DR",
+      "nombre": "Definición y Realización del Sistema",
+      "proceso": "Definición y Realización del Sistema",
+      "actividad": "Alcance y cap. 8",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "DR-1",
+          "enunciado": "El sistema se define y se realiza de forma sistemática hasta satisfacer al adquiriente con la calidad esperada.",
+          "productoEsperado": "Sistema aceptado por el adquiriente",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "DR-2",
+          "enunciado": "Si el sistema incluye software, este se desarrolla con la guía del Perfil Básico para software (29110-5-1-2).",
+          "productoEsperado": "Software desarrollado según la 29110-5-1-2",
+          "rolResponsable": "",
+          "orden": 2
+        }
+      ]
+    }
+  ]
+}
