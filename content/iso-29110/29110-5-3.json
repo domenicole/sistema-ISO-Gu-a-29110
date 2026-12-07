@@ -1,0 +1,152 @@
+{
+  "codigo": "ISO/IEC TR 29110-5-3",
+  "slug": "29110-5-3",
+  "titulo": "Guía de prestación de servicios",
+  "edicion": "2018",
+  "tipo": "Guías",
+  "proposito": "Orientar a las VSE que entregan servicios a sus clientes, como proveedor interno o externo, para gestionarlos con cuatro procesos: gobierno, control de cambios del servicio, relación con clientes y proveedores, e incidentes.",
+  "introduccion": "La parte 5-3 es la guía de prestación de servicios de la familia ISO/IEC 29110. A diferencia de las guías de software y de sistemas, que acompañan un proyecto de desarrollo, esta se ocupa de lo que ocurre cuando la VSE ya presta un conjunto de servicios a sus clientes, sea como proveedor interno de su propia organización o como proveedor externo. Sirve tanto a las VSE que solo ofrecen servicios como a las que los combinan con las guías de ingeniería de software o de sistemas de la familia, y sus procesos dan soporte a la operación del software y de los sistemas.\n\nLa guía organiza el trabajo en cuatro procesos. Gobierno fija el alcance de la actividad y los roles, establece la estructura de gobierno, gestiona los recursos y la documentación y cierra el ciclo con informes y mejora. Control del servicio gestiona los cambios: los evalúa, los construye, los prueba y despliega los aprobados. Relación del servicio mantiene un catálogo de servicios adecuado y los acuerdos con clientes y proveedores. Incidentes del servicio busca prevenir los incidentes y gestionar los que ocurren. La propia guía aclara que la numeración de los procesos no indica el orden en que se ejecutan.\n\nLa edición publicada es el informe técnico ISO/IEC TR 29110-5-3:2018 (primera edición, enero de 2018). El tipo de acceso se registra como de pago porque no se encontró una descarga gratuita; queda POR VERIFICAR abriendo a mano la ficha del catálogo de ISO. Los ítems de esta lista se derivan solo de los nombres de las actividades de cada proceso que muestra el índice de la vista previa oficial; los productos esperados resumen lo que nombra cada actividad, y los roles se dejan vacíos porque la vista previa no muestra su asignación.",
+  "audiencia": "VSE de hasta 25 personas que prestan servicios a clientes internos o externos, solas o junto con las guías de software o de sistemas de la familia 29110.",
+  "perfiles": [],
+  "contenidoPrincipal": [
+    "Proceso de Gobierno (GO): alcance y roles, estructura de gobierno, recursos y documentación, informes y mejora",
+    "Proceso de Control del servicio (CO): gestión, evaluación, construcción, prueba y despliegue de cambios",
+    "Proceso de Relación del servicio (RE): catálogo de servicios y acuerdos con clientes y proveedores",
+    "Proceso de Incidentes del servicio (IN): prevención y gestión de incidentes",
+    "Roles de prestación de servicios, descripción de productos de trabajo y requisitos de las herramientas de software (cap. 10 a 12)"
+  ],
+  "normasVinculadas": [
+    "29110-5-1-2",
+    "29110-5-1-3",
+    "29110-5-6-2"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-3: Service delivery guidelines (ISO/IEC TR 29110-5-3:2018). ISO.",
+      "url": "https://www.iso.org/standard/69049.html"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). ISO/IEC TR 29110-5-3:2018 [Vista previa oficial: índice, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiectr29110-5-3%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/69049.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": null,
+  "orden": 11,
+  "apartados": [
+    {
+      "codigo": "GO",
+      "nombre": "Gobierno",
+      "proceso": "Gobierno",
+      "actividad": "GO.1 a GO.4",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GO.1",
+          "enunciado": "El alcance de la actividad de servicios y los roles necesarios para prestarla están definidos.",
+          "productoEsperado": "Alcance de los servicios; roles definidos",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "GO.2",
+          "enunciado": "Existe una estructura de gobierno de los servicios y se aplica.",
+          "productoEsperado": "Estructura de gobierno documentada",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "GO.3",
+          "enunciado": "Los recursos de los servicios, incluida su documentación, se gestionan.",
+          "productoEsperado": "Recursos asignados; documentación de los servicios",
+          "rolResponsable": "",
+          "orden": 3
+        },
+        {
+          "codigo": "GO.4",
+          "enunciado": "Se elaboran informes sobre los servicios y se ejecutan actividades de mejora a partir de ellos.",
+          "productoEsperado": "Informes de servicio; acciones de mejora",
+          "rolResponsable": "",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "codigo": "CO",
+      "nombre": "Control del servicio",
+      "proceso": "Control del servicio",
+      "actividad": "CO.1 a CO.3",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "CO.1",
+          "enunciado": "Los cambios a los servicios se gestionan desde que se solicitan.",
+          "productoEsperado": "Solicitudes de cambio registradas",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "CO.2",
+          "enunciado": "Cada cambio del servicio se evalúa antes de construirlo.",
+          "productoEsperado": "Evaluación del cambio; cambio construido",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "CO.3",
+          "enunciado": "Solo los cambios aprobados se prueban y se despliegan.",
+          "productoEsperado": "Aprobación del cambio; resultados de prueba; registro del despliegue",
+          "rolResponsable": "",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "codigo": "RE",
+      "nombre": "Relación del servicio",
+      "proceso": "Relación del servicio",
+      "actividad": "RE.1 y RE.2",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "RE.1",
+          "enunciado": "La VSE crea y mantiene un catálogo de servicios adecuado.",
+          "productoEsperado": "Catálogo de servicios actualizado",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "RE.2",
+          "enunciado": "Los acuerdos con clientes y proveedores se establecen y se gestionan.",
+          "productoEsperado": "Acuerdos con clientes; acuerdos con proveedores",
+          "rolResponsable": "",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "codigo": "IN",
+      "nombre": "Incidentes del servicio",
+      "proceso": "Incidentes del servicio",
+      "actividad": "IN.1 y IN.2",
+      "orden": 4,
+      "items": [
+        {
+          "codigo": "IN.1",
+          "enunciado": "La VSE aplica medidas para prevenir incidentes en los servicios.",
+          "productoEsperado": "Medidas preventivas registradas",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "IN.2",
+          "enunciado": "Los incidentes que ocurren se gestionan hasta su cierre.",
+          "productoEsperado": "Registro de incidentes",
+          "rolResponsable": "",
+          "orden": 2
+        }
+      ]
+    }
+  ]
+}
