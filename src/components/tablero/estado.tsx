@@ -16,6 +16,14 @@ export function formatearPorcentaje(valor: number): string {
   return `${PORCENTAJE.format(valor)} %`;
 }
 
+/** Diferencia con la evaluación anterior: «+12,5 pp», «−3 pp», «Sin cambio» o «Primera evaluación». */
+export function formatearDiferencia(diferencia: number | null): string {
+  if (diferencia === null) return "Primera evaluación";
+  if (diferencia === 0) return "Sin cambio";
+  const signo = diferencia > 0 ? "+" : "−";
+  return `${signo}${PORCENTAJE.format(Math.abs(diferencia))} pp`;
+}
+
 /** Barra del gráfico con su etiqueta escrita: «62,5 % · En progreso». */
 export function barra(nombre: string, { porcentaje, estado }: { porcentaje: number; estado: EstadoAplicacion }) {
   return { nombre, porcentaje, estado, etiqueta: `${formatearPorcentaje(porcentaje)} · ${estado}` };

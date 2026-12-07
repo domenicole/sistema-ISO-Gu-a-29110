@@ -309,7 +309,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `feat(m5): brechas pendientes con acción de mejora`
 
 ### DAN-04 · Comparación del historial (RF-14)
-- [ ] Lun 7 · Depende de SAR-05
+- [x] Lun 7 · Depende de SAR-05 · **Hecho (Lun 7):** sección «Evolución entre evaluaciones» en `/tablero/[organizacionId]`. Cada evaluación se recalcula con sus respuestas y la lista actual, porque el porcentaje guardado aún no se actualiza (recálculo pendiente de SAR-03). POR VERIFICAR con el equipo: si una evaluación cerrada debe mostrar su porcentaje guardado cuando ya se recalcule
 - Qué hacer: gráfico y tabla de la evolución de una norma entre evaluaciones, con la diferencia respecto a la anterior.
 - Commits (1): `feat(historial): comparación del avance en el tiempo`
 

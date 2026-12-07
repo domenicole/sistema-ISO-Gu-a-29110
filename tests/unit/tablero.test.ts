@@ -139,6 +139,33 @@ describe("tableroDeOrganizacion (M5, RF-09)", () => {
     expect(resultado?.normas[0].resultado.c).toBe(1);
   });
 
+  it("compara la evolución de la norma, de la más antigua a la más reciente (RF-14)", async () => {
+    const reciente = evaluacion({
+      id: "e2",
+      fecha: "2026-12-07",
+      respuestas: ["i1", "i2", "i3", "i4", "i6"].map((item) => respuesta(item, "C")).concat(respuesta("i5", "NA")),
+    });
+    vi.mocked(tablero.listarEvaluaciones).mockResolvedValue([reciente, { ...delSeed, cerrada: true }]);
+
+    const [norma, sinEvaluar] = (await tableroDeOrganizacion(ORG))!.normas;
+
+    expect(norma.evolucion).toEqual([
+      expect.objectContaining({
+        id: "e1",
+        cerrada: true,
+        diferencia: null,
+        resultado: expect.objectContaining({ porcentaje: 50 }),
+      }),
+      expect.objectContaining({
+        id: "e2",
+        fecha: "2026-12-07",
+        diferencia: 50,
+        resultado: expect.objectContaining({ estado: "Conforme" }),
+      }),
+    ]);
+    expect(sinEvaluar.evolucion).toEqual([]);
+  });
+
   it("lista las brechas (NC y P) de la última evaluación, en el orden de la lista", async () => {
     const [norma] = (await tableroDeOrganizacion(ORG))!.normas;
 

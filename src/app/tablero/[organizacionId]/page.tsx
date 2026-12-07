@@ -9,6 +9,7 @@ import { Icono } from "@/components/ui/icono";
 import { Table, Td, Th } from "@/components/ui/table";
 import { BrechasPendientes } from "@/components/tablero/brechas-pendientes";
 import { barra, EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
+import { EvolucionNormas } from "@/components/tablero/evolucion-normas";
 import { GraficoCumplimiento } from "@/components/tablero/grafico-cumplimiento";
 import { leerFiltro, sinAccion } from "@/domain/brechas";
 import { AVISO_SIN_APLICABLES, sinItemsAplicables } from "@/domain/cumplimiento";
@@ -180,6 +181,13 @@ export default async function PaginaTableroOrganizacion({
             ))}
           </div>
         )}
+      </Card>
+
+      <Card
+        titulo="Evolución entre evaluaciones"
+        descripcion="Cada evaluación se calcula con sus respuestas; «pp» son puntos porcentuales respecto a la anterior."
+      >
+        <EvolucionNormas normas={normas} />
       </Card>
 
       <section id="brechas" className="scroll-mt-6">

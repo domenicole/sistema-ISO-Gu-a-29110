@@ -8,6 +8,7 @@ import { brechasDeNorma, type Brecha } from "@/domain/brechas";
 import type { NormaConApartados } from "@/domain/contenido";
 import {
   calcularNorma,
+  conDiferencia,
   sumarResultados,
   type ResultadoCumplimiento,
   type ResultadoNorma,
@@ -20,11 +21,27 @@ import { listarOrganizaciones, obtenerOrganizacion, type Organizacion } from "@/
 
 type FilaEvaluacion = Awaited<ReturnType<typeof tablero.listarEvaluaciones>>[number];
 
+export interface ResumenEvaluacion {
+  id: string;
+  fecha: string;
+  evaluador: string | null;
+  cerrada: boolean;
+}
+
+/** Resultado de una evaluación y su diferencia con la anterior, en puntos porcentuales (RF-14). */
+export interface PuntoEvolucion extends ResumenEvaluacion {
+  resultado: ResultadoCumplimiento;
+  /** null en la primera evaluación. */
+  diferencia: number | null;
+}
+
 /** Estado de una norma en una organización, según su última evaluación. */
 export interface EstadoNorma extends ResultadoNorma {
   norma: { slug: string; codigo: string; titulo: string; tipo: string };
   /** Última evaluación de la norma; null si aún no se evalúa («No iniciado»). */
-  evaluacion: { id: string; fecha: string; evaluador: string | null; cerrada: boolean } | null;
+  evaluacion: ResumenEvaluacion | null;
+  /** Todas sus evaluaciones, de la más antigua a la más reciente. */
+  evolucion: PuntoEvolucion[];
   /** Ítems «Cumple» sin evidencia: se advierte (decisión 4). */
   cumpleSinEvidencia: number;
   /** Ítems NC y P de la última evaluación (RF-12). */
@@ -48,16 +65,26 @@ export interface TableroOrganizacion extends Indicadores {
   normas: EstadoNorma[];
 }
 
-/** Estado de cada norma con la última evaluación de la organización (`evaluaciones` va de la más reciente a la más antigua). */
+const resumenDe = (fila: FilaEvaluacion): ResumenEvaluacion => ({
+  id: fila.id,
+  fecha: fila.fecha,
+  evaluador: fila.usuarios?.nombre ?? null,
+  cerrada: fila.cerrada,
+});
+
+const valoresDe = (fila: FilaEvaluacion) => new Map(fila.respuestas.map((r) => [r.item_id, r.valor as Valor]));
+
+/**
+ * Estado de cada norma con la última evaluación de la organización, y su evolución.
+ * `evaluaciones` va de la más reciente a la más antigua.
+ */
 function estadoDeNormas(normas: NormaConApartados[], evaluaciones: FilaEvaluacion[]): EstadoNorma[] {
-  const ultima = new Map<string, FilaEvaluacion>();
-  for (const evaluacion of evaluaciones) {
-    if (!ultima.has(evaluacion.norma_id)) ultima.set(evaluacion.norma_id, evaluacion);
-  }
+  const porNorma = Map.groupBy(evaluaciones, (evaluacion) => evaluacion.norma_id);
 
   return normas.map((norma) => {
     const { id, slug, codigo, titulo, tipo, apartados } = norma;
-    const fila = ultima.get(id);
+    const filas = porNorma.get(id) ?? [];
+    const fila = filas.at(0);
     const respuestas = fila?.respuestas ?? [];
     const porItem = new Map(
       respuestas.map((r) => [
@@ -65,12 +92,18 @@ function estadoDeNormas(normas: NormaConApartados[], evaluaciones: FilaEvaluacio
         { valor: r.valor as Valor, responsable: r.responsable, accionMejora: r.accion_mejora },
       ]),
     );
+    // Cada evaluación se calcula con sus respuestas: así la evolución es comparable.
+    const evolucion = conDiferencia(
+      filas.toReversed().map((anterior) => ({
+        ...resumenDe(anterior),
+        resultado: calcularNorma(apartados, valoresDe(anterior)).resultado,
+      })),
+    );
     return {
       norma: { slug, codigo, titulo, tipo },
-      evaluacion: fila
-        ? { id: fila.id, fecha: fila.fecha, evaluador: fila.usuarios?.nombre ?? null, cerrada: fila.cerrada }
-        : null,
-      ...calcularNorma(apartados, new Map([...porItem].map(([item, { valor }]) => [item, valor]))),
+      evaluacion: fila ? resumenDe(fila) : null,
+      evolucion,
+      ...calcularNorma(apartados, fila ? valoresDe(fila) : new Map()),
       cumpleSinEvidencia: respuestas.filter((r) => r.valor === "C" && !r.evidencias[0]?.count).length,
       brechas: fila ? brechasDeNorma(fila.id, norma, porItem) : [],
     };
