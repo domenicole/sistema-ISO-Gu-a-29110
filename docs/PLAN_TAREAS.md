@@ -303,7 +303,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (3): `feat(m5): resumen por norma y organización` · `feat(m5): avance por proceso` · `feat(m5): gráficos accesibles`
 
 ### DAN-03 · Brechas (RF-12)
-- [ ] Dom 6
+- [x] Dom 6 · **Hecho (Lun 7):** sección «Brechas pendientes» en `/tablero/[organizacionId]`, con filtros por norma, proceso, respuesta y «solo sin acción» (formulario GET)
 - Archivos: `src/domain/brechas.ts`, `src/app/tablero/`
 - Qué hacer: lista de ítems NC y P con norma, proceso, responsable y acción de mejora; filtros; señalar las que no tienen acción.
 - Commits (1): `feat(m5): brechas pendientes con acción de mejora`

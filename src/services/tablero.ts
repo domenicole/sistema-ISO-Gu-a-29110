@@ -4,6 +4,7 @@
 // (CONTEXTO, sección 5, decisión 5) y esos conteos no se guardan en la evaluación.
 import { cache } from "react";
 import { z } from "zod";
+import { brechasDeNorma, type Brecha } from "@/domain/brechas";
 import type { NormaConApartados } from "@/domain/contenido";
 import {
   calcularNorma,
@@ -26,6 +27,8 @@ export interface EstadoNorma extends ResultadoNorma {
   evaluacion: { id: string; fecha: string; evaluador: string | null; cerrada: boolean } | null;
   /** Ítems «Cumple» sin evidencia: se advierte (decisión 4). */
   cumpleSinEvidencia: number;
+  /** Ítems NC y P de la última evaluación (RF-12). */
+  brechas: Brecha[];
 }
 
 /** Resultado global de la organización: solo suma las normas evaluadas. */
@@ -52,16 +55,24 @@ function estadoDeNormas(normas: NormaConApartados[], evaluaciones: FilaEvaluacio
     if (!ultima.has(evaluacion.norma_id)) ultima.set(evaluacion.norma_id, evaluacion);
   }
 
-  return normas.map(({ id, slug, codigo, titulo, tipo, apartados }) => {
+  return normas.map((norma) => {
+    const { id, slug, codigo, titulo, tipo, apartados } = norma;
     const fila = ultima.get(id);
     const respuestas = fila?.respuestas ?? [];
+    const porItem = new Map(
+      respuestas.map((r) => [
+        r.item_id,
+        { valor: r.valor as Valor, responsable: r.responsable, accionMejora: r.accion_mejora },
+      ]),
+    );
     return {
       norma: { slug, codigo, titulo, tipo },
       evaluacion: fila
         ? { id: fila.id, fecha: fila.fecha, evaluador: fila.usuarios?.nombre ?? null, cerrada: fila.cerrada }
         : null,
-      ...calcularNorma(apartados, new Map(respuestas.map((r) => [r.item_id, r.valor as Valor]))),
+      ...calcularNorma(apartados, new Map([...porItem].map(([item, { valor }]) => [item, valor]))),
       cumpleSinEvidencia: respuestas.filter((r) => r.valor === "C" && !r.evidencias[0]?.count).length,
+      brechas: fila ? brechasDeNorma(fila.id, norma, porItem) : [],
     };
   });
 }

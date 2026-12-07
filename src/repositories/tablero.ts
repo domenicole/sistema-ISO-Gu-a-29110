@@ -11,7 +11,7 @@ export async function listarEvaluaciones(organizacionId?: string) {
   let consulta = supabase
     .from("evaluaciones")
     .select(
-      "id, organizacion_id, norma_id, fecha, cerrada, usuarios(nombre), respuestas(item_id, valor, evidencias(count))",
+      "id, organizacion_id, norma_id, fecha, cerrada, usuarios(nombre), respuestas(item_id, valor, responsable, accion_mejora, evidencias(count))",
     )
     .order("creado_en", { ascending: false });
   if (organizacionId) consulta = consulta.eq("organizacion_id", organizacionId);
