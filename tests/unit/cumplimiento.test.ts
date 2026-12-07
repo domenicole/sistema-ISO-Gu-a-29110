@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calcularCumplimiento,
+  calcularNorma,
   calcularPorProceso,
   sinItemsAplicables,
   sumarResultados,
@@ -148,6 +149,23 @@ describe("calcularPorProceso (decisión 5)", () => {
     expect(resultado[0].resultado.porcentaje).toBe(75);
     expect(resultado[1].resultado).toMatchObject({ porcentaje: 0, nc: 1, sinResponder: 1 });
     expect(resultado[2].resultado.estado).toBe("Conforme");
+  });
+});
+
+describe("calcularNorma", () => {
+  const apartados = [
+    { proceso: "Gestión", items: [{ id: "a" }, { id: "b" }] },
+    { proceso: "Implementación", items: [{ id: "c" }] },
+  ];
+
+  it("cuenta todos los ítems de la lista; los no respondidos siguen en T", () => {
+    const r = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    expect(r).toMatchObject({ porcentaje: 50, c: 1, p: 1, sinResponder: 1 });
+  });
+
+  it("ignora respuestas a ítems que ya no están en la lista", () => {
+    const r = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["borrado", "NC"]]));
+    expect(r).toMatchObject({ c: 1, nc: 0, sinResponder: 2 });
   });
 });
 

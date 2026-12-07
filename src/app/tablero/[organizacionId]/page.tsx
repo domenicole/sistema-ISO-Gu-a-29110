@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { EncabezadoPagina } from "@/components/ui/estados";
+import { formatearFecha } from "@/components/ui/formato";
+import { Icono } from "@/components/ui/icono";
+import { Table, Td, Th } from "@/components/ui/table";
+import { EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
+import { AVISO_SIN_APLICABLES, sinItemsAplicables } from "@/domain/cumplimiento";
+import { tableroDeOrganizacion } from "@/services/tablero";
+
+export async function generateMetadata({ params }: PageProps<"/tablero/[organizacionId]">): Promise<Metadata> {
+  const tablero = await tableroDeOrganizacion((await params).organizacionId);
+  return { title: `Tablero · ${tablero?.organizacion.nombre ?? "Organización no encontrada"} · ISO-Guía 29110` };
+}
+
+/**
+ * Tablero de una organización (M5, RF-09, RF-11): indicadores globales y estado de cada
+ * norma. Las normas sin evaluación aparecen como «No iniciado». Todos los roles.
+ */
+export default async function PaginaTableroOrganizacion({ params }: PageProps<"/tablero/[organizacionId]">) {
+  const tablero = await tableroDeOrganizacion((await params).organizacionId);
+  if (!tablero) notFound();
+  const { organizacion, resultado, normasEvaluadas, totalNormas, normas } = tablero;
+
+  const indicadores = [
+    { etiqueta: "Cumplimiento global", valor: formatearPorcentaje(resultado.porcentaje) },
+    { etiqueta: "Normas evaluadas", valor: `${normasEvaluadas} de ${totalNormas}` },
+    { etiqueta: "Ítems sin responder", valor: String(resultado.sinResponder) },
+  ];
+
+  return (
+    <>
+      <Link
+        href="/tablero"
+        className="inline-flex items-center gap-1.5 text-label-md text-corporate hover:text-corporate-hover"
+      >
+        <Icono nombre="arrow-left" className="size-4" />
+        Tablero de estado
+      </Link>
+
+      <EncabezadoPagina
+        titulo={organizacion.nombre}
+        descripcion="Suma de C, P, T y NA de la última evaluación de cada norma evaluada."
+        acciones={<EstadoBadge estado={resultado.estado} />}
+      />
+
+      <dl className="grid gap-4 sm:grid-cols-3">
+        {indicadores.map(({ etiqueta, valor }) => (
+          <div key={etiqueta} className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card">
+            <dt className="text-label-md text-secondary-text">{etiqueta}</dt>
+            <dd className="font-headline text-headline-lg text-on-surface tabular-nums">{valor}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <Card titulo="Estado por norma" descripcion="C cumple · P parcial · NC no cumple · NA no aplica · S/R sin responder.">
+        <Table titulo="Estado por norma" ocultarTitulo>
+          <thead>
+            <tr>
+              <Th>Norma</Th>
+              <Th>Última evaluación</Th>
+              <Th className="text-right">C</Th>
+              <Th className="text-right">P</Th>
+              <Th className="text-right">NC</Th>
+              <Th className="text-right">NA</Th>
+              <Th className="text-right">S/R</Th>
+              <Th className="text-right">Cumplimiento</Th>
+              <Th>Estado</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {normas.map(({ norma, evaluacion, resultado: r, cumpleSinEvidencia }) => (
+              <tr key={norma.slug}>
+                <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
+                  <Link href={`/normas/${norma.slug}`} className="text-corporate hover:text-corporate-hover">
+                    {norma.codigo}
+                  </Link>
+                  <span className="block text-body-sm text-secondary-text">{norma.titulo}</span>
+                </th>
+                <Td>
+                  {evaluacion ? (
+                    <Link href={`/evaluaciones/${evaluacion.id}`} className="text-corporate hover:text-corporate-hover">
+                      {formatearFecha(evaluacion.fecha)}
+                      {evaluacion.cerrada ? " (cerrada)" : ""}
+                    </Link>
+                  ) : (
+                    "Sin evaluar"
+                  )}
+                </Td>
+                <Td className="text-right tabular-nums">{r.c}</Td>
+                <Td className="text-right tabular-nums">{r.p}</Td>
+                <Td className="text-right tabular-nums">{r.nc}</Td>
+                <Td className="text-right tabular-nums">{r.na}</Td>
+                <Td className="text-right tabular-nums">{r.sinResponder}</Td>
+                <Td className="text-right tabular-nums">{formatearPorcentaje(r.porcentaje)}</Td>
+                <Td>
+                  <div className="flex flex-col items-start gap-1">
+                    <EstadoBadge estado={r.estado} />
+                    {evaluacion && sinItemsAplicables(r) ? <Badge tono="neutral">{AVISO_SIN_APLICABLES}</Badge> : null}
+                    {cumpleSinEvidencia > 0 ? (
+                      <Badge tono="advertencia">
+                        {cumpleSinEvidencia === 1 ? "1 «Cumple» sin evidencia" : `${cumpleSinEvidencia} «Cumple» sin evidencia`}
+                      </Badge>
+                    ) : null}
+                  </div>
+                </Td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Card>
+    </>
+  );
+}
