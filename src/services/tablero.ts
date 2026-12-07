@@ -9,6 +9,7 @@ import {
   calcularNorma,
   sumarResultados,
   type ResultadoCumplimiento,
+  type ResultadoNorma,
   type Valor,
 } from "@/domain/cumplimiento";
 import * as tablero from "@/repositories/tablero";
@@ -19,11 +20,10 @@ import { listarOrganizaciones, obtenerOrganizacion, type Organizacion } from "@/
 type FilaEvaluacion = Awaited<ReturnType<typeof tablero.listarEvaluaciones>>[number];
 
 /** Estado de una norma en una organización, según su última evaluación. */
-export interface EstadoNorma {
+export interface EstadoNorma extends ResultadoNorma {
   norma: { slug: string; codigo: string; titulo: string; tipo: string };
   /** Última evaluación de la norma; null si aún no se evalúa («No iniciado»). */
   evaluacion: { id: string; fecha: string; evaluador: string | null; cerrada: boolean } | null;
-  resultado: ResultadoCumplimiento;
   /** Ítems «Cumple» sin evidencia: se advierte (decisión 4). */
   cumpleSinEvidencia: number;
 }
@@ -60,7 +60,7 @@ function estadoDeNormas(normas: NormaConApartados[], evaluaciones: FilaEvaluacio
       evaluacion: fila
         ? { id: fila.id, fecha: fila.fecha, evaluador: fila.usuarios?.nombre ?? null, cerrada: fila.cerrada }
         : null,
-      resultado: calcularNorma(apartados, new Map(respuestas.map((r) => [r.item_id, r.valor as Valor]))),
+      ...calcularNorma(apartados, new Map(respuestas.map((r) => [r.item_id, r.valor as Valor]))),
       cumpleSinEvidencia: respuestas.filter((r) => r.valor === "C" && !r.evidencias[0]?.count).length,
     };
   });

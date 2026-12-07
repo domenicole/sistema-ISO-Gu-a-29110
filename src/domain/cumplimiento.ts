@@ -89,16 +89,25 @@ type ListaVerificacion = readonly { proceso: string; items: readonly { id: strin
  * Cada ítem de la lista con su proceso y su respuesta (null si no tiene). Las respuestas
  * a ítems que ya no están en la lista se ignoran.
  */
-export function itemsEvaluados(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ItemEvaluado[] {
+function itemsEvaluados(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ItemEvaluado[] {
   return apartados.flatMap(({ proceso, items }) =>
     items.map(({ id }) => ({ proceso, valor: valores.get(id) ?? null })),
   );
 }
 
-/** Cumplimiento de una norma con las respuestas de una evaluación (valor por id de ítem). */
-export function calcularNorma(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ResultadoCumplimiento {
+export interface ResultadoNorma {
+  resultado: ResultadoCumplimiento;
+  /** Avance de cada proceso (decisión 5), en el orden de la lista. */
+  procesos: { proceso: string; resultado: ResultadoCumplimiento }[];
+}
+
+/** Cumplimiento de una norma y de cada proceso con las respuestas de una evaluación (valor por id de ítem). */
+export function calcularNorma(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ResultadoNorma {
   const items = itemsEvaluados(apartados, valores);
-  return calcularCumplimiento(items.length, items.flatMap(({ valor }) => (valor ? [valor] : [])));
+  return {
+    resultado: calcularCumplimiento(items.length, items.flatMap(({ valor }) => (valor ? [valor] : []))),
+    procesos: calcularPorProceso(items),
+  };
 }
 
 /** Verdadero si no queda ningún ítem aplicable (T − NA = 0): mostrar AVISO_SIN_APLICABLES. */

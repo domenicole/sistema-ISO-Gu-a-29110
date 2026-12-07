@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { EncabezadoPagina } from "@/components/ui/estados";
+import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
 import { Table, Td, Th } from "@/components/ui/table";
@@ -24,6 +24,7 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
   const tablero = await tableroDeOrganizacion((await params).organizacionId);
   if (!tablero) notFound();
   const { organizacion, resultado, normasEvaluadas, totalNormas, normas } = tablero;
+  const evaluadas = normas.filter((estado) => estado.evaluacion);
 
   const indicadores = [
     { etiqueta: "Cumplimiento global", valor: formatearPorcentaje(resultado.porcentaje) },
@@ -111,6 +112,46 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
             ))}
           </tbody>
         </Table>
+      </Card>
+
+      <Card
+        titulo="Avance por proceso"
+        descripcion="La misma fórmula sobre los ítems de cada proceso, en las normas ya evaluadas."
+      >
+        {evaluadas.length === 0 ? (
+          <SinResultados titulo="Esta organización aún no tiene evaluaciones.">
+            Se crean con «Evaluar» desde la ficha de una norma.
+          </SinResultados>
+        ) : (
+          <div className="flex flex-col gap-6">
+            {evaluadas.map(({ norma, procesos }) => (
+              <Table key={norma.slug} titulo={`${norma.codigo} · ${norma.titulo}`}>
+                <thead>
+                  <tr>
+                    <Th>Proceso</Th>
+                    <Th className="text-right">Ítems</Th>
+                    <Th className="text-right">Cumplimiento</Th>
+                    <Th>Estado</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {procesos.map(({ proceso, resultado: r }) => (
+                    <tr key={proceso}>
+                      <th scope="row" className="border-b border-border px-4 py-3 text-left align-top text-title-md">
+                        {proceso}
+                      </th>
+                      <Td className="text-right tabular-nums">{r.c + r.p + r.nc + r.na + r.sinResponder}</Td>
+                      <Td className="text-right tabular-nums">{formatearPorcentaje(r.porcentaje)}</Td>
+                      <Td>
+                        <EstadoBadge estado={r.estado} />
+                      </Td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            ))}
+          </div>
+        )}
       </Card>
     </>
   );

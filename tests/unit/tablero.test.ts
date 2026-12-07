@@ -89,6 +89,15 @@ describe("tableroDeOrganizacion (M5, RF-09)", () => {
     expect(tablero.listarEvaluaciones).toHaveBeenCalledWith(ORG);
   });
 
+  it("avance por proceso igual al cálculo a mano: Gestión 2,5 / 3 = 83,33 %; Implementación 0 / 2 = 0 %", async () => {
+    const resultado = await tableroDeOrganizacion(ORG);
+
+    expect(resultado?.normas[0].procesos).toEqual([
+      { proceso: "Gestión de ejemplo", resultado: expect.objectContaining({ porcentaje: 83.33, estado: "Casi conforme" }) },
+      { proceso: "Implementación de ejemplo", resultado: expect.objectContaining({ porcentaje: 0, estado: "En inicio" }) },
+    ]);
+  });
+
   it("una norma sin evaluación aparece como «No iniciado» y no cuenta en el global", async () => {
     const resultado = await tableroDeOrganizacion(ORG);
 

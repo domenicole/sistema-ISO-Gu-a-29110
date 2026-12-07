@@ -159,13 +159,21 @@ describe("calcularNorma", () => {
   ];
 
   it("cuenta todos los ítems de la lista; los no respondidos siguen en T", () => {
-    const r = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
-    expect(r).toMatchObject({ porcentaje: 50, c: 1, p: 1, sinResponder: 1 });
+    const { resultado } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    expect(resultado).toMatchObject({ porcentaje: 50, c: 1, p: 1, sinResponder: 1 });
+  });
+
+  it("calcula también cada proceso con sus propios ítems", () => {
+    const { procesos } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    expect(procesos).toEqual([
+      { proceso: "Gestión", resultado: expect.objectContaining({ porcentaje: 50, sinResponder: 1 }) },
+      { proceso: "Implementación", resultado: expect.objectContaining({ porcentaje: 50, p: 1 }) },
+    ]);
   });
 
   it("ignora respuestas a ítems que ya no están en la lista", () => {
-    const r = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["borrado", "NC"]]));
-    expect(r).toMatchObject({ c: 1, nc: 0, sinResponder: 2 });
+    const { resultado } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["borrado", "NC"]]));
+    expect(resultado).toMatchObject({ c: 1, nc: 0, sinResponder: 2 });
   });
 });
 
