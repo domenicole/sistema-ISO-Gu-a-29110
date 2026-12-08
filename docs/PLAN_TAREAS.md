@@ -321,7 +321,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(m6): reporte en PDF` · `feat(m6): reporte en hoja de cálculo`
 
 ### DAN-06 · Contenido: 5-3, 5-4, 5-6-1, 5-6-2
-- [ ] Dom 6 (dos) · Lun 7 (dos)
+- [ ] Dom 6 (dos) · Lun 7 (dos) · **Avance (Lun 7):** los 4 JSON pasan `npm run test` y `npm run content:links` (0 fallos), con fuentes en APA e ítems derivados solo de lo que muestran las vistas previas oficiales (5-3: 11, 5-4: 7, 5-6-1: 6, 5-6-2: 5). Roles vacíos porque las vistas previas no los muestran. **Falta, a mano:** abrir los 4 enlaces de iso.org (rechazan robots) y anotar la fecha en `enlaceVerificadoEl`, hoy `null`. Acceso POR VERIFICAR en la 5-3 (pago) y la 5-6-2 (gratuito); la 5-6-1 figura a CHF 0 en IEC
 - Archivos: `content/iso-29110/29110-{5-3,5-4,5-6-1,5-6-2}.json`
 - **Al fusionar:** un JSON en `main` no actualiza producción. Avisa a Doménica para que ejecute `npm run content:import` contra la nube (es la única con las claves). Antes de pedir la revisión pasa `npm run test` y `npm run content:links`; ISO rechaza a los robots, así que abre a mano el enlace oficial y anota la fecha en `enlaceVerificadoEl`.
 - Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.

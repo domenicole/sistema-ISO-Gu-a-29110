@@ -1,0 +1,112 @@
+{
+  "codigo": "ISO/IEC 29110-5-4",
+  "slug": "29110-5-4",
+  "titulo": "Guía de desarrollo ágil de software",
+  "edicion": "2025",
+  "tipo": "Guías",
+  "proposito": "Mostrar a las VSE cómo aplicar los procesos de Gestión del Proyecto e Implementación de Software del Perfil Básico mediante eventos ágiles, desde la visión del proyecto hasta la retrospectiva de cada sprint.",
+  "introduccion": "La parte 5-4 es la guía de desarrollo ágil de software de la familia ISO/IEC 29110. Parte de una observación sencilla: las VSE que empiezan con proyectos ágiles agradecen procedimientos detallados que les digan qué hacer en cada momento. Por eso toma los dos procesos del Perfil Básico, Gestión del Proyecto e Implementación de Software, y explica qué eventos ágiles sirven para llevarlos a cabo, junto con los roles, los productos de trabajo y plantillas de apoyo.\n\nLa guía describe siete eventos: la reunión de visión del proyecto, la reunión de estimación, la planificación del sprint, el sprint, el scrum diario, la revisión del sprint y la retrospectiva. Para cada evento indica a qué resultados de los procesos contribuye; por ejemplo, la planificación del sprint aporta tanto a la gestión del proyecto como a la implementación, mientras que la retrospectiva aporta a la gestión. En sus anexos incluye plantillas, una descripción de métodos ágiles populares y orientaciones para reforzar un entorno ágil en la organización.\n\nA diferencia de la mayoría de las guías 5-x, que son informes técnicos, esta parte se publicó como Norma Internacional: ISO/IEC 29110-5-4:2025 (primera edición, septiembre de 2025), de pago en el catálogo de ISO. Los ítems de esta lista se derivan de los siete eventos ágiles y de los resultados a los que cada uno contribuye según el índice de la vista previa oficial; los roles se dejan vacíos porque la vista previa no muestra su descripción.",
+  "audiencia": "VSE que desarrollan software con métodos ágiles, o empiezan a hacerlo, y quieren alinear su práctica con el Perfil Básico de la familia 29110.",
+  "perfiles": [
+    "Básico"
+  ],
+  "contenidoPrincipal": [
+    "Gestión del Proyecto del Perfil Básico y los eventos ágiles usados para gestionar el proyecto (5.2)",
+    "Implementación de Software del Perfil Básico y los eventos ágiles usados para implementarlo (5.3)",
+    "Procesos de gestión ágil del proyecto e implementación ágil de software: propósito y resultados (cap. 6)",
+    "Siete eventos: visión del proyecto, estimación, planificación del sprint, sprint, scrum diario, revisión y retrospectiva",
+    "Descripción de roles y productos de trabajo (cap. 7 y 8)",
+    "Anexos: plantillas, métodos ágiles populares y refuerzo de un entorno ágil"
+  ],
+  "normasVinculadas": [
+    "29110-4-1",
+    "29110-5-1-2"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2025). Systems and software engineering — Lifecycle profiles for very small entities (VSEs) — Part 5-4: Agile software development guidelines (ISO/IEC 29110-5-4:2025). ISO.",
+      "url": "https://www.iso.org/standard/82668.html"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2025). ISO/IEC 29110-5-4:2025 [Vista previa: índice e introducción]. iTeh Standards.",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/c48050fb-8efd-4f31-8143-3a18520f3461/iso-iec-29110-5-4-2025"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2025). ISO/IEC 29110-5-4:2025 [Vista previa oficial]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec29110-5-4%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/82668.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": null,
+  "orden": 12,
+  "apartados": [
+    {
+      "codigo": "GA",
+      "nombre": "Gestión ágil del proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "Eventos 1, 2, 5 y 7",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "EV-1",
+          "enunciado": "Al inicio se celebra una reunión de visión del proyecto que deja claro qué se va a construir y para qué.",
+          "productoEsperado": "Visión del proyecto",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "EV-2",
+          "enunciado": "El trabajo se estima en una reunión de estimación antes de comprometerlo en los sprints.",
+          "productoEsperado": "Estimaciones del trabajo",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "EV-5",
+          "enunciado": "El equipo hace un scrum diario para revisar el avance y detectar impedimentos.",
+          "productoEsperado": "Impedimentos y avance actualizados",
+          "rolResponsable": "",
+          "orden": 3
+        },
+        {
+          "codigo": "EV-7",
+          "enunciado": "Al final de cada sprint se hace una retrospectiva y sus acuerdos se aplican en el siguiente.",
+          "productoEsperado": "Acuerdos de mejora de la retrospectiva",
+          "rolResponsable": "",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "codigo": "IA",
+      "nombre": "Implementación ágil de software",
+      "proceso": "Implementación de Software",
+      "actividad": "Eventos 3, 4 y 6",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "EV-3",
+          "enunciado": "Cada sprint empieza con una planificación que fija el trabajo que se va a realizar.",
+          "productoEsperado": "Plan del sprint",
+          "rolResponsable": "",
+          "orden": 1
+        },
+        {
+          "codigo": "EV-4",
+          "enunciado": "El trabajo planificado se desarrolla dentro del sprint.",
+          "productoEsperado": "Software producido en el sprint",
+          "rolResponsable": "",
+          "orden": 2
+        },
+        {
+          "codigo": "EV-6",
+          "enunciado": "Al cerrar cada sprint se celebra una revisión de lo producido.",
+          "productoEsperado": "Resultado de la revisión del sprint",
+          "rolResponsable": "",
+          "orden": 3
+        }
+      ]
+    }
+  ]
+}
