@@ -12,6 +12,12 @@ export interface DetalleRespuesta {
   accion_mejora: string;
 }
 
+/** Porcentaje y estado que se guardan en la evaluación (RF-09, RF-10). */
+export interface ResultadoGuardado {
+  porcentaje: number;
+  estado: string;
+}
+
 /**
  * Código con el que la base rechaza cambios en una evaluación cerrada, en sus respuestas
  * o en sus evidencias (migración evaluaciones_cerradas).
@@ -87,6 +93,25 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
   return data.length === 1 ? null : "sin_permiso";
 }
 
+/** Lo que hace falta para calcular el cumplimiento: la norma y el valor de cada respuesta. */
+export async function buscarParaCalcular(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .select("normas(slug), respuestas(item_id, valor)")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) fallo("leer las respuestas de la evaluación", error);
+  return data;
+}
+
+/** Guarda el porcentaje y el estado recalculados de una evaluación abierta. */
+export async function guardarResultado(id: string, resultado: ResultadoGuardado) {
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.from("evaluaciones").update(resultado).eq("id", id).eq("cerrada", false);
+  if (error) fallo("actualizar el porcentaje de la evaluación", error);
+}
+
 /** Guarda observación, responsable, fecha y acción de mejora. null si guardó. */
 export async function guardarDetalle(respuestaId: string, detalle: DetalleRespuesta) {
   const supabase = await crearClienteServidor();
@@ -96,12 +121,15 @@ export async function guardarDetalle(respuestaId: string, detalle: DetalleRespue
   return data.length === 1 ? null : "no_encontrado";
 }
 
-/** Cierra la evaluación si sigue abierta (RF-14). null si la cerró. */
-export async function cerrar(id: string) {
+/**
+ * Cierra la evaluación si sigue abierta (RF-14) y fija el resultado que conservará.
+ * null si la cerró.
+ */
+export async function cerrar(id: string, resultado: ResultadoGuardado) {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase
     .from("evaluaciones")
-    .update({ cerrada: true })
+    .update({ ...resultado, cerrada: true })
     .eq("id", id)
     .eq("cerrada", false)
     .select("id");
@@ -116,7 +144,7 @@ export async function buscarParaCopiar(id: string) {
   const { data, error } = await supabase
     .from("evaluaciones")
     .select(
-      "organizacion_id, norma_id, porcentaje, estado, cerrada, respuestas(item_id, valor, observacion, responsable, fecha, accion_mejora)",
+      "organizacion_id, norma_id, cerrada, respuestas(item_id, valor, observacion, responsable, fecha, accion_mejora)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -127,15 +155,16 @@ export async function buscarParaCopiar(id: string) {
 export type EvaluacionACopiar = NonNullable<Awaited<ReturnType<typeof buscarParaCopiar>>>;
 
 /**
- * Crea una evaluación con el resultado y las respuestas de `anterior`; el evaluador y la
- * fecha los pone la base. Si no se pueden copiar las respuestas, la borra. Devuelve su id.
+ * Crea una evaluación con las respuestas de `anterior`; el evaluador y la fecha los pone
+ * la base, y el porcentaje se recalcula después. Si no se pueden copiar las respuestas,
+ * la borra. Devuelve su id.
  */
 export async function copiar(anterior: EvaluacionACopiar): Promise<string> {
-  const { organizacion_id, norma_id, porcentaje, estado, respuestas } = anterior;
+  const { organizacion_id, norma_id, respuestas } = anterior;
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase
     .from("evaluaciones")
-    .insert({ organizacion_id, norma_id, porcentaje, estado })
+    .insert({ organizacion_id, norma_id })
     .select("id")
     .single();
   if (error) fallo("crear la evaluación", error);

@@ -1,8 +1,11 @@
 // Evaluaciones de una organización contra una norma (M4, RF-06, RF-07).
 // Todos los roles las consultan; solo administrador y evaluador las crean y responden.
+// Cada respuesta recalcula y guarda el porcentaje y el estado (RF-09, RF-10), que la
+// evaluación conserva al cerrarse (RF-14).
 import { cache } from "react";
 import { z } from "zod";
 import { PATRON_SLUG, type NormaConApartados } from "@/domain/contenido";
+import { calcularNorma, type EstadoAplicacion } from "@/domain/cumplimiento";
 import { AVISO_CERRADA, VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
@@ -14,7 +17,7 @@ export interface Evaluacion {
   id: string;
   fecha: string;
   porcentaje: number;
-  estado: string;
+  estado: EstadoAplicacion;
   cerrada: boolean;
   organizacion: { id: string; nombre: string };
   /** Norma con sus apartados e ítems ordenados: es la lista de verificación. */
@@ -41,7 +44,7 @@ export interface ResumenEvaluacion {
   id: string;
   fecha: string;
   porcentaje: number;
-  estado: string;
+  estado: EstadoAplicacion;
   cerrada: boolean;
   evaluador: string | null;
 }
@@ -119,7 +122,7 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
     id: fila.id,
     fecha: fila.fecha,
     porcentaje: fila.porcentaje,
-    estado: fila.estado,
+    estado: fila.estado as EstadoAplicacion,
     cerrada: fila.cerrada,
     organizacion: fila.organizaciones,
     norma,
@@ -161,7 +164,11 @@ export async function historialDeOrganizacion(organizacionId: unknown): Promise<
       grupo = { orden, historial: { norma: { slug, codigo, titulo }, evaluaciones: [] } };
       grupos.set(slug, grupo);
     }
-    grupo.historial.evaluaciones.push({ ...fila, evaluador: usuarios?.nombre ?? null });
+    grupo.historial.evaluaciones.push({
+      ...fila,
+      estado: fila.estado as EstadoAplicacion,
+      evaluador: usuarios?.nombre ?? null,
+    });
   }
   return [...grupos.values()].toSorted((a, b) => a.orden - b.orden).map((grupo) => grupo.historial);
 }
@@ -174,7 +181,28 @@ export async function responderItem(datos: unknown): Promise<string | null> {
 
   const { evaluacionId, itemId, valor } = validos.data;
   const fallo = await evaluaciones.responder(evaluacionId, itemId, valor);
-  return fallo ? FALLOS_AL_RESPONDER[fallo] : null;
+  if (fallo) return FALLOS_AL_RESPONDER[fallo];
+  await recalcular(evaluacionId);
+  return null;
+}
+
+/**
+ * Porcentaje y estado con las respuestas actuales y la lista vigente de la norma
+ * (CONTEXTO, sección 5). null si la evaluación o su norma no existen.
+ */
+async function calcularResultado(id: string) {
+  const fila = await evaluaciones.buscarParaCalcular(id);
+  const norma = fila?.normas ? await obtenerNorma(fila.normas.slug) : null;
+  if (!fila || !norma) return null;
+  const valores = new Map(fila.respuestas.map((r) => [r.item_id, r.valor as ValorRespuesta]));
+  const { porcentaje, estado } = calcularNorma(norma.apartados, valores).resultado;
+  return { porcentaje, estado };
+}
+
+/** Recalcula y guarda el porcentaje y el estado de una evaluación abierta. */
+async function recalcular(id: string) {
+  const resultado = await calcularResultado(id);
+  if (resultado) await evaluaciones.guardarResultado(id, resultado);
 }
 
 /** Guarda observación, responsable, fecha y acción de mejora (RF-08, RF-12). null o el mensaje. */
@@ -193,13 +221,15 @@ export async function guardarDetalle(datos: unknown): Promise<string | null> {
 }
 
 /**
- * Cierra la evaluación (RF-14): queda de solo lectura, también en la base, y conserva su
- * porcentaje y estado para compararla con las siguientes. null si la cerró, o el mensaje.
+ * Cierra la evaluación (RF-14): queda de solo lectura, también en la base, y conserva el
+ * porcentaje y el estado calculados al cerrarla, aunque después cambie la lista, para
+ * compararla con las siguientes. null si la cerró, o el mensaje.
  */
 export async function cerrarEvaluacion(id: unknown): Promise<string | null> {
   await requireRol("administrador", "evaluador");
   const valido = idValido.safeParse(id);
-  const fallo = valido.success ? await evaluaciones.cerrar(valido.data) : "no_encontrada";
+  const resultado = valido.success ? await calcularResultado(valido.data) : null;
+  const fallo = valido.success && resultado ? await evaluaciones.cerrar(valido.data, resultado) : "no_encontrada";
   if (!fallo) return null;
   return fallo === "no_encontrada"
     ? "No se encontró la evaluación o ya estaba cerrada. Actualiza la página."
@@ -209,8 +239,8 @@ export async function cerrarEvaluacion(id: unknown): Promise<string | null> {
 /**
  * Nueva evaluación a partir de una cerrada (RF-14): copia sus respuestas con responsable,
  * fecha, observación y acción de mejora, para registrar solo lo que cambió. Las evidencias
- * no se copian: se adjuntan las vigentes. Si ya hay una abierta de esa organización y norma,
- * lleva a ella en vez de duplicarla.
+ * no se copian: se adjuntan las vigentes. Su porcentaje se calcula con la lista vigente.
+ * Si ya hay una abierta de esa organización y norma, lleva a ella en vez de duplicarla.
  */
 export async function nuevaDesdeAnterior(id: unknown): Promise<{ evaluacionId: string } | { error: string }> {
   await requireRol("administrador", "evaluador");
@@ -220,5 +250,8 @@ export async function nuevaDesdeAnterior(id: unknown): Promise<{ evaluacionId: s
   if (!anterior.cerrada) return { error: "Cierra esta evaluación antes de iniciar la siguiente." };
 
   const abierta = await evaluaciones.buscarAbierta(anterior.organizacion_id, anterior.norma_id);
-  return { evaluacionId: abierta ?? (await evaluaciones.copiar(anterior)) };
+  if (abierta) return { evaluacionId: abierta };
+  const nueva = await evaluaciones.copiar(anterior);
+  await recalcular(nueva);
+  return { evaluacionId: nueva };
 }

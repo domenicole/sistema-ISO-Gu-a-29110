@@ -20,6 +20,8 @@ vi.mock("@/repositories/evaluaciones", () => ({
   buscarAbierta: vi.fn(),
   crear: vi.fn(),
   responder: vi.fn(),
+  buscarParaCalcular: vi.fn(),
+  guardarResultado: vi.fn(),
   guardarDetalle: vi.fn(),
   cerrar: vi.fn(),
   buscarParaCopiar: vi.fn(),
@@ -47,7 +49,28 @@ vi.mock("next/navigation", () => ({
 const EVALUACION = "60000000-0000-4000-a000-000000000009";
 const NUEVA = "60000000-0000-4000-a000-000000000010";
 const ITEM = "40000000-0000-4000-a000-000000000001";
-const norma = { id: "n1", slug: "29110-5-1-2", codigo: "ISO/IEC 29110-5-1-2", apartados: [] } as unknown as NormaConApartados;
+// Lista de 4 ítems en dos procesos.
+const norma = {
+  id: "n1",
+  slug: "29110-5-1-2",
+  codigo: "ISO/IEC 29110-5-1-2",
+  apartados: [
+    { proceso: "Gestión del Proyecto", items: [{ id: "i1" }, { id: "i2" }] },
+    { proceso: "Implementación de Software", items: [{ id: "i3" }, { id: "i4" }] },
+  ],
+} as unknown as NormaConApartados;
+// C, P, NA y un ítem sin responder: (1 + 0,5) / (4 − 1) = 50 %. La respuesta a un ítem
+// que ya no está en la lista no cuenta.
+const PARA_CALCULAR = {
+  normas: { slug: "29110-5-1-2" },
+  respuestas: [
+    { item_id: "i1", valor: "C" },
+    { item_id: "i2", valor: "P" },
+    { item_id: "i3", valor: "NA" },
+    { item_id: "retirado", valor: "NC" },
+  ],
+};
+const RESULTADO = { porcentaje: 50, estado: "En progreso" };
 const organizacion = { id: "o1", nombre: "Equipo Ágil" } as Organizacion;
 const otra = { id: "o2", nombre: "Otra" } as Organizacion;
 
@@ -71,6 +94,7 @@ beforeEach(() => {
   vi.mocked(evaluaciones.buscarAbierta).mockResolvedValue(null);
   vi.mocked(evaluaciones.crear).mockResolvedValue(NUEVA);
   vi.mocked(evaluaciones.responder).mockResolvedValue(null);
+  vi.mocked(evaluaciones.buscarParaCalcular).mockResolvedValue(PARA_CALCULAR);
   vi.mocked(evaluaciones.guardarDetalle).mockResolvedValue(null);
 });
 
@@ -189,6 +213,25 @@ describe("responderItem (un clic por opción)", () => {
     expect(evaluaciones.responder).toHaveBeenCalledWith(EVALUACION, ITEM, valor);
   });
 
+  it("recalcula y guarda el porcentaje y el estado con la lista vigente (RF-09, RF-10)", async () => {
+    await responderItem(datos);
+    expect(evaluaciones.buscarParaCalcular).toHaveBeenCalledWith(EVALUACION);
+    expect(obtenerNorma).toHaveBeenCalledWith("29110-5-1-2");
+    expect(evaluaciones.guardarResultado).toHaveBeenCalledWith(EVALUACION, RESULTADO);
+  });
+
+  it("sin respuestas válidas para la lista queda «No iniciado»", async () => {
+    vi.mocked(evaluaciones.buscarParaCalcular).mockResolvedValue({ ...PARA_CALCULAR, respuestas: [] });
+    await responderItem(datos);
+    expect(evaluaciones.guardarResultado).toHaveBeenCalledWith(EVALUACION, { porcentaje: 0, estado: "No iniciado" });
+  });
+
+  it("si la evaluación ya no existe no guarda ningún resultado", async () => {
+    vi.mocked(evaluaciones.buscarParaCalcular).mockResolvedValue(null);
+    await expect(responderItem(datos)).resolves.toBeNull();
+    expect(evaluaciones.guardarResultado).not.toHaveBeenCalled();
+  });
+
   it("el consultor no responde", async () => {
     conRol("consultor");
     await expect(responderItem(datos)).rejects.toThrow("redirect:/sin-permiso");
@@ -208,9 +251,10 @@ describe("responderItem (un clic por opción)", () => {
     ["item_ajeno", "no pertenece a la norma"],
     ["cerrada", "está cerrada"],
     ["servicio", "No se pudo guardar"],
-  ] as const)("traduce el fallo %s", async (fallo, mensaje) => {
+  ] as const)("traduce el fallo %s y no recalcula", async (fallo, mensaje) => {
     vi.mocked(evaluaciones.responder).mockResolvedValue(fallo);
     await expect(responderItem(datos)).resolves.toContain(mensaje);
+    expect(evaluaciones.guardarResultado).not.toHaveBeenCalled();
   });
 });
 
@@ -312,10 +356,16 @@ describe("historialDeOrganizacion (RF-14)", () => {
 });
 
 describe("cerrarEvaluacion (RF-14)", () => {
-  it("cierra la evaluación", async () => {
+  it("la cierra con el porcentaje y el estado calculados al cerrarla", async () => {
     vi.mocked(evaluaciones.cerrar).mockResolvedValue(null);
     await expect(cerrarEvaluacion(EVALUACION)).resolves.toBeNull();
-    expect(evaluaciones.cerrar).toHaveBeenCalledWith(EVALUACION);
+    expect(evaluaciones.cerrar).toHaveBeenCalledWith(EVALUACION, RESULTADO);
+  });
+
+  it("si la evaluación no existe no intenta cerrarla", async () => {
+    vi.mocked(evaluaciones.buscarParaCalcular).mockResolvedValue(null);
+    await expect(cerrarEvaluacion(EVALUACION)).resolves.toContain("No se encontró");
+    expect(evaluaciones.cerrar).not.toHaveBeenCalled();
   });
 
   it("el consultor no cierra", async () => {
@@ -326,6 +376,7 @@ describe("cerrarEvaluacion (RF-14)", () => {
 
   it("un id manipulado no llega a la base", async () => {
     await expect(cerrarEvaluacion("1;drop")).resolves.toContain("No se encontró");
+    expect(evaluaciones.buscarParaCalcular).not.toHaveBeenCalled();
     expect(evaluaciones.cerrar).not.toHaveBeenCalled();
   });
 
@@ -342,8 +393,6 @@ describe("nuevaDesdeAnterior (RF-14)", () => {
   const anterior = {
     organizacion_id: "o1",
     norma_id: "n1",
-    porcentaje: 50,
-    estado: "En progreso",
     cerrada: true,
     respuestas: [
       { item_id: ITEM, valor: "P", observacion: "", responsable: "Ana", fecha: null, accion_mejora: "Completar" },
@@ -355,16 +404,19 @@ describe("nuevaDesdeAnterior (RF-14)", () => {
     vi.mocked(evaluaciones.copiar).mockResolvedValue(NUEVA);
   });
 
-  it("copia la evaluación cerrada y devuelve la nueva", async () => {
+  it("copia la evaluación cerrada, calcula su porcentaje con la lista vigente y devuelve la nueva", async () => {
     await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ evaluacionId: NUEVA });
     expect(evaluaciones.buscarAbierta).toHaveBeenCalledWith("o1", "n1");
     expect(evaluaciones.copiar).toHaveBeenCalledWith(anterior);
+    expect(evaluaciones.buscarParaCalcular).toHaveBeenCalledWith(NUEVA);
+    expect(evaluaciones.guardarResultado).toHaveBeenCalledWith(NUEVA, RESULTADO);
   });
 
   it("si ya hay una abierta de esa organización y norma, lleva a ella", async () => {
     vi.mocked(evaluaciones.buscarAbierta).mockResolvedValue(EVALUACION);
     await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ evaluacionId: EVALUACION });
     expect(evaluaciones.copiar).not.toHaveBeenCalled();
+    expect(evaluaciones.guardarResultado).not.toHaveBeenCalled();
   });
 
   it("no parte de una evaluación abierta", async () => {

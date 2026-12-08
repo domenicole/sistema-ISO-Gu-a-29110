@@ -3,9 +3,8 @@ import { Badge } from "@/components/ui/badge";
 import { SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Table, Td, Th } from "@/components/ui/table";
+import { EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
 import type { HistorialNorma } from "@/services/evaluaciones";
-
-const PORCENTAJE = new Intl.NumberFormat("es", { maximumFractionDigits: 2 });
 
 /**
  * Historial de evaluaciones de una organización (RF-14): una tabla por norma, de la más
@@ -42,8 +41,10 @@ export function HistorialEvaluaciones({ historial }: { historial: HistorialNorma
                   </Link>
                 </th>
                 <Td>{evaluacion.evaluador ?? "Sin registrar"}</Td>
-                <Td className="text-right tabular-nums">{PORCENTAJE.format(evaluacion.porcentaje)} %</Td>
-                <Td>{evaluacion.estado}</Td>
+                <Td className="text-right tabular-nums">{formatearPorcentaje(evaluacion.porcentaje)}</Td>
+                <Td>
+                  <EstadoBadge estado={evaluacion.estado} />
+                </Td>
                 <Td>
                   {evaluacion.cerrada ? <Badge tono="neutral">Cerrada</Badge> : <Badge tono="info">Abierta</Badge>}
                 </Td>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BotonCerrar } from "@/components/evaluaciones/boton-cerrar";
 import { BotonNuevaDesde } from "@/components/evaluaciones/boton-nueva-desde";
 import { ListaVerificacion } from "@/components/evaluaciones/lista-verificacion";
+import { EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
 import { cumpleSinEvidencia } from "@/domain/evaluaciones";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -70,7 +71,8 @@ export default async function PaginaEvaluacion({ params }: PageProps<"/evaluacio
         descripcion={`${organizacion.nombre} · ${formatearFecha(evaluacion.fecha)} · Evaluador: ${evaluacion.evaluador ?? "sin registrar"}`}
         acciones={
           <>
-            <Badge tono="info">{evaluacion.estado}</Badge>
+            <Badge tono="neutral">Cumplimiento: {formatearPorcentaje(evaluacion.porcentaje)}</Badge>
+            <EstadoBadge estado={evaluacion.estado} />
             {evaluacion.cerrada ? <Badge tono="neutral">Cerrada</Badge> : null}
             <Badge tono="neutral">
               {respuestas.length} de {totalItems} ítems respondidos
