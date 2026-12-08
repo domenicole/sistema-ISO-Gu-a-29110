@@ -7,8 +7,10 @@ import { EncabezadoPagina, SinResultados } from "@/components/ui/estados";
 import { formatearFecha } from "@/components/ui/formato";
 import { Icono } from "@/components/ui/icono";
 import { Table, Td, Th } from "@/components/ui/table";
+import { BrechasPendientes } from "@/components/tablero/brechas-pendientes";
 import { barra, EstadoBadge, formatearPorcentaje } from "@/components/tablero/estado";
 import { GraficoCumplimiento } from "@/components/tablero/grafico-cumplimiento";
+import { leerFiltro, sinAccion } from "@/domain/brechas";
 import { AVISO_SIN_APLICABLES, sinItemsAplicables } from "@/domain/cumplimiento";
 import { tableroDeOrganizacion } from "@/services/tablero";
 
@@ -18,19 +20,26 @@ export async function generateMetadata({ params }: PageProps<"/tablero/[organiza
 }
 
 /**
- * Tablero de una organización (M5, RF-09, RF-11): indicadores globales y estado de cada
- * norma. Las normas sin evaluación aparecen como «No iniciado». Todos los roles.
+ * Tablero de una organización (M5, RF-09, RF-11, RF-12): indicadores globales, estado de
+ * cada norma, avance por proceso y brechas. Las normas sin evaluación aparecen como
+ * «No iniciado». Todos los roles.
  */
-export default async function PaginaTableroOrganizacion({ params }: PageProps<"/tablero/[organizacionId]">) {
-  const tablero = await tableroDeOrganizacion((await params).organizacionId);
+export default async function PaginaTableroOrganizacion({
+  params,
+  searchParams,
+}: PageProps<"/tablero/[organizacionId]">) {
+  const [{ organizacionId }, parametros] = await Promise.all([params, searchParams]);
+  const tablero = await tableroDeOrganizacion(organizacionId);
   if (!tablero) notFound();
   const { organizacion, resultado, normasEvaluadas, totalNormas, normas } = tablero;
   const evaluadas = normas.filter((estado) => estado.evaluacion);
+  const brechas = evaluadas.flatMap((estado) => estado.brechas);
 
   const indicadores = [
     { etiqueta: "Cumplimiento global", valor: formatearPorcentaje(resultado.porcentaje) },
     { etiqueta: "Normas evaluadas", valor: `${normasEvaluadas} de ${totalNormas}` },
     { etiqueta: "Ítems sin responder", valor: String(resultado.sinResponder) },
+    { etiqueta: "Brechas sin acción de mejora", valor: `${brechas.filter(sinAccion).length} de ${brechas.length}` },
   ];
 
   return (
@@ -49,7 +58,7 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
         acciones={<EstadoBadge estado={resultado.estado} />}
       />
 
-      <dl className="grid gap-4 sm:grid-cols-3">
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {indicadores.map(({ etiqueta, valor }) => (
           <div
             key={etiqueta}
@@ -172,6 +181,15 @@ export default async function PaginaTableroOrganizacion({ params }: PageProps<"/
           </div>
         )}
       </Card>
+
+      <section id="brechas" className="scroll-mt-6">
+        <Card
+          titulo="Brechas pendientes"
+          descripcion="Ítems «No cumple» y «Cumple parcialmente» de la última evaluación de cada norma."
+        >
+          <BrechasPendientes brechas={brechas} filtro={leerFiltro(parametros)} ruta={`/tablero/${organizacion.id}`} />
+        </Card>
+      </section>
     </>
   );
 }

@@ -54,9 +54,11 @@ function evaluacion(datos: Partial<FilaEvaluacion> & Pick<FilaEvaluacion, "respu
   };
 }
 
-const respuesta = (item_id: string, valor: string, evidencias = 0) => ({
+const respuesta = (item_id: string, valor: string, evidencias = 0, accion_mejora = "") => ({
   item_id,
   valor,
+  responsable: "Persona de ejemplo",
+  accion_mejora,
   evidencias: [{ count: evidencias }],
 });
 
@@ -65,7 +67,7 @@ const delSeed = evaluacion({
   respuestas: [
     respuesta("i1", "C", 1),
     respuesta("i2", "C"),
-    respuesta("i3", "P"),
+    respuesta("i3", "P", 0, "Completar el producto"),
     respuesta("i4", "NC"),
     respuesta("i5", "NA"),
   ],
@@ -135,6 +137,21 @@ describe("tableroDeOrganizacion (M5, RF-09)", () => {
     const resultado = await tableroDeOrganizacion(ORG);
     expect(resultado?.normas[0].evaluacion?.id).toBe("e2");
     expect(resultado?.normas[0].resultado.c).toBe(1);
+  });
+
+  it("lista las brechas (NC y P) de la última evaluación, en el orden de la lista", async () => {
+    const [norma] = (await tableroDeOrganizacion(ORG))!.normas;
+
+    expect(norma.brechas).toEqual([
+      expect.objectContaining({
+        evaluacionId: "e1",
+        proceso: "Gestión de ejemplo",
+        item: expect.objectContaining({ id: "i3" }),
+        valor: "P",
+        accionMejora: "Completar el producto",
+      }),
+      expect.objectContaining({ proceso: "Implementación de ejemplo", valor: "NC", accionMejora: "" }),
+    ]);
   });
 
   it("todos los roles lo consultan, también el consultor", async () => {
