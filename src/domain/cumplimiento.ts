@@ -82,6 +82,34 @@ export function calcularPorProceso(
   }));
 }
 
+/** Lista de verificación de una norma: apartados con su proceso y sus ítems. */
+type ListaVerificacion = readonly { proceso: string; items: readonly { id: string }[] }[];
+
+/**
+ * Cada ítem de la lista con su proceso y su respuesta (null si no tiene). Las respuestas
+ * a ítems que ya no están en la lista se ignoran.
+ */
+function itemsEvaluados(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ItemEvaluado[] {
+  return apartados.flatMap(({ proceso, items }) =>
+    items.map(({ id }) => ({ proceso, valor: valores.get(id) ?? null })),
+  );
+}
+
+export interface ResultadoNorma {
+  resultado: ResultadoCumplimiento;
+  /** Avance de cada proceso (decisión 5), en el orden de la lista. */
+  procesos: { proceso: string; resultado: ResultadoCumplimiento }[];
+}
+
+/** Cumplimiento de una norma y de cada proceso con las respuestas de una evaluación (valor por id de ítem). */
+export function calcularNorma(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ResultadoNorma {
+  const items = itemsEvaluados(apartados, valores);
+  return {
+    resultado: calcularCumplimiento(items.length, items.flatMap(({ valor }) => (valor ? [valor] : []))),
+    procesos: calcularPorProceso(items),
+  };
+}
+
 /** Verdadero si no queda ningún ítem aplicable (T − NA = 0): mostrar AVISO_SIN_APLICABLES. */
 export function sinItemsAplicables(r: ResultadoCumplimiento): boolean {
   return r.c + r.p + r.nc + r.sinResponder === 0;

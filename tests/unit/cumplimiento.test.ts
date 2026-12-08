@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calcularCumplimiento,
+  calcularNorma,
   calcularPorProceso,
   sinItemsAplicables,
   sumarResultados,
@@ -148,6 +149,31 @@ describe("calcularPorProceso (decisión 5)", () => {
     expect(resultado[0].resultado.porcentaje).toBe(75);
     expect(resultado[1].resultado).toMatchObject({ porcentaje: 0, nc: 1, sinResponder: 1 });
     expect(resultado[2].resultado.estado).toBe("Conforme");
+  });
+});
+
+describe("calcularNorma", () => {
+  const apartados = [
+    { proceso: "Gestión", items: [{ id: "a" }, { id: "b" }] },
+    { proceso: "Implementación", items: [{ id: "c" }] },
+  ];
+
+  it("cuenta todos los ítems de la lista; los no respondidos siguen en T", () => {
+    const { resultado } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    expect(resultado).toMatchObject({ porcentaje: 50, c: 1, p: 1, sinResponder: 1 });
+  });
+
+  it("calcula también cada proceso con sus propios ítems", () => {
+    const { procesos } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    expect(procesos).toEqual([
+      { proceso: "Gestión", resultado: expect.objectContaining({ porcentaje: 50, sinResponder: 1 }) },
+      { proceso: "Implementación", resultado: expect.objectContaining({ porcentaje: 50, p: 1 }) },
+    ]);
+  });
+
+  it("ignora respuestas a ítems que ya no están en la lista", () => {
+    const { resultado } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["borrado", "NC"]]));
+    expect(resultado).toMatchObject({ c: 1, nc: 0, sinResponder: 2 });
   });
 });
 

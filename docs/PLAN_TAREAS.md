@@ -296,7 +296,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(dominio): cálculo de cumplimiento y estados` · `test(dominio): casos límite del cálculo`
 
 ### DAN-02 · Tablero de estado (M5, RF-09, RF-11)
-- [ ] Dom 6 · Depende de DOM-02, DAN-01
+- [x] Dom 6 · Depende de DOM-02, DAN-01 · **Hecho (Lun 7):** `/tablero` y `/tablero/[organizacionId]`. El porcentaje se calcula con las respuestas actuales de la última evaluación de cada norma (la organización suma C, P, T y NA, que no se guardan). Con los datos de desarrollo da 50 % «En progreso»; «Gestión de ejemplo» 83,33 % y «Implementación de ejemplo» 0 %, igual que el cálculo a mano (prueba unitaria). POR VERIFICAR: revisión visual con Supabase local
 - Archivos: `src/app/tablero/`, `src/{services,repositories}/tablero.ts`
 - Qué hacer: indicadores por organización y por norma con porcentaje y estado, avance por proceso, gráficos con Recharts; los gráficos tienen alternativa en tabla y no dependen solo del color. Normas sin evaluación aparecen como «No iniciado».
 - Terminado cuando: los números coinciden con un cálculo hecho a mano sobre los datos de desarrollo.
