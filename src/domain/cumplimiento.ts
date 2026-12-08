@@ -70,9 +70,7 @@ export interface ItemEvaluado {
  * Cumplimiento por proceso: la misma fórmula sobre los ítems de cada uno (decisión 5),
  * en el orden en que aparece cada proceso. Los nombres salen de los datos.
  */
-export function calcularPorProceso(
-  items: ItemEvaluado[],
-): { proceso: string; resultado: ResultadoCumplimiento }[] {
+export function calcularPorProceso(items: ItemEvaluado[]): { proceso: string; resultado: ResultadoCumplimiento }[] {
   return agruparPorProceso(items).map(({ proceso, apartados: delProceso }) => ({
     proceso,
     resultado: calcularCumplimiento(
@@ -105,9 +103,26 @@ export interface ResultadoNorma {
 export function calcularNorma(apartados: ListaVerificacion, valores: ReadonlyMap<string, Valor>): ResultadoNorma {
   const items = itemsEvaluados(apartados, valores);
   return {
-    resultado: calcularCumplimiento(items.length, items.flatMap(({ valor }) => (valor ? [valor] : []))),
+    resultado: calcularCumplimiento(
+      items.length,
+      items.flatMap(({ valor }) => (valor ? [valor] : [])),
+    ),
     procesos: calcularPorProceso(items),
   };
+}
+
+/**
+ * Evolución de una norma entre evaluaciones (RF-14): cada punto con su diferencia, en puntos
+ * porcentuales, respecto al anterior (null en el primero). Recibe los puntos de la
+ * evaluación más antigua a la más reciente.
+ */
+export function conDiferencia<T extends { resultado: ResultadoCumplimiento }>(
+  evolucion: T[],
+): (T & { diferencia: number | null })[] {
+  return evolucion.map((punto, i) => ({
+    ...punto,
+    diferencia: i === 0 ? null : redondear(punto.resultado.porcentaje - evolucion[i - 1].resultado.porcentaje),
+  }));
 }
 
 /** Verdadero si no queda ningún ítem aplicable (T − NA = 0): mostrar AVISO_SIN_APLICABLES. */

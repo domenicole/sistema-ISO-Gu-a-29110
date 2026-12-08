@@ -3,6 +3,7 @@ import {
   calcularCumplimiento,
   calcularNorma,
   calcularPorProceso,
+  conDiferencia,
   sinItemsAplicables,
   sumarResultados,
   type Valor,
@@ -17,7 +18,11 @@ describe("calcularCumplimiento (RF-09, RF-10)", () => {
     expect(calcularCumplimiento(6, [])).toEqual({
       porcentaje: 0,
       estado: "No iniciado",
-      c: 0, p: 0, nc: 0, na: 0, sinResponder: 6,
+      c: 0,
+      p: 0,
+      nc: 0,
+      na: 0,
+      sinResponder: 6,
     });
   });
 
@@ -48,7 +53,11 @@ describe("calcularCumplimiento (RF-09, RF-10)", () => {
     expect(r).toEqual({
       porcentaje: 62.5,
       estado: "En progreso",
-      c: 2, p: 1, nc: 1, na: 2, sinResponder: 0,
+      c: 2,
+      p: 1,
+      nc: 1,
+      na: 2,
+      sinResponder: 0,
     });
     expect(sinItemsAplicables(r)).toBe(false);
   });
@@ -159,12 +168,24 @@ describe("calcularNorma", () => {
   ];
 
   it("cuenta todos los ítems de la lista; los no respondidos siguen en T", () => {
-    const { resultado } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    const { resultado } = calcularNorma(
+      apartados,
+      new Map<string, Valor>([
+        ["a", "C"],
+        ["c", "P"],
+      ]),
+    );
     expect(resultado).toMatchObject({ porcentaje: 50, c: 1, p: 1, sinResponder: 1 });
   });
 
   it("calcula también cada proceso con sus propios ítems", () => {
-    const { procesos } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["c", "P"]]));
+    const { procesos } = calcularNorma(
+      apartados,
+      new Map<string, Valor>([
+        ["a", "C"],
+        ["c", "P"],
+      ]),
+    );
     expect(procesos).toEqual([
       { proceso: "Gestión", resultado: expect.objectContaining({ porcentaje: 50, sinResponder: 1 }) },
       { proceso: "Implementación", resultado: expect.objectContaining({ porcentaje: 50, p: 1 }) },
@@ -172,8 +193,35 @@ describe("calcularNorma", () => {
   });
 
   it("ignora respuestas a ítems que ya no están en la lista", () => {
-    const { resultado } = calcularNorma(apartados, new Map<string, Valor>([["a", "C"], ["borrado", "NC"]]));
+    const { resultado } = calcularNorma(
+      apartados,
+      new Map<string, Valor>([
+        ["a", "C"],
+        ["borrado", "NC"],
+      ]),
+    );
     expect(resultado).toMatchObject({ c: 1, nc: 0, sinResponder: 2 });
+  });
+});
+
+describe("conDiferencia (RF-14)", () => {
+  it("la primera no tiene diferencia; las demás, en puntos porcentuales respecto a la anterior", () => {
+    const evolucion = conDiferencia([
+      { id: "a", resultado: calcularCumplimiento(3, ["C"]) }, // 33,33
+      { id: "b", resultado: calcularCumplimiento(3, ["C", "C"]) }, // 66,67
+      { id: "c", resultado: calcularCumplimiento(3, ["C", "C"]) }, // sin cambio
+      { id: "d", resultado: calcularCumplimiento(3, ["C", "NC", "NC"]) }, // baja
+    ]);
+    expect(evolucion.map((p) => [p.id, p.diferencia])).toEqual([
+      ["a", null],
+      ["b", 33.34],
+      ["c", 0],
+      ["d", -33.34],
+    ]);
+  });
+
+  it("sin evaluaciones devuelve una lista vacía", () => {
+    expect(conDiferencia([])).toEqual([]);
   });
 });
 
@@ -187,7 +235,11 @@ describe("sumarResultados (decisión 5, por organización)", () => {
     expect(total).toEqual({
       porcentaje: 22.22,
       estado: "En inicio",
-      c: 2, p: 0, nc: 1, na: 1, sinResponder: 6,
+      c: 2,
+      p: 0,
+      nc: 1,
+      na: 1,
+      sinResponder: 6,
     });
   });
 
