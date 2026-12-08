@@ -121,12 +121,15 @@ export async function guardarDetalle(respuestaId: string, detalle: DetalleRespue
   return data.length === 1 ? null : "no_encontrado";
 }
 
-/** Cierra la evaluación si sigue abierta (RF-14). null si la cerró. */
-export async function cerrar(id: string) {
+/**
+ * Cierra la evaluación si sigue abierta (RF-14) y fija el resultado que conservará.
+ * null si la cerró.
+ */
+export async function cerrar(id: string, resultado: ResultadoGuardado) {
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase
     .from("evaluaciones")
-    .update({ cerrada: true })
+    .update({ ...resultado, cerrada: true })
     .eq("id", id)
     .eq("cerrada", false)
     .select("id");

@@ -217,13 +217,15 @@ export async function guardarDetalle(datos: unknown): Promise<string | null> {
 }
 
 /**
- * Cierra la evaluación (RF-14): queda de solo lectura, también en la base, y conserva su
- * porcentaje y estado para compararla con las siguientes. null si la cerró, o el mensaje.
+ * Cierra la evaluación (RF-14): queda de solo lectura, también en la base, y conserva el
+ * porcentaje y el estado calculados al cerrarla, aunque después cambie la lista, para
+ * compararla con las siguientes. null si la cerró, o el mensaje.
  */
 export async function cerrarEvaluacion(id: unknown): Promise<string | null> {
   await requireRol("administrador", "evaluador");
   const valido = idValido.safeParse(id);
-  const fallo = valido.success ? await evaluaciones.cerrar(valido.data) : "no_encontrada";
+  const resultado = valido.success ? await calcularResultado(valido.data) : null;
+  const fallo = valido.success && resultado ? await evaluaciones.cerrar(valido.data, resultado) : "no_encontrada";
   if (!fallo) return null;
   return fallo === "no_encontrada"
     ? "No se encontró la evaluación o ya estaba cerrada. Actualiza la página."

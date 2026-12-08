@@ -356,10 +356,16 @@ describe("historialDeOrganizacion (RF-14)", () => {
 });
 
 describe("cerrarEvaluacion (RF-14)", () => {
-  it("cierra la evaluación", async () => {
+  it("la cierra con el porcentaje y el estado calculados al cerrarla", async () => {
     vi.mocked(evaluaciones.cerrar).mockResolvedValue(null);
     await expect(cerrarEvaluacion(EVALUACION)).resolves.toBeNull();
-    expect(evaluaciones.cerrar).toHaveBeenCalledWith(EVALUACION);
+    expect(evaluaciones.cerrar).toHaveBeenCalledWith(EVALUACION, RESULTADO);
+  });
+
+  it("si la evaluación no existe no intenta cerrarla", async () => {
+    vi.mocked(evaluaciones.buscarParaCalcular).mockResolvedValue(null);
+    await expect(cerrarEvaluacion(EVALUACION)).resolves.toContain("No se encontró");
+    expect(evaluaciones.cerrar).not.toHaveBeenCalled();
   });
 
   it("el consultor no cierra", async () => {
@@ -370,6 +376,7 @@ describe("cerrarEvaluacion (RF-14)", () => {
 
   it("un id manipulado no llega a la base", async () => {
     await expect(cerrarEvaluacion("1;drop")).resolves.toContain("No se encontró");
+    expect(evaluaciones.buscarParaCalcular).not.toHaveBeenCalled();
     expect(evaluaciones.cerrar).not.toHaveBeenCalled();
   });
 
