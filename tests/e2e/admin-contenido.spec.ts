@@ -4,7 +4,7 @@ import { entrar, violaciones } from "./apoyo";
 
 // Administración de contenido (JEA-06: M7, RF-15, extensibilidad). Solo contra Supabase
 // LOCAL. Criterio del plan: una familia nueva (ISO/IEC 25010) con una norma y sus ítems,
-// creada SOLO desde la interfaz, aparece en biblioteca, mapa, ficha y lista de verificación.
+// creada SOLO desde la interfaz, aparece en biblioteca, mapa, ficha, lista de verificación y tablero.
 // Los textos son ficticios; todo se borra al terminar.
 test.skip(!hayLocal, "Requiere Supabase local");
 test.describe.configure({ mode: "serial" });
@@ -119,7 +119,7 @@ test("aparece en la biblioteca, el mapa y la ficha", async ({ page }) => {
   await expect(page.getByRole("table", { name: "Apartados de la lista de verificación (5 ítems)" })).toBeVisible();
 });
 
-test("aparece en la lista de verificación y se puede responder", async ({ page }) => {
+test("aparece en la lista de verificación, se puede responder y llega al tablero", async ({ page }) => {
   await entrarComo(page, "evaluador@ejemplo.test");
   await page.context().addCookies([
     { name: "organizacion_activa", value: organizacionId, url: new URL(page.url()).origin },
@@ -134,6 +134,13 @@ test("aparece en la lista de verificación y se puede responder", async ({ page 
   await opcion.click();
   await guardado;
   await expect(opcion).toHaveAttribute("aria-pressed", "true");
+
+  // Tablero (DAN-02): la norma nueva tiene su fila, con 1 «No aplica» y 4 sin responder.
+  await page.goto(`/tablero/${organizacionId}`);
+  const fila = page.getByRole("table", { name: "Estado por norma" }).getByRole("row").filter({ hasText: NORMA });
+  const celdas = fila.getByRole("cell"); // 0 última evaluación · 1 C · 2 P · 3 NC · 4 NA · 5 S/R
+  await expect(celdas.nth(4)).toHaveText("1");
+  await expect(celdas.nth(5)).toHaveText("4");
 });
 
 test("no deja eliminar lo que ya se evaluó", async ({ page }) => {
