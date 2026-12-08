@@ -1,8 +1,11 @@
 // Evaluaciones de una organización contra una norma (M4, RF-06, RF-07).
 // Todos los roles las consultan; solo administrador y evaluador las crean y responden.
+// Cada respuesta recalcula y guarda el porcentaje y el estado (RF-09, RF-10), que la
+// evaluación conserva al cerrarse (RF-14).
 import { cache } from "react";
 import { z } from "zod";
 import { PATRON_SLUG, type NormaConApartados } from "@/domain/contenido";
+import { calcularNorma } from "@/domain/cumplimiento";
 import { AVISO_CERRADA, VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
@@ -174,7 +177,28 @@ export async function responderItem(datos: unknown): Promise<string | null> {
 
   const { evaluacionId, itemId, valor } = validos.data;
   const fallo = await evaluaciones.responder(evaluacionId, itemId, valor);
-  return fallo ? FALLOS_AL_RESPONDER[fallo] : null;
+  if (fallo) return FALLOS_AL_RESPONDER[fallo];
+  await recalcular(evaluacionId);
+  return null;
+}
+
+/**
+ * Porcentaje y estado con las respuestas actuales y la lista vigente de la norma
+ * (CONTEXTO, sección 5). null si la evaluación o su norma no existen.
+ */
+async function calcularResultado(id: string) {
+  const fila = await evaluaciones.buscarParaCalcular(id);
+  const norma = fila?.normas ? await obtenerNorma(fila.normas.slug) : null;
+  if (!fila || !norma) return null;
+  const valores = new Map(fila.respuestas.map((r) => [r.item_id, r.valor as ValorRespuesta]));
+  const { porcentaje, estado } = calcularNorma(norma.apartados, valores).resultado;
+  return { porcentaje, estado };
+}
+
+/** Recalcula y guarda el porcentaje y el estado de una evaluación abierta. */
+async function recalcular(id: string) {
+  const resultado = await calcularResultado(id);
+  if (resultado) await evaluaciones.guardarResultado(id, resultado);
 }
 
 /** Guarda observación, responsable, fecha y acción de mejora (RF-08, RF-12). null o el mensaje. */

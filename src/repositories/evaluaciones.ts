@@ -12,6 +12,12 @@ export interface DetalleRespuesta {
   accion_mejora: string;
 }
 
+/** Porcentaje y estado que se guardan en la evaluación (RF-09, RF-10). */
+export interface ResultadoGuardado {
+  porcentaje: number;
+  estado: string;
+}
+
 /**
  * Código con el que la base rechaza cambios en una evaluación cerrada, en sus respuestas
  * o en sus evidencias (migración evaluaciones_cerradas).
@@ -85,6 +91,25 @@ export async function responder(evaluacionId: string, itemId: string, valor: str
     return error.code === "42501" ? "sin_permiso" : error.code === "23514" ? "item_ajeno" : "servicio";
   }
   return data.length === 1 ? null : "sin_permiso";
+}
+
+/** Lo que hace falta para calcular el cumplimiento: la norma y el valor de cada respuesta. */
+export async function buscarParaCalcular(id: string) {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("evaluaciones")
+    .select("normas(slug), respuestas(item_id, valor)")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) fallo("leer las respuestas de la evaluación", error);
+  return data;
+}
+
+/** Guarda el porcentaje y el estado recalculados de una evaluación abierta. */
+export async function guardarResultado(id: string, resultado: ResultadoGuardado) {
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.from("evaluaciones").update(resultado).eq("id", id).eq("cerrada", false);
+  if (error) fallo("actualizar el porcentaje de la evaluación", error);
 }
 
 /** Guarda observación, responsable, fecha y acción de mejora. null si guardó. */
