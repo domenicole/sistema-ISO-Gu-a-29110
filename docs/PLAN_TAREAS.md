@@ -193,7 +193,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `feat(m1): mapa gráfico navegable de la familia`
 
 ### JEA-06 · Administración de contenido (M7, RF-15, extensibilidad)
-- [ ] Lun 7 · Depende de DOM-03, DOM-04
+- [x] Lun 7 · Depende de DOM-03, DOM-04 · **Hecho (Mar 8):** `admin-contenido.spec.ts` crea la familia de prueba ISO/IEC 25010 solo desde la interfaz y comprueba que aparece en biblioteca, mapa, ficha, lista de verificación y tablero (fila con 1 NA y 4 sin responder). 8 pruebas pasan contra Supabase local
 - Archivos: `src/app/admin/contenido/`
 - Qué hacer: alta, edición y eliminación de familias, normas, apartados e ítems con validación; bloqueo al eliminar algo ya evaluado.
 - Terminado cuando: se registra una familia de prueba (por ejemplo ISO/IEC 25010) con una norma y sus ítems **solo desde la interfaz**, y aparece en biblioteca, lista y tablero.
