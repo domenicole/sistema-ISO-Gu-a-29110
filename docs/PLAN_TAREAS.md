@@ -334,7 +334,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `test(e2e): tablero y reportes` · `test: rendimiento y accesibilidad`
 
 ### DAN-08 · Informe de pruebas, portabilidad y cierre
-- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9
+- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9 · **Avance (Lun 7):** casos CP-01 a CP-28, informe con resultados reales (Vitest 338, Playwright 100, cobertura de líneas 97,44 %, 4 defectos corregidos), portabilidad aprobada con el README en un clon limpio, y reporte PDF/XLSX de la VSE ficticia generado por el sistema (65,38 %, igual al cálculo a mano). **Falta:** la firma del cliente en `15-acta-aceptacion.md` (Mié 9) y repetir la instalación solo con el manual técnico cuando exista DOM-09 (POR VERIFICAR)
 - Archivos: `docs/evidencias/{10-casos-prueba,11-informe-pruebas,15-acta-aceptacion}.md`, `docs/informe/pruebas.md`, `docs/entregables/`
 - Qué hacer:
   - Casos y procedimientos de prueba por requisito (IS.5).

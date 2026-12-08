@@ -1,0 +1,55 @@
+# Pruebas
+
+Este capítulo resume cómo se probó ISO-Guía 29110 y qué se obtuvo. El detalle está en las evidencias del ciclo de vida:
+
+- Casos y procedimientos por requisito: [`docs/evidencias/10-casos-prueba.md`](../evidencias/10-casos-prueba.md).
+- Resultados, cobertura y defectos: [`docs/evidencias/11-informe-pruebas.md`](../evidencias/11-informe-pruebas.md).
+
+## Estrategia
+
+| Nivel | Herramienta | Qué cubre |
+|---|---|---|
+| Unitarias | Vitest | Dominio puro (cálculo de cumplimiento, esquema de contenido, reglas de evidencias) y servicios con repositorios simulados |
+| Integración | Vitest con la base local de Supabase | Políticas RLS, importador de contenido, historial, evidencias y cuentas |
+| Extremo a extremo | Playwright con axe | Flujos completos por rol, accesibilidad en modo claro y oscuro, tiempo de carga del tablero |
+| Manual | Lista de pasos | Instalación en otro equipo (portabilidad) |
+
+Cada requisito RF y RNF tiene al menos un caso de prueba. `npm run verify` encadena lint, tipos, Vitest, compilación y Playwright, y se ejecuta antes de cada pull request.
+
+## Resultados del 7 de diciembre de 2026
+
+| Indicador | Resultado |
+|---|---|
+| Vitest | 338 aprobadas (315 unitarias y 23 de integración), 0 fallidas |
+| Playwright | 100 aprobadas, 0 fallidas |
+| Cobertura de líneas | 97,44 % (sentencias 95,69 %, ramas 90,34 %, funciones 93,75 %) |
+| Violaciones de accesibilidad (axe) | 0 |
+| Defectos registrados | 4, todos corregidos |
+
+Los cuatro defectos fueron un desbordamiento de los filtros de brechas, un fallo al importar contenido desde las E2E en Windows y dos pruebas que suponían un comportamiento distinto al real (estado HTTP con *streaming* y foco inicial). Su corrección y la prueba que los cubre están en la sección 5 del informe de pruebas.
+
+## Portabilidad (RNF-06, caso CP-26)
+
+Prueba manual hecha por Danny el 7 de diciembre de 2026 en su propio equipo. Se partió de un clon limpio de la rama `feat/DAN-08-cierre` en una carpeta nueva y se siguieron solo los pasos de la sección «Instalación» del `README.md`.
+
+| Elemento | Versión |
+|---|---|
+| Sistema operativo | Windows 11 Pro 10.0.26300 |
+| Node.js / npm | 24.15.0 / 11.12.1 (el README pide 22.20 o superior) |
+| Docker / Supabase CLI | 29.8.2 / 3.5.0 |
+
+| Paso del README | Resultado |
+|---|---|
+| `git clone` | Correcto |
+| `npm ci` | 509 paquetes en 3 min 6 s. Solo avisos `ERESOLVE` de dependencias *peer* de `eslint-plugin-import`, sin errores |
+| `npx playwright install chromium` | Correcto |
+| `cp .env.example .env.local` y completar valores | Valores tomados de `npx supabase status -o env` (base local ya levantada con `npm run db:start`) |
+| Comprobación: `npm run typecheck` | Sin errores |
+| Comprobación: `npm run test` | 315 aprobadas y 23 omitidas (las de integración, que piden las variables en el entorno de la terminal) |
+| Comprobación: `npm run build` y `next start` | Compila; `/login` responde 200 y `/` redirige a `/login` |
+
+**Observación.** En el primer intento se compiló antes de completar `.env.local` y todas las páginas respondieron 500 con el mensaje «Falta la variable NEXT_PUBLIC_SUPABASE_URL». No es un defecto: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar, así que hay que completar `.env.local` **antes** de `npm run build`. El manual técnico debería decirlo de forma explícita.
+
+**Resultado.** Aprobado con la guía del README. La suite completa con base local (`npm run verify` con `CI=1`) también pasa en este equipo: 338 pruebas de Vitest y 100 de Playwright.
+
+**Pendiente.** El plan pide repetir la instalación siguiendo solo el manual técnico (DOM-09), que aún no existe. Esa repetición queda **POR VERIFICAR**.
