@@ -44,7 +44,7 @@ export interface ResumenEvaluacion {
   id: string;
   fecha: string;
   porcentaje: number;
-  estado: string;
+  estado: EstadoAplicacion;
   cerrada: boolean;
   evaluador: string | null;
 }
@@ -164,7 +164,11 @@ export async function historialDeOrganizacion(organizacionId: unknown): Promise<
       grupo = { orden, historial: { norma: { slug, codigo, titulo }, evaluaciones: [] } };
       grupos.set(slug, grupo);
     }
-    grupo.historial.evaluaciones.push({ ...fila, evaluador: usuarios?.nombre ?? null });
+    grupo.historial.evaluaciones.push({
+      ...fila,
+      estado: fila.estado as EstadoAplicacion,
+      evaluador: usuarios?.nombre ?? null,
+    });
   }
   return [...grupos.values()].toSorted((a, b) => a.orden - b.orden).map((grupo) => grupo.historial);
 }
