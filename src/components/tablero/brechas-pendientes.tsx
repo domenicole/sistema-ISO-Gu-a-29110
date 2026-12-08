@@ -40,7 +40,7 @@ export function BrechasPendientes({
         {brechas.length} brechas en total; <strong>{sinAccionTotal} sin acción de mejora</strong>.
       </p>
 
-      <form method="get" action={`${ruta}#brechas`} className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <form method="get" action={`${ruta}#brechas`} className="grid items-end gap-4 sm:grid-cols-3">
         <Select
           etiqueta="Norma"
           name="norma"
@@ -65,23 +65,25 @@ export function BrechasPendientes({
             { valor: "P", etiqueta: ETIQUETA_VALOR.P },
           ]}
         />
-        <label className="flex h-10 items-center gap-2 text-label-lg text-on-surface">
-          <input
-            type="checkbox"
-            name="sinAccion"
-            value="1"
-            defaultChecked={filtro.soloSinAccion}
-            className="size-4 accent-corporate"
-          />
-          Solo sin acción de mejora
-        </label>
-        <div className="flex gap-3">
-          <button type="submit" className={estilosBoton("primario")}>
-            Filtrar
-          </button>
-          <Link href={`${ruta}#brechas`} className={estilosBoton("secundario")}>
-            Quitar filtros
-          </Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-3">
+          <label className="flex h-10 items-center gap-2 text-label-lg text-on-surface">
+            <input
+              type="checkbox"
+              name="sinAccion"
+              value="1"
+              defaultChecked={filtro.soloSinAccion}
+              className="size-4 accent-corporate"
+            />
+            Solo sin acción de mejora
+          </label>
+          <div className="flex gap-3">
+            <button type="submit" className={estilosBoton("primario")}>
+              Filtrar
+            </button>
+            <Link href={`${ruta}#brechas`} className={estilosBoton("secundario")}>
+              Quitar filtros
+            </Link>
+          </div>
         </div>
       </form>
 
