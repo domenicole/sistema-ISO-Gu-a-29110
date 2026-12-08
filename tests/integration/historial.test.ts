@@ -62,14 +62,15 @@ describe.skipIf(!hayLocal)("evaluación cerrada (Supabase local)", () => {
     expect(borrada.error).toBeNull();
   });
 
-  it("el evaluador la cierra", async () => {
+  it("el evaluador la cierra y fija su resultado en la misma operación", async () => {
+    // 1 C de 6 ítems: 16,67 %, «En inicio». La aplicación lo calcula al cerrar.
     const { data, error } = await evaluador
       .from("evaluaciones")
-      .update({ cerrada: true })
+      .update({ porcentaje: 16.67, estado: "En inicio", cerrada: true })
       .eq("id", evaluacionId)
-      .select("cerrada");
+      .select("porcentaje, estado, cerrada");
     expect(error).toBeNull();
-    expect(data).toEqual([{ cerrada: true }]);
+    expect(data).toEqual([{ porcentaje: 16.67, estado: "En inicio", cerrada: true }]);
   });
 
   it("no se reabre ni cambia su porcentaje, ni con la clave secreta", async () => {
