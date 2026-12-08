@@ -212,7 +212,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `test(e2e): biblioteca, fichas y verificación de enlaces`
 
 ### JEA-09 · Requisitos, trazabilidad y presentación
-- [ ] Especificación el Dom 6 · resto Mar 8
+- [ ] Especificación el Dom 6 · resto Mar 8 · **Avance (Mar 8):** especificación (07), matriz de trazabilidad (09) con los 15 RF, 7 RNF y 5 restricciones enlazados a código y casos CP-01 a CP-28, mantenimiento (13), introducción y requisitos del informe, contenido de las diapositivas y guion de la demo en `docs/presentacion/`. **Falta:** la verificación del equipo y la validación del cliente (secciones 8 y 9 de `07-especificacion-requisitos.md`, POR VERIFICAR hasta que se hagan); actualizar la matriz cuando entren SAR-06 y DOM-09
 - Archivos: `docs/evidencias/{07-especificacion-requisitos,09-matriz-trazabilidad,13-mantenimiento}.md`, `docs/informe/{introduccion,requisitos}.md`, `docs/presentacion/`
 - Qué hacer:
   - Especificación de requisitos verificada por el equipo y **validada por el cliente**, con su resultado (IS.2).
