@@ -91,6 +91,7 @@ export default async function PaginaTableroOrganizacion({
               <Th className="text-right">S/R</Th>
               <Th className="text-right">Cumplimiento</Th>
               <Th>Estado</Th>
+              <Th>Reporte</Th>
             </tr>
           </thead>
           <tbody>
@@ -123,13 +124,31 @@ export default async function PaginaTableroOrganizacion({
                     <EstadoBadge estado={r.estado} />
                     {evaluacion && sinItemsAplicables(r) ? <Badge tono="neutral">{AVISO_SIN_APLICABLES}</Badge> : null}
                     {cumpleSinEvidencia > 0 ? (
-                      <Badge tono="advertencia">
-                        {cumpleSinEvidencia === 1
-                          ? "1 «Cumple» sin evidencia"
-                          : `${cumpleSinEvidencia} «Cumple» sin evidencia`}
-                      </Badge>
+                      <Badge tono="advertencia">{cumpleSinEvidencia} «Cumple» sin evidencia</Badge>
                     ) : null}
                   </div>
+                </Td>
+                <Td>
+                  {evaluacion ? (
+                    <span className="flex gap-3">
+                      <a
+                        href={`/reportes/${evaluacion.id}/pdf`}
+                        className="text-corporate underline hover:text-corporate-hover"
+                        aria-label={`Descargar el reporte PDF de ${norma.codigo}`}
+                      >
+                        PDF
+                      </a>
+                      <a
+                        href={`/reportes/${evaluacion.id}/xlsx`}
+                        className="text-corporate underline hover:text-corporate-hover"
+                        aria-label={`Descargar el reporte en hoja de cálculo de ${norma.codigo}`}
+                      >
+                        XLSX
+                      </a>
+                    </span>
+                  ) : (
+                    "—"
+                  )}
                 </Td>
               </tr>
             ))}

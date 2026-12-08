@@ -314,7 +314,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `feat(historial): comparación del avance en el tiempo`
 
 ### DAN-05 · Reportes (M6, RF-13)
-- [ ] Lun 7 · Depende de DAN-02
+- [x] Lun 7 · Depende de DAN-02 · **Hecho (Lun 7):** `/reportes/[evaluacionId]/pdf` y `/xlsx`, con enlaces en «Estado por norma» del tablero. Se comprobó con datos de muestra que el PDF muestra tildes, «ñ» y «« »», y que el XLSX no tiene fórmulas (todo el texto va como String). No hizo falta `repositories/reportes.ts`: se reutiliza `obtenerEvaluacion` (SAR). POR VERIFICAR: descarga real con sesión contra Supabase
 - Archivos: `src/app/reportes/`, `src/{services,repositories}/reportes.ts`
 - Qué hacer: PDF y XLSX por evaluación con organización, norma, **fecha, responsable**, porcentaje, estado, respuestas, evidencias y brechas. Leer la documentación de `write-excel-file` instalada (usar `write-excel-file/node`). Evitar fórmulas inyectadas en celdas.
 - Terminado cuando: ambos archivos abren, muestran tildes correctamente y exigen sesión.
