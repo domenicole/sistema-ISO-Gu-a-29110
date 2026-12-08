@@ -144,7 +144,7 @@ export async function buscarParaCopiar(id: string) {
   const { data, error } = await supabase
     .from("evaluaciones")
     .select(
-      "organizacion_id, norma_id, porcentaje, estado, cerrada, respuestas(item_id, valor, observacion, responsable, fecha, accion_mejora)",
+      "organizacion_id, norma_id, cerrada, respuestas(item_id, valor, observacion, responsable, fecha, accion_mejora)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -155,15 +155,16 @@ export async function buscarParaCopiar(id: string) {
 export type EvaluacionACopiar = NonNullable<Awaited<ReturnType<typeof buscarParaCopiar>>>;
 
 /**
- * Crea una evaluación con el resultado y las respuestas de `anterior`; el evaluador y la
- * fecha los pone la base. Si no se pueden copiar las respuestas, la borra. Devuelve su id.
+ * Crea una evaluación con las respuestas de `anterior`; el evaluador y la fecha los pone
+ * la base, y el porcentaje se recalcula después. Si no se pueden copiar las respuestas,
+ * la borra. Devuelve su id.
  */
 export async function copiar(anterior: EvaluacionACopiar): Promise<string> {
-  const { organizacion_id, norma_id, porcentaje, estado, respuestas } = anterior;
+  const { organizacion_id, norma_id, respuestas } = anterior;
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase
     .from("evaluaciones")
-    .insert({ organizacion_id, norma_id, porcentaje, estado })
+    .insert({ organizacion_id, norma_id })
     .select("id")
     .single();
   if (error) fallo("crear la evaluación", error);

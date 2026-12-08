@@ -393,8 +393,6 @@ describe("nuevaDesdeAnterior (RF-14)", () => {
   const anterior = {
     organizacion_id: "o1",
     norma_id: "n1",
-    porcentaje: 50,
-    estado: "En progreso",
     cerrada: true,
     respuestas: [
       { item_id: ITEM, valor: "P", observacion: "", responsable: "Ana", fecha: null, accion_mejora: "Completar" },
@@ -406,16 +404,19 @@ describe("nuevaDesdeAnterior (RF-14)", () => {
     vi.mocked(evaluaciones.copiar).mockResolvedValue(NUEVA);
   });
 
-  it("copia la evaluación cerrada y devuelve la nueva", async () => {
+  it("copia la evaluación cerrada, calcula su porcentaje con la lista vigente y devuelve la nueva", async () => {
     await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ evaluacionId: NUEVA });
     expect(evaluaciones.buscarAbierta).toHaveBeenCalledWith("o1", "n1");
     expect(evaluaciones.copiar).toHaveBeenCalledWith(anterior);
+    expect(evaluaciones.buscarParaCalcular).toHaveBeenCalledWith(NUEVA);
+    expect(evaluaciones.guardarResultado).toHaveBeenCalledWith(NUEVA, RESULTADO);
   });
 
   it("si ya hay una abierta de esa organización y norma, lleva a ella", async () => {
     vi.mocked(evaluaciones.buscarAbierta).mockResolvedValue(EVALUACION);
     await expect(nuevaDesdeAnterior(EVALUACION)).resolves.toEqual({ evaluacionId: EVALUACION });
     expect(evaluaciones.copiar).not.toHaveBeenCalled();
+    expect(evaluaciones.guardarResultado).not.toHaveBeenCalled();
   });
 
   it("no parte de una evaluación abierta", async () => {
