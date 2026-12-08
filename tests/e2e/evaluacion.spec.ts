@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { clienteServicio, hayLocal } from "../integration/apoyo";
 import { entrar, violaciones } from "./apoyo";
 
-// Flujo completo de evaluación (SAR-07: M4, RF-05 a RF-08, RF-14, RNF-01, RNF-02, RNF-04,
-// RNF-07): registrar la organización, evaluar desde la ficha, adjuntar evidencia, cerrar
-// y empezar la siguiente. Solo contra Supabase local: usa la norma DEMO-1 del seed con una
+// Flujo completo de evaluación (SAR-07: M4, RF-05 a RF-10, RF-14, RNF-01, RNF-02, RNF-04,
+// RNF-07): registrar la organización, evaluar desde la ficha con el porcentaje recalculado
+// en cada clic, adjuntar evidencia, cerrar y empezar la siguiente. Solo contra Supabase local: usa la norma DEMO-1 del seed con una
 // organización propia, que se borra al terminar.
 test.skip(!hayLocal, "Requiere Supabase local");
 // En serie: cada prueba sigue con la evaluación que dejó la anterior.
@@ -59,6 +59,8 @@ test("registra la organización y desde la ficha marca un ítem en 2 clics", asy
   await page.getByRole("button", { name: "Evaluar" }).click();
   await expect(page).toHaveURL(/\/evaluaciones\/[0-9a-f-]{36}$/);
   await marcar(page, "A.1.1", "Cumple");
+  // El porcentaje se recalcula al guardar: 1 C de 6 ítems = 16,67 % (RF-09).
+  await expect(page.getByText("Cumplimiento: 16,67 %")).toBeVisible();
 
   evaluacionId = page.url().split("/").at(-1)!;
   const { data } = await clienteServicio().from("evaluaciones").select("organizacion_id").eq("id", evaluacionId).single();
@@ -85,6 +87,9 @@ test("marca los cuatro valores y siguen marcados al recargar (RF-07, RNF-02)", a
     );
   }
   await expect(page.getByText("4 de 6 ítems respondidos")).toBeVisible();
+  // C, P, NC, NA y 2 sin responder: (1 + 0,5) / (6 − 1) = 30 %, «En inicio» (RF-09, RF-10).
+  await expect(page.getByText("Cumplimiento: 30 %")).toBeVisible();
+  await expect(page.getByText("En inicio", { exact: true })).toBeVisible();
 });
 
 test("una evidencia por enlace quita el aviso de «Cumple» sin evidencia (RF-08)", async ({ page }) => {
@@ -126,8 +131,16 @@ test("al cerrarla queda de solo lectura y aparece cerrada en el historial (RF-14
   await expect(page.getByRole("group", { name: /^Respuesta del ítem/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Cerrar evaluación" })).toHaveCount(0);
 
+  // Conserva el porcentaje y el estado calculados al cerrarla.
+  await expect(page.getByText("Cumplimiento: 30 %")).toBeVisible();
+
   await page.goto(`/organizaciones/${organizacionId}`);
-  await expect(page.getByRole("table", { name: "DEMO-1 · Norma de ejemplo" }).getByText("Cerrada")).toBeVisible();
+  const cerrada = page
+    .getByRole("table", { name: "DEMO-1 · Norma de ejemplo" })
+    .getByRole("row")
+    .filter({ hasText: "Cerrada" });
+  await expect(cerrada).toContainText("30 %");
+  await expect(cerrada).toContainText("En inicio");
 });
 
 test("la siguiente evaluación parte de las respuestas de la cerrada, sin sus evidencias", async ({ page }) => {
@@ -139,6 +152,7 @@ test("la siguiente evaluación parte de las respuestas de la cerrada, sin sus ev
   siguienteId = page.url().split("/").at(-1)!;
 
   await expect(page.getByText("4 de 6 ítems respondidos")).toBeVisible();
+  await expect(page.getByText("Cumplimiento: 30 %")).toBeVisible();
   await expect(
     opciones(page, "A.1.2").getByRole("button", { name: "Cumple parcialmente", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
