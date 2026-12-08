@@ -288,7 +288,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ## Danny · Cálculo, tablero, reportes y calidad
 
 ### DAN-01 · Motor de cálculo (RF-09, RF-10)
-- [ ] Sáb 5 (prioridad 1) · No depende de nada · Desbloquea SAR-03 y DAN-02
+- [x] Sáb 5 (prioridad 1) · No depende de nada · Desbloquea SAR-03 y DAN-02 · **Hecho (Lun 7):** 28 pruebas, cobertura 100 % de `cumplimiento.ts`. Además del contrato: `calcularPorProceso`, `sumarResultados` (organización) y `sinItemsAplicables`. Solo NA con ítems sin responder se toma como «En inicio» (decisión 2): POR VERIFICAR con el equipo
 - Archivos: `src/domain/cumplimiento.ts`, `tests/unit/cumplimiento.test.ts`
 - Qué hacer: implementar el contrato de la sección 5, más agregación por proceso y por organización. Escribir las pruebas primero.
 - Casos mínimos: sin respuestas, todo C, todo NC, todo NA, mezcla con NA, solo P, límites 39/40, 79/80, 99/100, 39,5 y 99,6, total cero.
