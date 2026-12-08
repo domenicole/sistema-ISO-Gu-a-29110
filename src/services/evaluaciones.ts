@@ -5,7 +5,7 @@
 import { cache } from "react";
 import { z } from "zod";
 import { PATRON_SLUG, type NormaConApartados } from "@/domain/contenido";
-import { calcularNorma } from "@/domain/cumplimiento";
+import { calcularNorma, type EstadoAplicacion } from "@/domain/cumplimiento";
 import { AVISO_CERRADA, VALORES, type ValorRespuesta } from "@/domain/evaluaciones";
 import * as evaluaciones from "@/repositories/evaluaciones";
 import { requireRol } from "@/services/auth";
@@ -17,7 +17,7 @@ export interface Evaluacion {
   id: string;
   fecha: string;
   porcentaje: number;
-  estado: string;
+  estado: EstadoAplicacion;
   cerrada: boolean;
   organizacion: { id: string; nombre: string };
   /** Norma con sus apartados e ítems ordenados: es la lista de verificación. */
@@ -122,7 +122,7 @@ export const obtenerEvaluacion = cache(async (id: string): Promise<Evaluacion | 
     id: fila.id,
     fecha: fila.fecha,
     porcentaje: fila.porcentaje,
-    estado: fila.estado,
+    estado: fila.estado as EstadoAplicacion,
     cerrada: fila.cerrada,
     organizacion: fila.organizaciones,
     norma,
