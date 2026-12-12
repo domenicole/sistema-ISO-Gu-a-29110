@@ -134,7 +134,7 @@ Los repositorios traducen los errores de Postgres a motivos de negocio. Por ejem
 
 ![Figura 2. Secuencia de «marcar un ítem»](figuras/flujo-respuesta.png)
 
-*Figura 2. Secuencia de «marcar un ítem de la lista de verificación», hasta que la respuesta queda guardada. Los pasos 6 y 7 del texto (disparador de evaluación cerrada y recálculo del porcentaje) se añadieron después y la figura aún no los dibuja. Fuente: `src/components/evaluaciones/acciones.ts`, `src/services/evaluaciones.ts` y `src/repositories/evaluaciones.ts`.*
+*Figura 2. Secuencia de «marcar un ítem de la lista de verificación». Fuente: `src/components/evaluaciones/acciones.ts`, `src/services/evaluaciones.ts` y `src/repositories/evaluaciones.ts`.*
 
 1. La persona pulsa C, P, NC o NA. El navegador envía la acción con su cookie de sesión.
 2. El proxy comprueba que haya una sesión válida. Si no la hay, redirige a `/login`.

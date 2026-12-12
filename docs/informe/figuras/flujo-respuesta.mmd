@@ -13,8 +13,11 @@ sequenceDiagram
   Note over S: requireRol y validación con Zod
   S->>R: responder
   R->>B: upsert en respuestas
-  Note over B: RLS (rol y cuenta activa)<br/>y disparador item_de_la_norma
-  B-->>R: Fila guardada o error<br/>42501 / 23514
+  Note over B: RLS (rol y cuenta activa)<br/>y disparadores:<br/>item_de_la_norma y<br/>evaluacion_abierta
+  B-->>R: Fila guardada o error<br/>42501 / 23514 / 55000
   R-->>S: null o el motivo
+  Note over S: Si se guardó, calcularNorma<br/>con la lista vigente
+  S->>R: guardarResultado
+  R->>B: update de porcentaje y estado<br/>en evaluaciones
   S-->>A: null o un mensaje
   A-->>U: refresh() repinta la página

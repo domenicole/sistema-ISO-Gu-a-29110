@@ -50,5 +50,5 @@ La verificación del diseño la hace la pareja de revisión (Doménica ↔ Jeanc
 
 - El contenido de las partes `29110-5-1-2` y `29110-5-1-4` (SAR-06) aún no está en `main`. Los documentos lo indican en `arquitectura.md`, sección 7.
 - La comparación del modelo de datos con el de la guía del docente está `POR VERIFICAR` (`modelo-datos.md`, sección 6).
-- La figura 2 (secuencia de «marcar un ítem») no dibuja el disparador de evaluación cerrada ni el recálculo del porcentaje que ahora siguen al guardado; esos pasos están solo en el texto (`arquitectura.md`, sección 5.5). `POR COMPLETAR`: añadirlos a `figuras/flujo-respuesta.mmd` y volver a generar el PNG. Las figuras 1, 3 y 4 no cambian con esas novedades.
+- La figura 2 (secuencia de «marcar un ítem») se actualizó el 11 de diciembre de 2026 con el disparador de evaluación cerrada y el recálculo del porcentaje (`arquitectura.md`, sección 5.5). Las figuras 1, 3 y 4 no cambian con esas novedades.
 - El estado de implementación se actualizó el 11 de diciembre de 2026 contra `main` (`f1f77d6`). Si `main` cambia antes de entregar, hay que volver a comprobarlo y revisar los nombres de archivos y funciones citados.
