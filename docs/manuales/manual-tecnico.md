@@ -165,7 +165,9 @@ La hace una sola persona del equipo (Doménica). Necesita cuentas en Supabase, V
    ```
 
    Sin `--remote`, la CLI actúa sobre la base **local**. No se usa `--include-seed`: los datos de desarrollo nunca van a la nube.
-4. Crear la primera cuenta de administrador. Cada cuenta nueva nace como consultor y solo un administrador puede subirle el rol. `POR VERIFICAR`: procedimiento exacto con el que se creó el administrador en la nube (crear el usuario en Authentication del panel de Supabase y cambiar su `rol` a `administrador` en la tabla `usuarios`). Quien lo hizo debe registrarlo aquí.
+4. Crear la primera cuenta de administrador. Cada cuenta nueva nace como consultor y solo un administrador puede subirle el rol, así que la primera se crea **fuera de la aplicación**: en el panel de Supabase, sección «Authentication», se añade el usuario con su correo y contraseña y se marca que quede confirmado. Después se cambia su `rol` a `administrador` en la tabla `usuarios` (por ejemplo, desde el editor de tablas del panel). Las cuentas siguientes se crean desde `/admin/usuarios`.
+
+   `POR VERIFICAR`: no hay registro de cómo se hizo en el proyecto real. El 11 de diciembre de 2026 se comprobó con una consulta de solo lectura que la cuenta administradora de la nube se creó el 5 de diciembre de 2026 sin pasar por `/admin/usuarios` (le falta el dato `nombre` que esa pantalla siempre envía), con el correo confirmado y sin invitación, y que su rol y el nombre de su perfil se cambiaron después a mano. Eso encaja con el procedimiento descrito, pero no distingue entre usar el panel o la API de Auth. Quien la creó debe confirmar el método exacto y los nombres de los botones del panel, que pueden variar.
 5. Cargar el contenido: poner en `.env.local` los datos **de la nube**, comprobar que la URL sea la del proyecto y ejecutar `npm run content:import`.
 
 **6.2 Aplicación (Vercel).**
