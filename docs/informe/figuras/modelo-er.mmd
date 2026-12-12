@@ -1,0 +1,59 @@
+erDiagram
+  auth_users ||--|| usuarios : "es el perfil de"
+  familias ||--o{ normas : "agrupa"
+  normas ||--o{ apartados : "se divide en"
+  apartados ||--o{ items : "contiene"
+  organizaciones ||--o{ evaluaciones : "se evalúa en"
+  normas ||--o{ evaluaciones : "es evaluada en"
+  usuarios |o--o{ organizaciones : "registra"
+  usuarios |o--o{ evaluaciones : "realiza"
+  evaluaciones ||--o{ respuestas : "reúne"
+  items ||--o{ respuestas : "se responde con"
+  respuestas ||--o{ evidencias : "se respalda con"
+
+  auth_users {
+    uuid id PK
+  }
+  usuarios {
+    uuid id PK, FK
+    text rol
+  }
+  familias {
+    uuid id PK
+    text codigo UK
+  }
+  normas {
+    uuid id PK
+    uuid familia_id FK
+    text slug UK
+  }
+  apartados {
+    uuid id PK
+    uuid norma_id FK
+  }
+  items {
+    uuid id PK
+    uuid apartado_id FK
+  }
+  organizaciones {
+    uuid id PK
+    uuid creado_por FK
+  }
+  evaluaciones {
+    uuid id PK
+    uuid organizacion_id FK
+    uuid norma_id FK
+    uuid evaluador_id FK
+    text estado
+  }
+  respuestas {
+    uuid id PK
+    uuid evaluacion_id FK
+    uuid item_id FK
+    text valor
+  }
+  evidencias {
+    uuid id PK
+    uuid respuesta_id FK
+    text tipo
+  }
