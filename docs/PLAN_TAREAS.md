@@ -119,7 +119,9 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - **POR VERIFICAR:** que una consulta diaria basta para que Supabase no pause el proyecto (observarlo más de 7 días). GitHub desactiva las tareas programadas tras 60 días sin actividad en el repositorio.
 - Comprobado: cada fusión a `main` se despliega (estado «Vercel» en GitHub) y las pruebas que no necesitan base pasan contra la URL.
 - **Hecho (Dom 6):** importadas a la nube las 8 normas que ya tienen JSON (1-1, 1-2, 2-1, 3-1, 3-2, 4-1, 5-1-1 y 5-1-3: 32 apartados y 79 ítems).
-- **Pendiente, contenido:** faltan los JSON de SAR-06 y DAN-06; al fusionarlos, repetir `npm run content:import` (es idempotente).
+- **Hecho (Vie 11):** migración `evaluaciones_cerradas` (SAR-05) aplicada en la nube; `npx supabase db push --remote --dry-run` responde «Remote database is up to date».
+- **Hecho (Vie 11):** importadas a la nube las 4 normas de DAN-06 (5-3, 5-4, 5-6-1 y 5-6-2). La nube tiene 12 normas y 108 ítems. Sus JSON tienen `enlaceVerificadoEl` en `null` hasta que Danny abra los enlaces a mano: al fusionar esa fecha hay que repetir la importación.
+- **Pendiente, contenido:** faltan los JSON de SAR-06 (5-1-2 y 5-1-4); al fusionarlos, repetir `npm run content:import` (es idempotente).
 - **Hecho (Dom 6):** cuenta de prueba del docente (rol consultor) creada desde `/admin/usuarios`; la clave no está en el repositorio.
 - Qué hacer:
   - **Paso manual:** importar el repo en Vercel con la cuenta dueña (`domenicole`) y cargar las 3 variables de `.env.example`.
@@ -148,6 +150,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Archivos: `docs/informe/{arquitectura,modelo-datos,justificacion}.md`, `docs/evidencias/{08-diseno-software,06-respaldo,14-configuracion}.md`, `docs/manuales/manual-tecnico.md`
 - Qué hacer: diseño arquitectónico y detallado (IS.3), diagrama E-R con cambios justificados, justificación tecnológica, manual de instalación paso a paso, respaldo del repositorio (GP.2: `git bundle` guardado fuera de GitHub, con fecha), etiqueta `v1.0` y versiones (IS.6).
 - Terminado cuando: Danny instala siguiendo solo el manual (DAN-08); PDF del manual en `docs/entregables/`.
+- **Avance (Vie 11):** borradores de los 7 documentos y de las 4 figuras (`docs/informe/figuras/`, PNG con su fuente), redactados con IA a partir del código y **sin revisar**. Ya están actualizados contra `main` (`f1f77d6`): estado de implementación con tablero, reportes, cálculo e historial, la migración `evaluaciones_cerradas` y la auditoría de configuración (CI, Vercel y migraciones comprobados). Faltan: revisión de Jeancarlo (registro en la evidencia 08), prueba de instalación de Danny (DAN-08, registro en el manual, sección 9), respaldo (`git bundle`) y etiqueta `v1.0` tras la última fusión (SAR-06) y el PDF del manual en `docs/entregables/`. POR VERIFICAR: el método exacto con que se creó el primer administrador en la nube (manual, sección 6.1). La base muestra que se creó el 5 de diciembre fuera de `/admin/usuarios`; falta que quien lo hizo confirme cómo.
 - Commits (2): `docs: diseño de software, modelo de datos y justificación` · `docs: manual técnico, respaldo y configuración`
 
 ---

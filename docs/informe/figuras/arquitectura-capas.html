@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Arquitectura en capas</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #1f2933; }
+  #figura { width: 1100px; padding: 24px; background: #fff; }
+  .persona { margin: 0 auto 8px; width: 420px; text-align: center; padding: 10px; border: 1.5px solid #52606d; border-radius: 6px; background: #f0f4f8; }
+  .flecha { text-align: center; font-size: 22px; line-height: 20px; color: #52606d; }
+  .servidor { border: 2px solid #334e68; border-radius: 8px; padding: 12px 14px 14px; background: #fbfcfd; }
+  .servidor > .titulo { font-weight: bold; text-align: center; margin-bottom: 10px; color: #102a43; }
+  .proxy { border: 1.5px dashed #52606d; border-radius: 6px; padding: 8px; text-align: center; background: #fff; }
+  .capa { display: flex; align-items: stretch; margin-top: 8px; border-radius: 6px; overflow: hidden; border: 1.5px solid #9fb3c8; }
+  .capa > .nombre { width: 150px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; text-align: center; padding: 8px; }
+  .capa > .cuerpo { flex: 1; display: flex; gap: 12px; padding: 10px; background: #fff; }
+  .modulo { flex: 1; border: 1.5px solid #bcccdc; border-radius: 6px; padding: 8px 10px; background: #f7f9fb; }
+  .modulo b { display: block; font-family: Consolas, "Courier New", monospace; font-size: 14px; margin-bottom: 3px; }
+  .modulo span { font-size: 13px; color: #334e68; }
+  .pres .nombre { background: #2c5282; } .neg .nombre { background: #2f855a; } .dat .nombre { background: #b7791f; }
+  .nota { font-size: 12px; color: #52606d; margin: 4px 2px 0; text-align: center; }
+  .supabase { border: 2px solid #1f6f50; border-radius: 8px; padding: 10px 14px 14px; background: #f3faf6; }
+  .supabase > .titulo { font-weight: bold; text-align: center; margin-bottom: 8px; color: #14513a; }
+  .supabase .cuerpo { display: flex; gap: 12px; }
+  .supabase .modulo { background: #fff; border-color: #9ad1b5; text-align: center; }
+  .regla { font-size: 12px; color: #9b2c2c; text-align: center; margin: 6px 0 0; }
+</style></head>
+<body><div id="figura">
+  <div class="persona"><b>Persona usuaria</b><br><span style="font-size:13px">administrador, evaluador o consultor (navegador)</span></div>
+  <div class="flecha">▼</div>
+  <div class="servidor">
+    <div class="titulo">Vercel · aplicación Next.js 16 (servidor)</div>
+    <div class="proxy"><b style="font-family:Consolas,monospace">src/proxy.ts</b> — exige sesión en todo el sitio, salvo /login</div>
+    <div class="flecha">▼</div>
+    <div class="capa pres"><div class="nombre">Presentación</div><div class="cuerpo">
+      <div class="modulo"><b>src/app</b><span>Páginas y route handlers. Llaman a un servicio y pintan el resultado.</span></div>
+      <div class="modulo"><b>src/components</b><span>Componentes de interfaz y Server Actions (<i>acciones.ts</i>).</span></div>
+    </div></div>
+    <div class="flecha">▼ <span style="font-size:12px;vertical-align:middle">la presentación solo llama a servicios</span></div>
+    <div class="capa neg"><div class="nombre">Negocio</div><div class="cuerpo">
+      <div class="modulo"><b>src/services</b><span>Casos de uso. Comprueban el rol con <i>requireRol</i> y validan con Zod.</span></div>
+      <div class="modulo"><b>src/domain</b><span>Reglas puras y esquemas: sin framework ni base de datos.</span></div>
+    </div></div>
+    <div class="flecha">▼</div>
+    <div class="capa dat"><div class="nombre">Datos</div><div class="cuerpo">
+      <div class="modulo"><b>src/repositories</b><span>Consultas a Supabase y traducción de sus errores.</span></div>
+      <div class="modulo"><b>src/lib/supabase</b><span>Clientes: de sesión (con RLS), del proxy y de administración (clave secreta).</span></div>
+    </div></div>
+  </div>
+  <div class="flecha">▼</div>
+  <div class="supabase"><div class="titulo">Supabase</div><div class="cuerpo">
+    <div class="modulo"><b>Auth</b><span>Cuentas y contraseñas cifradas</span></div>
+    <div class="modulo"><b>PostgreSQL</b><span>Tablas, RLS y disparadores</span></div>
+    <div class="modulo"><b>Storage</b><span>Bucket privado «evidencias»</span></div>
+  </div></div>
+  <p class="regla">ESLint impide saltarse capas o importar en sentido contrario (por ejemplo, que la presentación importe un repositorio).</p>
+</div></body></html>
