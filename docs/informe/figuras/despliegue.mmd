@@ -1,0 +1,17 @@
+flowchart LR
+  EQ["Integrante<br/>rama y PR"]
+  GH["GitHub<br/>repositorio público"]
+  CI["GitHub Actions: CI<br/>lint, tipos, pruebas,<br/>build y E2E"]
+  KA["GitHub Actions:<br/>keep-alive diario"]
+  VE["Vercel (Hobby)<br/>build y despliegue<br/>al fusionar en main"]
+  SB["Supabase en la nube<br/>PostgreSQL, Auth, Storage"]
+  US["Personas usuarias<br/>y docente"]
+  DM["Responsable de la base:<br/>migraciones e importación"]
+
+  EQ -->|push| GH
+  GH -->|PR y main| CI
+  GH -->|fusión a main| VE
+  US -->|HTTPS| VE
+  VE -->|sesión de la persona| SB
+  KA -->|latido| SB
+  DM -->|CLI y content:import| SB

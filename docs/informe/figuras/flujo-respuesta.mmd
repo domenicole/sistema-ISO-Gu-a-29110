@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor U as Evaluador
+  participant X as Proxy
+  participant A as Server<br/>Action
+  participant S as Servicio
+  participant R as Repositorio
+  participant B as PostgreSQL
+
+  U->>X: Pulsa C, P, NC o NA
+  Note over X: ¿Hay sesión? Si no, va a /login
+  X->>A: accionResponder
+  A->>S: responderItem
+  Note over S: requireRol y validación con Zod
+  S->>R: responder
+  R->>B: upsert en respuestas
+  Note over B: RLS (rol y cuenta activa)<br/>y disparadores:<br/>item_de_la_norma y<br/>evaluacion_abierta
+  B-->>R: Fila guardada o error<br/>42501 / 23514 / 55000
+  R-->>S: null o el motivo
+  Note over S: Si se guardó, calcularNorma<br/>con la lista vigente
+  S->>R: guardarResultado
+  R->>B: update de porcentaje y estado<br/>en evaluaciones
+  S-->>A: null o un mensaje
+  A-->>U: refresh() repinta la página
