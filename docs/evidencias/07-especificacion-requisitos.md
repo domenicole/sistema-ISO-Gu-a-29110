@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Producto de trabajo | Especificación de requisitos (ISO/IEC 29110, Perfil Básico, actividad IS.2) |
-| Versión | 0.1 (para verificación del equipo y validación del cliente) |
-| Fecha | 8 de diciembre de 2026 |
+| Versión | 0.2 (para verificación del equipo y validación del cliente) |
+| Fecha | 13 de diciembre de 2026 |
 | Elaboró | Jeancarlo (AN, análisis) |
 | Base | Guía del docente (Moodle; no se sube al repositorio) y su resumen en [`docs/CONTEXTO.md`](../CONTEXTO.md), secciones 4 a 9 |
 
@@ -119,7 +119,7 @@ Las decisiones 2, 3 y 4 están **POR VERIFICAR** con el docente (sección 14 de 
 
 ## 7. Supuestos y dependencias
 
-- El contenido de las fichas se redacta a partir de fuentes públicas: catálogo de ISO e IEC, vistas previas oficiales e ISO Publicly Available Standards. Lo que no se pudo comprobar se marca `POR VERIFICAR`.
+- El contenido de las fichas se redacta a partir de fuentes públicas: catálogo de ISO e IEC, vistas previas oficiales e ISO Publicly Available Standards (cerrado en diciembre de 2026; ver SC-03 en las [solicitudes de cambio](05-solicitudes-cambio.md)). Lo que no se pudo comprobar se marca `POR VERIFICAR`.
 - El sistema depende de Supabase (base de datos, autenticación y archivos) y de Vercel. En el plan gratuito, Supabase pausa un proyecto tras 7 días con poca actividad; por eso hay una consulta diaria programada.
 - Un cambio en `content/` no llega a producción hasta que se importa en la base de la nube.
 
@@ -143,10 +143,13 @@ El cliente (CL) confirma que los requisitos responden a lo que necesita.
 |---|---|---|---|
 | | | | |
 
-**POR VERIFICAR:** quién actúa como cliente se está acordando con el docente (sección 14 de `CONTEXTO.md`). La validación se registra con los datos reales de esa reunión; los cambios que pida el cliente se tramitan como solicitudes de cambio (`05-solicitudes-cambio.md`).
+El cliente es Danny Ayuquina (acuerdo A6 del [acta de inicio](03-actas/2026-12-05-inicio.md)).
+
+**POR VERIFICAR:** la validación aún no se ha hecho. Se registra con la fecha y el resultado reales de la reunión con el cliente; los cambios que pida se tramitan como [solicitudes de cambio](05-solicitudes-cambio.md).
 
 ## 10. Historial de versiones
 
 | Versión | Fecha | Autor | Cambio |
 |---|---|---|---|
 | 0.1 | 2026-12-08 | Jeancarlo | Primera versión, a partir de la guía del docente y de `CONTEXTO.md` |
+| 0.2 | 2026-12-13 | Jeancarlo | Cliente definido en el acta de inicio (A6); la validación sigue pendiente |

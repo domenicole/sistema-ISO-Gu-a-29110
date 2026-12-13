@@ -3,12 +3,12 @@
 | Campo | Valor |
 |---|---|
 | Producto de trabajo | Documento de mantenimiento (ISO/IEC 29110, Perfil Básico, actividad IS.6) |
-| Versión | 1.0 |
-| Fecha | 8 de diciembre de 2026 |
+| Versión | 1.1 |
+| Fecha | 13 de diciembre de 2026 |
 | Elaboró | Jeancarlo (AN, análisis) |
 | Base | Código de `main` al 8 de diciembre de 2026, [`README.md`](../../README.md) y [`CONTEXTO.md`](../CONTEXTO.md) |
 
-Este documento es para quien mantenga el sistema después de la entrega: cómo está organizado, cómo hacer los cambios más frecuentes sin romper nada y qué revisar si algo falla. La instalación paso a paso está en el manual técnico (`docs/manuales/manual-tecnico.md`, tarea DOM-09) y el uso del sistema, en el manual de usuario (SAR-08).
+Este documento es para quien mantenga el sistema después de la entrega: cómo está organizado, cómo hacer los cambios más frecuentes sin romper nada y qué revisar si algo falla. La instalación paso a paso está en el [manual técnico](../manuales/manual-tecnico.md) y el uso del sistema, en el [manual de usuario](../manuales/manual-usuario.md).
 
 ## 1. Organización del código
 
@@ -91,8 +91,8 @@ Las cuentas se crean y desactivan desde «Usuarios» (`/admin/usuarios`); no hay
 |---|---|
 | Pausa de Supabase | El plan gratuito pausa el proyecto tras 7 días con poca actividad. `keep-alive.yml` consulta la base a diario (08:23, hora de Ecuador) con los secretos `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Si el flujo falla, revisar los secretos o reactivar el proyecto en el panel de Supabase. GitHub desactiva los flujos programados tras 60 días sin actividad en el repositorio: reactivarlo desde la pestaña Actions |
 | Secretos | `.env.local` nunca se sube (el repositorio es público). `SUPABASE_SECRET_KEY` solo se usa en el servidor y en scripts, nunca con el prefijo `NEXT_PUBLIC_` |
-| Respaldo | El respaldo del repositorio (`git bundle` guardado fuera de GitHub) se documenta en `06-respaldo.md` (DOM-09) |
-| Versiones | La versión entregada se marca con la etiqueta `v1.0`; se propone numerar las siguientes como `v1.1`, `v1.2`… y registrarlas en `14-configuracion.md` (DOM-09) |
+| Respaldo | El respaldo del repositorio (`git bundle` guardado fuera de GitHub) se documenta en [`06-respaldo.md`](06-respaldo.md) |
+| Versiones | La versión entregada se marca con la etiqueta `v1.0`, con el procedimiento de la sección 4 de [`14-configuracion.md`](14-configuracion.md). Cada versión posterior (`v1.1`, `v1.2`…) se registra como línea base en la sección 5 de ese documento |
 
 ## 5. Diagnóstico de problemas comunes
 
@@ -112,3 +112,4 @@ Están en la sección 5 de la [matriz de trazabilidad](09-matriz-trazabilidad.md
 | Versión | Fecha | Autor | Cambio |
 |---|---|---|---|
 | 1.0 | 2026-12-08 | Jeancarlo | Primera versión, con el código de `main` al 8 de diciembre |
+| 1.1 | 2026-12-13 | Jeancarlo | Enlaces al manual técnico, al manual de usuario, al respaldo y a la configuración, ya publicados |
