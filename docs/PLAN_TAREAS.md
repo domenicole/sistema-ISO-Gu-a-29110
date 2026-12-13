@@ -229,7 +229,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 ## Saray · Evaluaciones y gestión del proyecto
 
 ### SAR-01 · Documentos de inicio (GP.1, IS.1)
-- [ ] Sáb 5 · No depende de código · **Pendiente (Lun 7):** el acta necesita los datos reales de la reunión (asistentes, fecha y acuerdos)
+- [x] Sáb 5 · No depende de código · **Hecho (Sáb 12):** acta de inicio con los datos reales de la reunión del 5 de diciembre (19:00, virtual); Danny es el cliente (CL)
 - Archivos: `docs/evidencias/{01-enunciado-trabajo,02-plan-proyecto}.md`, `docs/evidencias/03-actas/2026-12-05-inicio.md`
 - Qué hacer: enunciado del trabajo con instrucciones de entrega; plan con tareas (tomar este documento), estimaciones, calendario, recursos, riesgos (plazo corto, 4 integrantes, pausa de Supabase, contenido sin verificar) y control de versiones; acta de arranque donde el equipo revisa el plan.
 - Terminado cuando: las 4 personas lo revisaron y el acta refleja la reunión real.
@@ -266,7 +266,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(historial): cierre de evaluaciones` · `feat(historial): nueva evaluación desde la anterior`
 
 ### SAR-06 · Contenido: 5-1-2 completa y 5-1-4
-- [ ] 5-1-2 Dom 6 (la necesitan las pruebas) · 5-1-4 Lun 7 · **Pendiente:** hace falta el documento de ISO Publicly Available Standards para cotejar las tareas
+- [x] 5-1-2 Dom 6 (la necesitan las pruebas) · 5-1-4 Lun 7 · **Hecho (Sáb 12):** el sitio ISO Publicly Available Standards cerró y la 5-1-2 de 2011 está retirada (SC-03). La 5-1-2 se redactó con la edición 2025: 72 ítems, uno por tarea (PM.01.01 a SI.06.06 → GP.1.1 a IS.6.6), cotejados con el documento. La 5-1-4 es de pago: 10 ítems por proceso, tomados de la vista previa oficial, con las tareas POR VERIFICAR. Pasan `npm run test` y `npm run content:links` (0 fallos). Enlaces de iso.org verificados a mano el 12 de diciembre
 - Archivos: `content/iso-29110/29110-{5-1-2,5-1-4}.json`
 - **Al fusionar:** un JSON en `main` no actualiza producción. Avisa a Doménica para que ejecute `npm run content:import` contra la nube (es la única con las claves). Antes de pedir la revisión pasa `npm run test` y `npm run content:links`; ISO rechaza a los robots, así que abre a mano el enlace oficial y anota la fecha en `enlaceVerificadoEl`.
 - Qué hacer: la 5-1-2 incluye **todas las tareas** de GP e IS, partiendo de la tabla obligatoria del contexto. Obtener el documento desde ISO Publicly Available Standards, redactar con palabras propias y no subir el PDF. Si Claude Code no tiene el documento delante, no debe listar tareas de memoria.
@@ -280,7 +280,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `test(e2e): flujo de evaluación`
 
 ### SAR-08 · Seguimiento, manual de usuario y ensamblaje
-- [ ] Actas y reportes cada día · cierre Mar 8
+- [x] Actas y reportes cada día · cierre Mar 8 · **Hecho (Sáb 12):** reportes de avance (sin sincronizaciones diarias: desviación registrada) y solicitudes SC-01 a SC-04; manual de usuario con 20 capturas de la app local; `informe-tecnico.pdf` y `manual-usuario.pdf` en `docs/entregables/`
 - Archivos: `docs/evidencias/{04-reportes-avance,05-solicitudes-cambio,12-guia-usuario}.md`, `docs/manuales/manual-usuario.md`, `docs/informe/`, `docs/entregables/`
 - Qué hacer: reportes de avance con comparación plan vs. real y acciones correctivas (GP.2, GP.3); solicitudes de cambio con estado propuesta → evaluada → aceptada; manual de usuario con capturas (también sirve como guía de usuario, IS.6); unir el informe en APA 7 con una **declaración breve de uso de IA**; armar la carpeta de evidencias en PDF.
 - Terminado cuando: entregables 3, 4 y manual de usuario están en `docs/entregables/`.

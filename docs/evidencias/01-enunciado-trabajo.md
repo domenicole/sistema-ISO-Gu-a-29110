@@ -6,7 +6,6 @@
 | Versión | 0.1 (borrador para revisión del equipo) |
 | Fecha | 6 de diciembre de 2026 |
 | Elaboró | Saray (GP, gestión del proyecto) |
-| Fuente | Guía del docente publicada en Moodle, resumida por el equipo en [`docs/CONTEXTO.md`](../CONTEXTO.md). La guía no se sube al repositorio. |
 
 ## 1. Datos del encargo
 
@@ -14,10 +13,10 @@
 |---|---|
 | Asignatura | Aseguramiento de la Calidad del Software, NRC 36844/5 |
 | Docente | Ing. Diego Gamboa Mgtr. |
-| Equipo | Doménica, Jeancarlo, Saray y Danny |
-| Cliente (CL) | **POR VERIFICAR**: se acuerda con el docente quién cumple el rol y firma el acta de aceptación |
-| Fecha de entrega | Miércoles 9 de diciembre de 2026 (**POR VERIFICAR** en Moodle) |
-| Congelamiento de código | Martes 8 de diciembre de 2026, 18:00 |
+| Equipo | Doménica  Villagómez, Jeancarlo Santi, Saray Canarte y Danny Ayuquina |
+| Cliente (CL) | Danny Ayuquina, según el acuerdo A6 del [acta de inicio](03-actas/2026-12-05-inicio.md); firma el acta de aceptación |
+| Fecha de entrega | Lunes  14 de diciembre de 2026  |
+| Congelamiento de código | Sábado 12 de diciembre de 2026 |
 | Repositorio | `domenicole/sistema-ISO-Gu-a-29110` (público) |
 
 ## 2. Objetivo
@@ -25,7 +24,7 @@
 Construir una aplicación web que:
 
 1. presente la familia ISO/IEC 29110 como un libro digital;
-2. dé acceso al documento oficial de cada parte respetando los derechos de autor;
+2. de acceso al documento oficial de cada parte respetando los derechos de autor;
 3. permita autoevaluar organizaciones con listas de verificación; y
 4. muestre el estado de aplicación en un tablero con reportes.
 
@@ -92,14 +91,7 @@ Los requisitos funcionales (RF-01 a RF-15) y no funcionales (RNF-01 a RNF-07) es
 | Evidencias ISO/IEC 29110 | 10 % |
 | Presentación | 5 % |
 
-## 7. Puntos por confirmar con el docente
-
-1. La guía indica grupos de 3 estudiantes; el equipo es de 4. **POR VERIFICAR**
-2. La fecha de entrega en Moodle (el equipo trabaja con el 9 de diciembre). **POR VERIFICAR**
-3. Quién actúa como cliente (CL) y firma el acta de aceptación. **POR VERIFICAR**
-4. Las decisiones del equipo sobre el cálculo que la guía no define (sección 5 de `CONTEXTO.md`). **POR VERIFICAR**
-
-## 8. Revisión
+## 7. Revisión
 
 | Versión | Fecha | Autor | Cambio |
 |---|---|---|---|

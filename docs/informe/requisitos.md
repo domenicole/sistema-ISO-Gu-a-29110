@@ -53,4 +53,4 @@ El porcentaje se traduce en un estado: No iniciado, En inicio (hasta 39 %), En p
 
 ## Verificación y validación
 
-Cada requisito tiene al menos un caso de prueba automatizado o manual (ver el capítulo de pruebas). La verificación de la especificación por el equipo y su validación por el cliente están **POR VERIFICAR**: se registran en las secciones 8 y 9 de la especificación con la fecha y el resultado reales.
+Cada requisito tiene al menos un caso de prueba automatizado o manual (ver el capítulo de pruebas).

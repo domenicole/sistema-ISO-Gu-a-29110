@@ -1,0 +1,163 @@
+{
+  "codigo": "ISO/IEC TR 29110-5-1-4",
+  "slug": "29110-5-1-4",
+  "titulo": "Guía de gestión e ingeniería del Perfil Avanzado",
+  "edicion": "2018",
+  "tipo": "Guías",
+  "proposito": "Guiar a las VSE que quieren sostenerse y crecer como negocio independiente y competitivo de desarrollo de software, con procesos de gestión del negocio, de proyectos e implementación, y procesos condicionales de adquisiciones y de transición y retiro del software.",
+  "introduccion": "La parte 5-1-4 es la guía del Perfil Avanzado, el cuarto y último perfil del grupo genérico de software (Entrada, Básico, Intermedio y Avanzado). Se dirige a VSE de hasta 25 personas que desarrollan software no crítico y que quieren sostenerse y crecer como negocio independiente y competitivo. Parte del Perfil Intermedio y lo amplía. Los requisitos que se aplican a sus tareas y productos de trabajo están en la parte 29110-4-1, y su única referencia normativa es la parte 29110-2-1.\n\nSu índice organiza la guía en cinco procesos. Gestión del Negocio, Gestión del Proyecto e Implementación de Software se aplican siempre. Gestión de Adquisiciones y Transición y Retiro del Software son condicionales. Gestión del Negocio guarda sus productos en un repositorio de la organización, y los demás procesos usan el repositorio del proyecto. La guía también describe los roles, los productos de trabajo y los requisitos de las herramientas, e incluye anexos con paquetes de despliegue y con la correspondencia de sus objetivos con ISO/IEC/IEEE 12207 e ISO 9001:2015.\n\nLa edición publicada es el informe técnico ISO/IEC TR 29110-5-1-4:2018 (primera edición, abril de 2018), de pago. El equipo no tuvo acceso al documento completo. Los ítems de esta lista se derivan solo de los beneficios que declara el alcance y de los procesos del índice, publicados en la vista previa oficial. Las actividades y tareas de cada proceso están POR VERIFICAR con el documento completo.",
+  "audiencia": "VSE de hasta 25 personas que desarrollan software no crítico y quieren sostenerse y crecer como negocio independiente de desarrollo de software, y sus clientes.",
+  "perfiles": [
+    "Avanzado"
+  ],
+  "contenidoPrincipal": [
+    "Proceso de Gestión del Negocio: propósito, objetivos, productos de trabajo, roles, actividades e incorporación al repositorio de la organización (cap. 6)",
+    "Proceso de Gestión del Proyecto (cap. 7)",
+    "Proceso de Implementación de Software (cap. 8)",
+    "Proceso condicional de Gestión de Adquisiciones (cap. 9)",
+    "Proceso condicional de Transición y Retiro del Software (cap. 10)",
+    "Roles, descripción de productos de trabajo y requisitos de las herramientas de software (cap. 11 a 13)",
+    "Anexo A: paquetes de despliegue; anexo B: correspondencia de objetivos con ISO/IEC/IEEE 12207 e ISO 9001:2015"
+  ],
+  "normasVinculadas": [
+    "29110-2-1",
+    "29110-4-1",
+    "29110-5-1-3",
+    "29110-5-3"
+  ],
+  "fuentes": [
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). Software and systems engineering — Lifecycle profiles for very small entities (VSEs) — Part 5-1-4: Software engineering: Management and engineering guidelines: Generic profile group: Advanced profile (ISO/IEC TR 29110-5-1-4:2018). ISO.",
+      "url": "https://www.iso.org/standard/72898.html"
+    },
+    {
+      "cita": "International Electrotechnical Commission. (2018). ISO/IEC TR 29110-5-1-4:2018 [Ficha de catálogo: edición 1.0]. IEC Webstore.",
+      "url": "https://webstore.iec.ch/publication/63071"
+    },
+    {
+      "cita": "International Organization for Standardization & International Electrotechnical Commission. (2018). ISO/IEC TR 29110-5-1-4:2018 [Vista previa oficial: índice, prólogo, introducción y alcance]. VDE Verlag.",
+      "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiectr29110-5-1-4%7Bed1.0%7Den.pdf"
+    }
+  ],
+  "enlaceOficial": "https://www.iso.org/standard/72898.html",
+  "tipoAcceso": "pago",
+  "enlaceVerificadoEl": "2026-12-12",
+  "orden": 10,
+  "apartados": [
+    {
+      "codigo": "GN",
+      "nombre": "Gestión del Negocio",
+      "proceso": "Gestión del Negocio",
+      "actividad": "Beneficios del perfil",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GN-1",
+          "enunciado": "La VSE gestiona y supervisa más de un proyecto a la vez, con más de un equipo de trabajo.",
+          "productoEsperado": "Seguimiento de los proyectos en curso",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 1
+        },
+        {
+          "codigo": "GN-2",
+          "enunciado": "Los proyectos nuevos reutilizan componentes existentes, como código y documentos.",
+          "productoEsperado": "Componentes reutilizados registrados en el repositorio de la organización",
+          "rolResponsable": "Dirección de la VSE, LT",
+          "orden": 2
+        },
+        {
+          "codigo": "GN-3",
+          "enunciado": "Los proyectos se miden y se evalúan de forma continua.",
+          "productoEsperado": "Medidas y evaluaciones de los proyectos",
+          "rolResponsable": "Dirección de la VSE, GP",
+          "orden": 3
+        },
+        {
+          "codigo": "GN-4",
+          "enunciado": "Los procesos de la VSE se evalúan y se mejoran de forma continua.",
+          "productoEsperado": "Evaluaciones y mejoras de los procesos",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 4
+        },
+        {
+          "codigo": "GN-5",
+          "enunciado": "La VSE gestiona su sostenibilidad y su crecimiento como negocio de desarrollo de software.",
+          "productoEsperado": "Decisiones de negocio registradas",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 5
+        },
+        {
+          "codigo": "GN-6",
+          "enunciado": "Los productos de la gestión del negocio se guardan en un repositorio de la organización.",
+          "productoEsperado": "Repositorio de la organización",
+          "rolResponsable": "Dirección de la VSE",
+          "orden": 6
+        }
+      ]
+    },
+    {
+      "codigo": "GP",
+      "nombre": "Gestión del Proyecto",
+      "proceso": "Gestión del Proyecto",
+      "actividad": "Proceso del índice",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "GP-1",
+          "enunciado": "Cada proyecto aplica un proceso definido de gestión del proyecto y guarda sus productos en el repositorio del proyecto.",
+          "productoEsperado": "Repositorio del proyecto",
+          "rolResponsable": "GP",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "IS",
+      "nombre": "Implementación de Software",
+      "proceso": "Implementación de Software",
+      "actividad": "Proceso del índice",
+      "orden": 3,
+      "items": [
+        {
+          "codigo": "IS-1",
+          "enunciado": "Cada proyecto aplica un proceso definido de implementación de software y guarda sus productos en el repositorio del proyecto.",
+          "productoEsperado": "Repositorio del proyecto",
+          "rolResponsable": "LT, ET",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "GA",
+      "nombre": "Gestión de Adquisiciones",
+      "proceso": "Gestión de Adquisiciones",
+      "actividad": "Proceso condicional",
+      "orden": 4,
+      "items": [
+        {
+          "codigo": "GA-1",
+          "enunciado": "(Condicional) Cuando un proyecto necesita obtener un producto o servicio de un proveedor, la adquisición sigue un proceso definido.",
+          "productoEsperado": "Registro de la adquisición",
+          "rolResponsable": "GP",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "codigo": "TR",
+      "nombre": "Transición y Retiro del Software",
+      "proceso": "Transición y Retiro del Software",
+      "actividad": "Proceso condicional",
+      "orden": 5,
+      "items": [
+        {
+          "codigo": "TR-1",
+          "enunciado": "(Condicional) La VSE apoya al cliente en el retiro del software anterior y en la instalación del nuevo.",
+          "productoEsperado": "Registro de la transición o del retiro",
+          "rolResponsable": "GP, LT, CL",
+          "orden": 1
+        }
+      ]
+    }
+  ]
+}
