@@ -19,7 +19,7 @@ Este documento es la línea base del proyecto. El avance real se compara con él
 | Saray | GP (gestión del proyecto) | Organizaciones, listas de verificación, evidencias, historial |
 | Danny | PR y pruebas | Cálculo, tablero, brechas, reportes, calidad |
 
-Todo el equipo cumple además el rol PR (programación). El rol CL (cliente) está **POR VERIFICAR** con el docente.
+Todo el equipo cumple además el rol PR (programación). El rol CL (cliente) lo cumple Danny, según el acta de inicio.
 
 Parejas de revisión de pull requests: Doménica con Jeancarlo, y Saray con Danny.
 
@@ -27,7 +27,7 @@ Parejas de revisión de pull requests: Doménica con Jeancarlo, y Saray con Dann
 
 Cada tarea tiene un identificador con las iniciales de su responsable. El detalle de cada una (archivos, qué hacer, cuándo está terminada) está en `PLAN_TAREAS.md`.
 
-La estimación de cada tarea es el día planificado y su tamaño en commits previstos. Los commits son una referencia de equilibrio entre integrantes, no una cuota. No se estimaron horas por tarea (**POR VERIFICAR**: si el docente exige esfuerzo en horas, el equipo lo agrega en la reunión de revisión del plan).
+La estimación de cada tarea es el día planificado y su tamaño en commits previstos. Los commits son una referencia de equilibrio entre integrantes, no una cuota. No se estimaron horas por tarea.
 
 ### Doménica
 
@@ -173,4 +173,4 @@ La probabilidad y el impacto son la valoración inicial de la GP y se confirman 
 |---|---|---|---|
 | 0.1 | 2026-12-06 | Saray | Primera versión, a partir de `PLAN_TAREAS.md` y `CONTEXTO.md` |
 
-Pendiente: el equipo revisa el plan al iniciar la implementación (IS.1) y lo registra en el acta de inicio (`03-actas/2026-12-05-inicio.md`), con los asistentes, la fecha y los acuerdos reales.
+El equipo revisó el plan al iniciar la implementación (IS.1) en la reunión del 5 de diciembre de 2026, sin cambios. Ver el [acta de inicio](03-actas/2026-12-05-inicio.md).
