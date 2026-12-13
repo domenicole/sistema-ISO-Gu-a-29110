@@ -5,7 +5,7 @@
   "edicion": "2025",
   "tipo": "Guías",
   "proposito": "Mostrar a las VSE cómo aplicar los procesos de Gestión del Proyecto e Implementación de Software del Perfil Básico mediante eventos ágiles, desde la visión del proyecto hasta la retrospectiva de cada sprint.",
-  "introduccion": "La parte 5-4 es la guía de desarrollo ágil de software de la familia ISO/IEC 29110. Parte de una observación sencilla: las VSE que empiezan con proyectos ágiles agradecen procedimientos detallados que les digan qué hacer en cada momento. Por eso toma los dos procesos del Perfil Básico, Gestión del Proyecto e Implementación de Software, y explica qué eventos ágiles sirven para llevarlos a cabo, junto con los roles, los productos de trabajo y plantillas de apoyo.\n\nLa guía describe siete eventos: la reunión de visión del proyecto, la reunión de estimación, la planificación del sprint, el sprint, el scrum diario, la revisión del sprint y la retrospectiva. Para cada evento indica a qué resultados de los procesos contribuye; por ejemplo, la planificación del sprint aporta tanto a la gestión del proyecto como a la implementación, mientras que la retrospectiva aporta a la gestión. En sus anexos incluye plantillas, una descripción de métodos ágiles populares y orientaciones para reforzar un entorno ágil en la organización.\n\nA diferencia de la mayoría de las guías 5-x, que son informes técnicos, esta parte se publicó como Norma Internacional: ISO/IEC 29110-5-4:2025 (primera edición, septiembre de 2025), de pago en el catálogo de ISO. Los ítems de esta lista se derivan de los siete eventos ágiles y de los resultados a los que cada uno contribuye según el índice de la vista previa oficial; los roles se dejan vacíos porque la vista previa no muestra su descripción.",
+  "introduccion": "La parte 5-4 es la guía de desarrollo ágil de software de la familia ISO/IEC 29110. Parte de una observación sencilla: las VSE que empiezan con proyectos ágiles agradecen procedimientos detallados que les digan qué hacer en cada momento. Por eso toma los dos procesos del Perfil Básico, Gestión del Proyecto e Implementación de Software, y explica qué eventos ágiles sirven para llevarlos a cabo, junto con los roles, los productos de trabajo y plantillas de apoyo.\n\nLa guía describe siete eventos: la reunión de visión del proyecto, la reunión de estimación, la planificación del sprint, el sprint, el scrum diario, la revisión del sprint y la retrospectiva. Para cada evento indica a qué resultados de los procesos contribuye; por ejemplo, la planificación del sprint aporta tanto a la gestión del proyecto como a la implementación, mientras que la retrospectiva aporta a la gestión. En sus anexos incluye plantillas, una descripción de métodos ágiles populares y orientaciones para reforzar un entorno ágil en la organización.\n\nA diferencia de la mayoría de las guías 5-x, que son informes técnicos, esta parte se publicó como Norma Internacional: ISO/IEC 29110-5-4:2025 (primera edición, septiembre de 2025), de libre acceso: la ficha del catálogo de ISO la ofrece a CHF 0. Los ítems de esta lista se derivan de los siete eventos ágiles y de los resultados a los que cada uno contribuye según el índice de la vista previa oficial; los roles se dejan vacíos porque la vista previa no muestra su descripción.",
   "audiencia": "VSE que desarrollan software con métodos ágiles, o empiezan a hacerlo, y quieren alinear su práctica con el Perfil Básico de la familia 29110.",
   "perfiles": [
     "Básico"
@@ -37,8 +37,8 @@
     }
   ],
   "enlaceOficial": "https://www.iso.org/standard/82668.html",
-  "tipoAcceso": "pago",
-  "enlaceVerificadoEl": null,
+  "tipoAcceso": "gratuito",
+  "enlaceVerificadoEl": "2026-12-13",
   "orden": 12,
   "apartados": [
     {
