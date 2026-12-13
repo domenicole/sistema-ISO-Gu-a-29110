@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Producto de trabajo | Especificación de requisitos (ISO/IEC 29110, Perfil Básico, actividad IS.2) |
-| Versión | 0.2 (para verificación del equipo y validación del cliente) |
+| Versión | 0.3 (para verificación del equipo y validación del cliente) |
 | Fecha | 13 de diciembre de 2026 |
 | Elaboró | Jeancarlo (AN, análisis) |
 | Base | Guía del docente (Moodle; no se sube al repositorio) y su resumen en [`docs/CONTEXTO.md`](../CONTEXTO.md), secciones 4 a 9 |
@@ -125,27 +125,44 @@ Las decisiones 2, 3 y 4 están **POR VERIFICAR** con el docente (sección 14 de 
 
 ## 8. Verificación por el equipo (IS.2)
 
-El equipo revisa que cada requisito sea completo, no ambiguo, verificable, consistente con los demás y trazable a una prueba.
+Verifican Doménica, pareja de revisión de Jeancarlo según el acuerdo A2 del [acta de inicio](03-actas/2026-12-05-inicio.md), y Saray. El autor no se verifica a sí mismo, y Danny no verifica porque valida como cliente (sección 9).
 
-| Revisor | Rol | Fecha | Resultado | Observaciones |
-|---|---|---|---|---|
-| | | | | |
-
-**POR VERIFICAR:** la revisión aún no se ha hecho. Se anota con la fecha y el resultado reales de la reunión del equipo.
-
-Como apoyo a la revisión: cada requisito de las secciones 3 y 4 tiene al menos un caso de prueba en [`10-casos-prueba.md`](10-casos-prueba.md) y una fila en la [matriz de trazabilidad](09-matriz-trazabilidad.md).
+| N.º | Comprobación |
+|---|---|
+| V1 | Cada requisito es **completo**: dice qué hace el sistema y para quién |
+| V2 | Cada requisito es **no ambiguo**: no admite dos lecturas |
+| V3 | Cada requisito es **verificable**: su criterio de aceptación se puede comprobar con una prueba o una revisión |
+| V4 | Los requisitos son **consistentes**: ninguno contradice a otro ni a las reglas de cálculo de la sección 6 |
+| V5 | Cada requisito es **trazable**: tiene al menos un caso en [`10-casos-prueba.md`](10-casos-prueba.md) y una fila en la [matriz de trazabilidad](09-matriz-trazabilidad.md) |
+| V6 | Están M1 a M7 (sección 3.1) y las restricciones RS-01 y RS-02 (sección 5) |
 
 ## 9. Validación por el cliente (IS.2)
 
-El cliente (CL) confirma que los requisitos responden a lo que necesita.
+**Cliente simulado.** El proyecto es académico y no tiene un cliente externo: Danny Ayuquina actúa como cliente (CL) según el acuerdo A6 del acta de inicio. El rol es simulado; la revisión se registra con su fecha real. Que el docente acepte un cliente simulado está POR VERIFICAR (sección 14 de [`CONTEXTO.md`](../CONTEXTO.md)).
 
-| Cliente | Fecha | Resultado | Cambios solicitados |
-|---|---|---|---|
-| | | | |
+El cliente responde estas preguntas:
 
-El cliente es Danny Ayuquina (acuerdo A6 del [acta de inicio](03-actas/2026-12-05-inicio.md)).
+| N.º | Pregunta |
+|---|---|
+| C1 | ¿Los módulos y requisitos cubren lo que una VSE necesita para conocer la familia ISO/IEC 29110 y autoevaluarse? |
+| C2 | ¿Aceptaría el sistema si cumple estos criterios de aceptación? |
+| C3 | ¿Las prioridades Alta y Media están bien asignadas dentro de lo que exige la guía (M1 a M5 obligatorios)? |
+| C4 | ¿Falta algo, o sobra algo, para aceptar la especificación? |
 
-**POR VERIFICAR:** la validación aún no se ha hecho. Se registra con la fecha y el resultado reales de la reunión con el cliente; los cambios que pida se tramitan como [solicitudes de cambio](05-solicitudes-cambio.md).
+## Procedimiento de las secciones 8 y 9
+
+1. La revisión se hace en un *pull request*. Cada persona revisa **el archivo completo** (secciones 1 a 7), no solo lo que cambia en el PR.
+2. Doménica y Saray aprueban («Approve») o comentan indicando la comprobación que no se cumple, por ejemplo «V2 en RF-08: …».
+3. Danny aprueba si la especificación responde a lo que necesita, o pide cambios («Request changes») indicando la pregunta. Cada cambio que pida se registra como [solicitud de cambio](05-solicitudes-cambio.md) antes de aplicarlo.
+4. El PR **no se fusiona** hasta tener las tres aprobaciones. Después, el autor completa las tablas con la fecha y el resultado de cada aprobación y el número del PR como evidencia.
+
+| Revisor | Rol en la revisión | Fecha | Resultado | Observaciones | Evidencia |
+|---|---|---|---|---|---|
+| Doménica | Verificación (LT, DIS) | | | | |
+| Saray | Verificación (GP) | | | | |
+| Danny | Validación (CL) | | | | |
+
+**POR VERIFICAR:** la tabla se completa con la fecha y el resultado reales de cada aprobación.
 
 ## 10. Historial de versiones
 
@@ -153,3 +170,4 @@ El cliente es Danny Ayuquina (acuerdo A6 del [acta de inicio](03-actas/2026-12-0
 |---|---|---|---|
 | 0.1 | 2026-12-08 | Jeancarlo | Primera versión, a partir de la guía del docente y de `CONTEXTO.md` |
 | 0.2 | 2026-12-13 | Jeancarlo | Cliente definido en el acta de inicio (A6); la validación sigue pendiente |
+| 0.3 | 2026-12-13 | Jeancarlo | Listas de comprobación y procedimiento de verificación y validación; cliente simulado declarado |
