@@ -8,7 +8,6 @@
 | Fuente | `docs/CONTEXTO.md` (sección 2), `package.json`, `supabase/config.jsonc`, `vercel.json` y `.github/workflows/` |
 | Estado del documento | Borrador sin revisión (ver `docs/evidencias/08-diseno-software.md`) |
 
-> **Uso de IA.** Este borrador lo redactó Claude Code (IA) a partir de los archivos del repositorio y de `docs/CONTEXTO.md`. Las razones de cada elección se apoyan en una restricción o requisito del proyecto, que se cita. Las alternativas se mencionan como contraste técnico: el equipo no dejó registro de una comparación formal, y este documento no afirma que la haya hecho. Debe revisarlo una persona del equipo antes de entregarlo.
 
 ## 1. Criterios de selección
 
@@ -60,9 +59,3 @@ Versión mínima de Node.js: 22.20 (`engines` en `package.json`). El CI usa Node
 | Dependencia de un proveedor para cuentas y archivos | Cambiar de proveedor exigiría reescribir esas partes | El esquema son migraciones SQL de PostgreSQL. Las partes propias de Supabase son Auth y Storage, y quedan aisladas en la capa de datos |
 | Los sitios de ISO bloquean a los lectores automáticos | No se pueden comprobar los enlaces oficiales con un programa | Los enlaces se abren a mano y se registra la fecha en `enlace_verificado_el` (JEA-08) |
 | Un secreto filtrado en un repositorio público | Acceso indebido a la base | `.env.local` está ignorado por Git. La clave secreta solo se lee en el servidor (`server-only`). El repositorio no guarda secretos, PDF de normas ni la guía del docente |
-
-## 4. Herramientas de apoyo al desarrollo
-
-El repositorio incluye configuración para trabajar con Claude Code (skills y *hooks* en `.claude/`, descritos en `README.md`) y con *graphify*, que construye un mapa del código para consultarlo. No forman parte del producto: no se despliegan ni la aplicación depende de ellas.
-
-La declaración de uso de IA del informe final la redacta el equipo (CONTEXTO, sección 13).
