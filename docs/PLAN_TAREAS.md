@@ -176,14 +176,14 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(content): esquema y validación de normas` · `feat(content): importador y servicio de contenido`
 
 ### JEA-03 · Biblioteca: índice y buscador (M1, RF-01)
-- [ ] Dom 6 · Código listo; falta comprobar las 14 partes cuando estén todos los JSON (DOM-07, SAR-06, DAN-06)
+- [x] Dom 6 · **Hecho (Dom 13):** con los 14 JSON en `main`, las 14 partes aparecen en sus 4 grupos (2 visión general, 2 perfiles, 2 evaluación y certificación, 8 guías) y el buscador encuentra cada una por su código (`biblioteca.spec.ts`, «contenido real de content/»)
 - Archivos: `src/app/biblioteca/`
 - Qué hacer: índice agrupado por tipo, navegación por capítulos (anterior y siguiente), buscador por palabra clave en título, propósito, introducción e ítems; sin distinguir tildes ni mayúsculas.
 - Terminado cuando: aparecen las 14 partes en los 4 grupos y la búsqueda sin resultados lo indica.
 - Commits (2): `feat(m1): índice por grupos y navegación por capítulos` · `feat(m1): buscador por palabra clave`
 
 ### JEA-04 · Ficha y acceso al documento (M2, M3, RF-02, RF-04)
-- [ ] Dom 6 · Código listo; falta comprobar las 14 fichas cuando estén todos los JSON. «Evaluar» envía un POST a `/evaluaciones/nueva` con `norma` = slug (acordado con SAR-03)
+- [x] Dom 6 · **Hecho (Dom 13):** las 14 fichas abren con todos sus campos, cargan en menos de 2 s y su botón de acceso lleva al enlace oficial con su tipo (`biblioteca.spec.ts`, 0 violaciones de axe). «Evaluar» envía un POST a `/evaluaciones/nueva` con `norma` = slug (acordado con SAR-03)
 - Archivos: `src/app/normas/[slug]/`
 - Qué hacer: todos los campos de M2, introducción y fuentes, botón «Descargar o consultar norma» (pestaña nueva) con etiqueta Gratuito / De pago / Institucional, botón «Evaluar» hacia la lista (coordinar con Saray).
 - Terminado cuando: las 14 fichas abren, ningún dato falta y cargan en menos de 2 s (RNF-04).
@@ -209,13 +209,13 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (4): uno por norma
 
 ### JEA-08 · Pruebas E2E de biblioteca y enlaces
-- [ ] Mar 8
+- [x] Mar 8 · **Hecho (Dom 13):** con Supabase local y build de producción pasan 342 pruebas de Vitest y 100 de Playwright. `npm run content:links` sobre las 14 partes: 40 enlaces, 33 correctos, 7 para abrir a mano (fuentes secundarias de iso.org y DOI que rechazan robots; solo aviso) y 0 rotos; 0 pendientes. Los 14 enlaces oficiales tienen su fecha de verificación manual
 - Archivos: `tests/e2e/biblioteca.spec.ts`, `scripts/verificar-enlaces.ts`
 - Qué probar: índice, búsqueda, mapa, ficha, botón de acceso, tiempo de carga de la ficha. El script revisa los 14 enlaces; los que bloqueen robots se abren a mano y se anota el resultado.
 - Commits (1): `test(e2e): biblioteca, fichas y verificación de enlaces`
 
 ### JEA-09 · Requisitos, trazabilidad y presentación
-- [ ] Especificación el Dom 6 · resto Mar 8 · **Avance (Mar 8):** especificación (07), matriz de trazabilidad (09) con los 15 RF, 7 RNF y 5 restricciones enlazados a código y casos CP-01 a CP-28, mantenimiento (13), introducción y requisitos del informe, contenido de las diapositivas y guion de la demo en `docs/presentacion/`. **Falta:** la verificación del equipo y la validación del cliente (secciones 8 y 9 de `07-especificacion-requisitos.md`, POR VERIFICAR hasta que se hagan); actualizar la matriz cuando entren SAR-06 y DOM-09
+- [ ] Especificación el Dom 6 · resto Mar 8 · **Avance (Mar 8):** especificación (07), matriz de trazabilidad (09) con los 15 RF, 7 RNF y 5 restricciones enlazados a código y casos CP-01 a CP-28, mantenimiento (13), introducción y requisitos del informe, contenido de las diapositivas y guion de la demo en `docs/presentacion/`. **Actualizado (Dom 13):** matriz 1.1 con las 14 partes, el diseño de DOM-09, la migración en la nube y una nueva ejecución de pruebas y enlaces; mantenimiento enlazado a los manuales, el respaldo y la configuración; cliente definido (Danny, acuerdo A6). **Falta, en reunión real:** la verificación del equipo y la validación del cliente (secciones 8 y 9 de `07-especificacion-requisitos.md`, POR VERIFICAR hasta que se hagan)
 - Archivos: `docs/evidencias/{07-especificacion-requisitos,09-matriz-trazabilidad,13-mantenimiento}.md`, `docs/informe/{introduccion,requisitos}.md`, `docs/presentacion/`
 - Qué hacer:
   - Especificación de requisitos verificada por el equipo y **validada por el cliente**, con su resultado (IS.2).
@@ -324,7 +324,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(m6): reporte en PDF` · `feat(m6): reporte en hoja de cálculo`
 
 ### DAN-06 · Contenido: 5-3, 5-4, 5-6-1, 5-6-2
-- [ ] Dom 6 (dos) · Lun 7 (dos) · **Avance (Lun 7):** los 4 JSON pasan `npm run test` y `npm run content:links` (0 fallos), con fuentes en APA e ítems derivados solo de lo que muestran las vistas previas oficiales (5-3: 11, 5-4: 7, 5-6-1: 6, 5-6-2: 5). Roles vacíos porque las vistas previas no los muestran. **Falta, a mano:** abrir los 4 enlaces de iso.org (rechazan robots) y anotar la fecha en `enlaceVerificadoEl`, hoy `null`. Acceso POR VERIFICAR en la 5-3 (pago) y la 5-6-2 (gratuito); la 5-6-1 figura a CHF 0 en IEC
+- [x] Dom 6 (dos) · Lun 7 (dos) · **Avance (Lun 7):** los 4 JSON pasan `npm run test` y `npm run content:links` (0 fallos), con fuentes en APA e ítems derivados solo de lo que muestran las vistas previas oficiales (5-3: 11, 5-4: 7, 5-6-1: 6, 5-6-2: 5). Roles vacíos porque las vistas previas no los muestran. **Hecho (Dom 13):** los 4 enlaces de iso.org se abrieron a mano el 13 de diciembre y la fecha está en `enlaceVerificadoEl`. Acceso confirmado en la ficha de ISO: 5-3 de pago (CHF 159); 5-4, 5-6-1 y 5-6-2 gratuitas (CHF 0). La 5-4 figuraba como de pago y se corrigió. `npm run content:links`: 0 pendientes. **Al fusionar:** repetir `npm run content:import` en la nube (Doménica)
 - Archivos: `content/iso-29110/29110-{5-3,5-4,5-6-1,5-6-2}.json`
 - **Al fusionar:** un JSON en `main` no actualiza producción. Avisa a Doménica para que ejecute `npm run content:import` contra la nube (es la única con las claves). Antes de pedir la revisión pasa `npm run test` y `npm run content:links`; ISO rechaza a los robots, así que abre a mano el enlace oficial y anota la fecha en `enlaceVerificadoEl`.
 - Terminado cuando: formato válido, introducción propia con fuentes, ≥ 5 ítems, enlace verificado y tipo de acceso.
@@ -337,7 +337,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `test(e2e): tablero y reportes` · `test: rendimiento y accesibilidad`
 
 ### DAN-08 · Informe de pruebas, portabilidad y cierre
-- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9 · **Avance (Lun 7):** casos CP-01 a CP-28, informe con resultados reales (Vitest 338, Playwright 100, cobertura de líneas 97,44 %, 4 defectos corregidos), portabilidad aprobada con el README en un clon limpio, y reporte PDF/XLSX de la VSE ficticia generado por el sistema (65,38 %, igual al cálculo a mano). **Falta:** la firma del cliente en `15-acta-aceptacion.md` (Mié 9) y repetir la instalación solo con el manual técnico cuando exista DOM-09 (POR VERIFICAR)
+- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9 · **Avance (Lun 7):** casos CP-01 a CP-28, informe con resultados reales (Vitest 338, Playwright 100, cobertura de líneas 97,44 %, 4 defectos corregidos), portabilidad aprobada con el README en un clon limpio, y reporte PDF/XLSX de la VSE ficticia generado por el sistema (65,38 %, igual al cálculo a mano). **Falta:** la firma del cliente en `15-acta-aceptacion.md` (Mié 9) y repetir la instalación solo con el manual técnico, que ya existe (DOM-09), y registrar el resultado en su sección 9 (POR VERIFICAR)
 - Archivos: `docs/evidencias/{10-casos-prueba,11-informe-pruebas,15-acta-aceptacion}.md`, `docs/informe/pruebas.md`, `docs/entregables/`
 - Qué hacer:
   - Casos y procedimientos de prueba por requisito (IS.5).
