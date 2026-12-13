@@ -8,7 +8,7 @@
 | Fecha de la reunión de aceptación | ____ / ____ / 2026 |
 | Lugar o medio | ______________________ |
 
-> Esta acta se entrega **sin firmar**. Solo la completan y firman el cliente y el equipo en la reunión de aceptación. Hasta entonces la aceptación está **POR VERIFICAR**. El rol de cliente (CL) está POR VERIFICAR con el docente (ver [`02-plan-proyecto.md`](02-plan-proyecto.md)).
+> Esta acta se entrega **sin firmar**. Solo la completan y firman el cliente y el equipo en la reunión de aceptación. Hasta entonces la aceptación está **POR VERIFICAR**. El cliente (CL) es Danny Ayuquina, según el acuerdo A6 del [acta de inicio](03-actas/2026-12-05-inicio.md).
 
 ## 1. Partes
 

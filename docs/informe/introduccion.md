@@ -38,13 +38,11 @@ El sistema está dirigido a evaluadores y responsables de VSE, con tres roles: a
 |---|---|
 | Introducción | Contexto, problema, objetivos y alcance |
 | Requisitos | Módulos, requisitos funcionales y no funcionales, restricciones y cálculo del cumplimiento |
-| Arquitectura | Capas, componentes y despliegue |
+| Arquitectura y diseño del software | Capas, componentes y despliegue |
 | Modelo de datos | Diagrama entidad-relación y cambios sobre el modelo de la guía |
 | Justificación tecnológica | Por qué se eligió cada herramienta |
 | Pruebas | Estrategia, resultados y defectos |
+| Declaración de uso de inteligencia artificial | En qué partes del proyecto se usó IA |
+| Referencias | Fuentes citadas en el informe, en APA 7 |
 
 Las evidencias del Perfil Básico (plan, actas, especificación, diseño, trazabilidad, pruebas, mantenimiento y aceptación) se entregan en una carpeta aparte.
-
-## Referencias
-
-ISO/IEC. (2024). *Systems and software engineering — Lifecycle profiles for very small entities (VSEs) — Part 1-1: Overview* (ISO/IEC 29110-1-1:2024). Vista previa pública del editor VDE Verlag. Consultado el 6 de diciembre de 2026.
