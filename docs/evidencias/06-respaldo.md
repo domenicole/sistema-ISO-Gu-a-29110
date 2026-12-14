@@ -6,9 +6,9 @@
 | Proceso y actividad | Gestión del proyecto (GP), actividad GP.2: ejecución del plan |
 | Producto de trabajo | Respaldo del repositorio del proyecto |
 | Responsable | Doménica (LT) |
-| Estado | **Respaldo intermedio hecho (13 de diciembre de 2026). Falta el de la entrega, tras la etiqueta `v1.0`** |
+| Estado | **Respaldo intermedio (13 de diciembre) y respaldo de la entrega (14 de diciembre de 2026) hechos** |
 
-> **Uso de IA.** Este borrador lo redactó Claude Code (IA). El procedimiento usa comandos estándar de Git. Cada fila de la sección 3 se completa con datos reales. El respaldo intermedio del 13 de diciembre lo ejecutó Claude Code a pedido de Doménica, en su equipo.
+> **Uso de IA.** Este borrador lo redactó Claude Code (IA). El procedimiento usa comandos estándar de Git. Cada fila de la sección 3 se completa con datos reales. Los dos respaldos de la sección 3 los ejecutó Claude Code a pedido de Doménica, en su equipo.
 
 ## 1. Qué se respalda y por qué fuera de GitHub
 
@@ -76,12 +76,13 @@ Una fila por cada respaldo realmente hecho.
 | N.º | Fecha | Commit respaldado | Etiqueta | Archivo | Tamaño | SHA-256 | Dónde se guardó | ¿Se verificó y se probó la restauración? | Quién |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-13 | `3a43e32` | Ninguna (intermedio) | `respaldo-iso-guia-29110-2026-12-13-previo.bundle` | 6 633 312 bytes | `d5549a64f0e4bdff9b150e63f1e4566506c427c8279adad8f7ee31967a494a8d` | Disco del equipo de Doménica, fuera del repositorio. `POR COMPLETAR`: copia en otro medio | Sí: `git bundle verify` correcto; al clonarlo, el último commit es `3a43e32` y aparecen las 4 personas | Claude Code, a pedido de Doménica |
+| 2 | 2026-12-14 | `2782dba` | `v1.0` | `respaldo-iso-guia-29110-2026-12-14.bundle` | 10 603 754 bytes | `0e3d47bb7dd721b50429d6bb1c17c964757c70e8c92fa6c09b018b4b6c73839e` | Disco del equipo de Doménica, fuera del repositorio. `POR COMPLETAR`: copia en otro medio | Sí: `git bundle verify` correcto; al clonarlo, el último commit es `2782dba`, existe `v1.0` y aparecen las 4 personas | Claude Code, a pedido de Doménica |
 
 ## 4. Cuándo respaldar
 
 | Momento | Motivo |
 |---|---|
-| Después de la última fusión a `main` y de crear la etiqueta `v1.0` | Es la versión que se entrega. Va **después** del congelamiento de código que fijó el plan (martes 8 de diciembre, 18:00) y de las últimas fusiones pendientes (por ejemplo SAR-06) |
-| `POR DECIDIR`: un respaldo intermedio mientras se cierran las tareas que faltan | Cubre el riesgo de perder trabajo. El congelamiento del 8 de diciembre ya pasó sin que se hiciera ninguno |
+| Después de la última fusión a `main` y de crear la etiqueta `v1.0` | Es la versión que se entrega. Va **después** del congelamiento de código que fijó el plan (martes 8 de diciembre, 18:00) y de las últimas fusiones. Hecho el 14 de diciembre (sección 3, fila 2) |
+| Un respaldo intermedio mientras se cerraban las tareas | Cubre el riesgo de perder trabajo. Se hizo el 13 de diciembre (sección 3, fila 1) |
 
 La etiqueta y su procedimiento están en `docs/evidencias/14-configuracion.md`, sección 4.
