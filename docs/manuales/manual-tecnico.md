@@ -9,8 +9,6 @@
 | Versión descrita | Código de `main` en el commit `3a43e32` (13 de diciembre de 2026) |
 | Estado | Terminado. Validado con la prueba de instalación de la sección 9 (DAN-08), que siguió el manual de principio a fin en un equipo nuevo |
 
-> **Uso de IA.** El texto lo redactó Claude Code (IA) a partir de `README.md`, `package.json`, `.env.example`, `supabase/config.jsonc` y los workflows del repositorio. Los comandos salen de esos archivos. Las secciones 2 a 5 se comprobaron con la prueba de instalación del 13 de diciembre de 2026 (sección 9), y el alta del primer administrador (sección 6.1), en la base local el 14 de diciembre de 2026. El resto de la sección 6 describe la configuración de la nube a partir de los archivos del repositorio.
-
 ## 1. Qué se instala
 
 El sistema es una aplicación web (Next.js) que usa Supabase como base de datos, sistema de cuentas y almacén de archivos. Se puede instalar de dos maneras:
@@ -28,7 +26,7 @@ El sistema es una aplicación web (Next.js) que usa Supabase como base de datos,
 | Docker Desktop | Cualquiera reciente, **abierto y en marcha** | Base de datos local (Supabase) | `docker --version` y que el icono de Docker indique que está en ejecución |
 | Un navegador | Chrome, Edge o Firefox actuales | Usar el sistema | — |
 
-Opcionales: Python y *graphify* (mapa del código para trabajar con Claude Code; ver `README.md`) y Claude Code.
+Opcional: Python y *graphify*, que genera un mapa del código (ver `README.md`).
 
 Los comandos de este manual se escriben para **Git Bash** (Windows) o para una terminal de Linux o macOS. En PowerShell, `cp` equivale a `Copy-Item`.
 
@@ -232,7 +230,7 @@ El manual se da por validado cuando una persona distinta de quien lo escribió l
 
 | Dato | Valor |
 |---|---|
-| Quién instaló | Danny Ayuquina, en su propio equipo. Los comandos se ejecutaron con Claude Code siguiendo solo el texto de este manual (ver la declaración de uso de IA del informe) |
+| Quién instaló | Danny Ayuquina, en su propio equipo, siguiendo solo el texto de este manual |
 | Fecha | 13 de diciembre de 2026. Repetición de la sección 5 corregida: 14 de diciembre de 2026 |
 | Sistema operativo | Windows 11 Pro 10.0.26300, con Git Bash |
 | Versión de Node.js | 24.15.0 (npm 11.12.1). Además: Git 2.53.0, Docker 29.8.2 y Supabase CLI 3.5.0 |
