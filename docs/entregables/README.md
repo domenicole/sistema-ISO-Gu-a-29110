@@ -45,3 +45,12 @@ Fórmula: cumplimiento = (C + 0,5 × P) / (T − NA) × 100.
 El PDF, el XLSX y el tablero muestran exactamente estos valores. Muestran además 7 brechas (2 NC y 5 P), 6 de ellas sin acción de mejora, y el aviso de 5 ítems «Cumple» sin evidencia.
 
 En la captura aparece también la norma «DEMO-1», un dato de prueba que las pruebas E2E cargan en la base local. No forma parte del contenido publicado en `content/`.
+
+# Presentación (entregable 7)
+
+| Archivo | Qué es |
+|---|---|
+| `ISO-Guia-29110-presentacion.pptx` | Diapositivas de la exposición de 10 minutos (11 diapositivas), para abrir en PowerPoint |
+| `ISO-Guia-29110-presentacion.pdf` | La misma presentación en PDF |
+
+El contenido sigue [`docs/presentacion/diapositivas.md`](../presentacion/diapositivas.md) y la demostración, [`docs/presentacion/guion-demo.md`](../presentacion/guion-demo.md). Las cifras de pruebas se copian del informe de pruebas del 7 de diciembre ([`11-informe-pruebas.md`](../evidencias/11-informe-pruebas.md)) y las capturas son las del manual de usuario ([`docs/manuales/capturas/`](../manuales/capturas/)). Las diapositivas no contienen texto de las normas ISO.
