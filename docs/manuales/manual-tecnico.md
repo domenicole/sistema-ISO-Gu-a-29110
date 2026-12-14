@@ -23,7 +23,7 @@ El sistema es una aplicación web (Next.js) que usa Supabase como base de datos,
 | Node.js | 22.20 o superior (recomendado 24) | Ejecutar la aplicación y las pruebas | `node -v` |
 | npm | El que trae Node | Instalar dependencias | `npm -v` |
 | Git | Cualquiera reciente | Descargar el código | `git --version` |
-| Docker Desktop | Cualquiera reciente, **abierto y en marcha** | Base de datos local (Supabase) | `docker --version` y que el icono de Docker indique que está en ejecución |
+| Docker Desktop (en Linux basta Docker Engine) | Cualquiera reciente, **abierto y en marcha** | Base de datos local (Supabase) | `docker --version` y que el icono de Docker indique que está en ejecución |
 | Un navegador | Chrome, Edge o Firefox actuales | Usar el sistema | — |
 
 Opcional: Python y *graphify*, que genera un mapa del código (ver `README.md`).
@@ -83,13 +83,15 @@ npx supabase status -o env
 
 `SUPABASE_SECRET_KEY` solo se usa en el servidor. Nunca lleva el prefijo `NEXT_PUBLIC_`.
 
+Completa el archivo **antes** de `npm run build`: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar y, si faltan, todas las páginas responden 500.
+
 **Paso 7. Cargar el contenido real de las normas.** La base local trae solo una norma de ejemplo (`DEMO-1`). Para cargar las normas de `content/iso-29110/`:
 
 ```bash
 npm run content:import
 ```
 
-Este comando escribe en la base a la que apunte `.env.local`. Antes de ejecutarlo comprueba que `NEXT_PUBLIC_SUPABASE_URL` empiece por `http://127.0.0.1`. La importación es repetible: actualiza por código y nunca borra ítems que ya tengan respuestas.
+Este comando escribe en la base a la que apunte `.env.local`. Antes de ejecutarlo comprueba que `NEXT_PUBLIC_SUPABASE_URL` empiece por `http://127.0.0.1`. La importación es repetible: actualiza por código. En las normas que vienen de un JSON sobrescribe lo cambiado desde administración y borra los apartados e ítems que no estén en el archivo, salvo los ítems con respuestas.
 
 Al terminar imprime «Familia ISO/IEC 29110: 14 normas», una línea por norma con sus apartados e ítems, y «Importación terminada». Con el contenido actual de `main` son las **14 normas** de la familia.
 
@@ -175,6 +177,15 @@ La hace una sola persona del equipo (Doménica). Necesita cuentas en Supabase, V
    4. Entrar al sistema con esa cuenta: debe ver el grupo «Administración». Las cuentas siguientes se crean desde `/admin/usuarios`.
 
    El procedimiento se comprobó el 14 de diciembre de 2026 en la base local. La cuenta se creó confirmada con la API de administración de Auth, que es la operación que ejecuta el panel. El perfil nació como consultor y, después de cambiar el rol, la cuenta entró, vio «Administración» y abrió `/admin/usuarios`.
+
+   **En este proyecto.** Doménica creó la primera cuenta de administrador de la nube el 5 de diciembre de 2026 desde el panel de Supabase. En «Authentication → Users → Add user → Create new user» ingresó el correo y la contraseña, con «Auto Confirm User» marcado. Después, en «SQL Editor», asignó el rol y el nombre del perfil:
+
+   ```sql
+   update public.usuarios set rol = 'administrador', nombre = 'Nombre visible'
+   where correo = 'correo-de-la-cuenta';
+   ```
+
+   Una consulta de solo lectura del 11 de diciembre de 2026 mostró que la cuenta no se creó desde `/admin/usuarios`, que quedó confirmada sin invitación y que su rol se cambió después.
 5. Cargar el contenido: poner en `.env.local` los datos **de la nube**, comprobar que la URL sea la del proyecto y ejecutar `npm run content:import`.
 
 ### 6.2 Aplicación (Vercel)
@@ -197,7 +208,7 @@ Se crean desde `/admin/usuarios` con el rol consultor. **La contraseña no se es
 |---|---|
 | Crear o desactivar cuentas, cambiar roles | `/admin/usuarios` (administrador). Siempre debe quedar un administrador activo |
 | Agregar, editar o quitar normas, apartados e ítems | `/admin/contenido` (administrador) |
-| Cargar contenido desde JSON | `npm run content:import`, con `.env.local` apuntando a la base de destino |
+| Cargar contenido desde JSON | `npm run content:import`, con `.env.local` apuntando a la base de destino. Sobrescribe lo editado en administración (paso 7) |
 | Comprobar los enlaces oficiales | `npm run content:links`. Los sitios de ISO bloquean a los lectores automáticos: los bloqueados se abren a mano |
 | Recrear la base local | `npm run db:reset` |
 | Apagar la base local | `npm run db:stop` |

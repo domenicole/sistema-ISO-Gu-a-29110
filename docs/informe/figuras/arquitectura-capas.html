@@ -36,7 +36,7 @@
     </div></div>
     <div class="flecha">▼ <span style="font-size:12px;vertical-align:middle">la presentación solo llama a servicios</span></div>
     <div class="capa neg"><div class="nombre">Negocio</div><div class="cuerpo">
-      <div class="modulo"><b>src/services</b><span>Casos de uso. Comprueban el rol con <i>requireRol</i> y validan con Zod.</span></div>
+      <div class="modulo"><b>src/services</b><span>Casos de uso. Comprueban el rol (<i>requireRol</i>) y validan con Zod. Las lecturas de contenido confían en la página y en RLS.</span></div>
       <div class="modulo"><b>src/domain</b><span>Reglas puras y esquemas: sin framework ni base de datos.</span></div>
     </div></div>
     <div class="flecha">▼</div>
@@ -51,5 +51,6 @@
     <div class="modulo"><b>PostgreSQL</b><span>Tablas, RLS y disparadores</span></div>
     <div class="modulo"><b>Storage</b><span>Bucket privado «evidencias»</span></div>
   </div></div>
+  <p class="nota">Solo las evidencias salen de Next.js: el navegador sube y descarga archivos directamente de Storage con una URL firmada, y los enlaces redirigen a su dirección.</p>
   <p class="regla">ESLint impide saltarse capas o importar en sentido contrario (por ejemplo, que la presentación importe un repositorio).</p>
 </div></body></html>

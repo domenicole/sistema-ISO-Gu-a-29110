@@ -6,9 +6,9 @@
 | Proceso y actividad | Gestión del proyecto (GP), actividad GP.2: ejecución del plan |
 | Producto de trabajo | Respaldo del repositorio del proyecto |
 | Responsable | Doménica (LT) |
-| Estado | **Procedimiento listo. Ningún respaldo hecho todavía** |
+| Estado | **Respaldo intermedio hecho (13 de diciembre de 2026). Falta el de la entrega, tras la etiqueta `v1.0`** |
 
-> **Uso de IA.** Este borrador lo redactó Claude Code (IA). El procedimiento usa comandos estándar de Git. **No se ha ejecutado ningún respaldo:** la tabla de la sección 3 está vacía a propósito, y cada fila la completa quien haga el respaldo, con datos reales.
+> **Uso de IA.** Este borrador lo redactó Claude Code (IA). El procedimiento usa comandos estándar de Git. Cada fila de la sección 3 se completa con datos reales. El respaldo intermedio del 13 de diciembre lo ejecutó Claude Code a pedido de Doménica, en su equipo.
 
 ## 1. Qué se respalda y por qué fuera de GitHub
 
@@ -71,11 +71,11 @@ Comprobar que el último commit coincide con el anotado en el paso 1 y que apare
 
 ## 3. Registro de respaldos
 
-Una fila por cada respaldo realmente hecho. **No se ha registrado ninguno todavía.**
+Una fila por cada respaldo realmente hecho.
 
 | N.º | Fecha | Commit respaldado | Etiqueta | Archivo | Tamaño | SHA-256 | Dónde se guardó | ¿Se verificó y se probó la restauración? | Quién |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | POR COMPLETAR | | | | | | | | |
+| 1 | 2026-12-13 | `3a43e32` | Ninguna (intermedio) | `respaldo-iso-guia-29110-2026-12-13-previo.bundle` | 6 633 312 bytes | `d5549a64f0e4bdff9b150e63f1e4566506c427c8279adad8f7ee31967a494a8d` | Disco del equipo de Doménica, fuera del repositorio. `POR COMPLETAR`: copia en otro medio | Sí: `git bundle verify` correcto; al clonarlo, el último commit es `3a43e32` y aparecen las 4 personas | Claude Code, a pedido de Doménica |
 
 ## 4. Cuándo respaldar
 

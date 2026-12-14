@@ -5,8 +5,8 @@
 | Proyecto | ISO-Guía 29110 (Aseguramiento de la Calidad del Software, ESPE) |
 | Producto de trabajo | Diseño del software, arquitectónico y detallado (IS.3) |
 | Responsable | Doménica (DIS y LT) |
-| Estado del código descrito | Rama `main` en el commit `f1f77d6`, 8 de diciembre de 2026 |
-| Estado del documento | Borrador sin revisión. La revisión de la pareja (Jeancarlo) se registra en `docs/evidencias/08-diseno-software.md` |
+| Estado del código descrito | Rama `main` en el commit `3a43e32`, 13 de diciembre de 2026. El código de la aplicación es el mismo que en `f1f77d6` (8 de diciembre): desde entonces cambiaron el contenido y los documentos |
+| Estado del documento | Revisado por la pareja (Jeancarlo) el 13 de diciembre de 2026; correcciones aplicadas, falta su conformidad (`docs/evidencias/08-diseno-software.md`, sección 3) |
 
 > **Uso de IA.** Este borrador lo redactó Claude Code (IA) a partir del código del repositorio y de `docs/CONTEXTO.md`. Cada dato salió de un archivo concreto, que se cita. Lo que no pudo comprobarse lleva la marca `POR VERIFICAR`. Antes de entregarlo debe revisarlo una persona del equipo. La declaración de uso de IA del informe final la redacta el equipo (CONTEXTO, sección 13).
 
@@ -24,7 +24,7 @@ El sistema es una aplicación web de un solo repositorio. Next.js ejecuta en el 
 
 *Figura 1. Arquitectura en capas del sistema. Fuente: elaboración propia a partir de `docs/CONTEXTO.md` (sección 3) y de `eslint.config.mjs`.*
 
-La persona usuaria solo habla con el servidor de Next.js. El navegador no accede nunca a las tablas: toda consulta a la base pasa por una capa de datos del servidor, que usa la sesión de esa persona. La única excepción es la subida de archivos de evidencia, que el navegador envía directo a Storage con una URL firmada (sección 5.7).
+El navegador no accede nunca a las tablas: toda consulta a la base pasa por una capa de datos del servidor, que usa la sesión de la persona. Solo tres operaciones salen de Next.js, todas de evidencias (sección 5.7): la subida de un archivo, que va directo a Storage con una URL firmada; la descarga, en la que el servidor redirige a una URL firmada de Storage; y la apertura de una evidencia de tipo enlace, que redirige a esa dirección.
 
 ## 3. Capas y reglas de dependencia
 
@@ -33,9 +33,9 @@ La persona usuaria solo habla con el servidor de Next.js. El navegador no accede
 | Presentación | `src/app`, `src/components` | Páginas, rutas HTTP, componentes y Server Actions. Pinta lo que devuelve un servicio | Servicios y dominio | `src/repositories`, `src/lib/supabase`, `@supabase/*` |
 | Negocio: servicios | `src/services` | Casos de uso: comprueban el rol, validan la entrada y coordinan los repositorios | Dominio y repositorios | `src/app`, `src/components` |
 | Negocio: dominio | `src/domain` | Reglas puras y esquemas de validación (Zod). Se prueban sin base de datos | Solo bibliotecas sin framework (Zod) | Next, React, Supabase y las demás capas |
-| Datos | `src/repositories`, `src/lib/supabase` | Consultas a Supabase y traducción de sus errores a motivos que entiende el servicio | Clientes de Supabase | `src/app`, `src/components`, `src/services` |
+| Datos | `src/repositories`, `src/lib/supabase` | Consultas a Supabase y traducción de sus errores a motivos que entiende el servicio | Clientes de Supabase y tipos de `src/domain` | `src/app`, `src/components`, `src/services` |
 
-Las reglas las hace cumplir ESLint (`eslint.config.mjs`, regla `no-restricted-imports`). Un `import` que viole una de ellas hace fallar `npm run lint` y, con él, el CI. La regla no se desactiva.
+Las reglas las hace cumplir ESLint (`eslint.config.mjs`, regla `no-restricted-imports`). Un `import` que viole una de ellas hace fallar `npm run lint` y, con él, el CI. La regla no se desactiva. ESLint no prohíbe que un servicio importe `src/lib/supabase`; hoy ninguno lo hace.
 
 Por qué importa: si una página consultara la base directamente, nada garantizaría que se comprobara el rol ni que se validara la entrada. Al obligar a pasar por un servicio, esos dos pasos quedan en un solo lugar.
 
@@ -45,7 +45,7 @@ Por qué importa: si una página consultara la base directamente, nada garantiza
 src/app            Rutas y páginas (App Router)
 src/components     Componentes por módulo; cada módulo guarda sus Server Actions en acciones.ts
 src/services       Casos de uso (auth, contenido, evaluaciones, evidencias, organizaciones, reportes, tablero, usuarios)
-src/domain         Reglas puras (biblioteca, brechas, contenido, cumplimiento, evaluaciones, evidencias, mapa, organizaciones)
+src/domain         Reglas puras (biblioteca, brechas, contenido, cumplimiento, evaluaciones, evidencias, formularios-contenido, mapa, organizaciones)
 src/repositories   Consultas (contenido, evaluaciones, evidencias, organizaciones, tablero, usuarios)
 src/lib/supabase   Clientes de Supabase: server.ts, proxy.ts, admin.ts, env.ts y tipos generados
 src/proxy.ts       Filtro de sesión de todo el sitio
@@ -69,10 +69,10 @@ Los cinco archivos `acciones.ts` (Server Actions) están en `src/components/{con
 | `/sin-permiso` | Aviso de rol insuficiente | Cualquier rol | — |
 | `/biblioteca`, `/biblioteca/mapa` | Índice, buscador y mapa de la familia | Cualquier rol | `contenido` |
 | `/normas/[slug]` | Ficha de una norma y botón de acceso al documento | Cualquier rol | `contenido` |
-| `/organizaciones`, `/organizaciones/[id]` | Registro de organizaciones y su historial de evaluaciones por norma | Cualquier rol ve. Solo administrador y evaluador crean, editan y borran | `organizaciones`, `evaluaciones` |
+| `/organizaciones`, `/organizaciones/[id]` | Registro de organizaciones y su historial de evaluaciones por norma | Cualquier rol ve. Solo administrador y evaluador crean, editan y borran | `organizaciones`, `evaluaciones`, `contenido` |
 | `/evaluaciones/[id]` | Lista de verificación, evidencias, cierre y «nueva evaluación desde esta» | Cualquier rol ve. Solo administrador y evaluador responden, cierran y copian | `evaluaciones`, `evidencias` |
 | `/evaluaciones/nueva` (POST) | Abre o reutiliza una evaluación desde la ficha | Administrador y evaluador | `evaluaciones` |
-| `/evaluaciones/evidencias/[id]` (GET) | Abre una evidencia con una URL firmada de un minuto | Cualquier rol | `evidencias` |
+| `/evaluaciones/evidencias/[id]` (GET) | Abre una evidencia: redirige a una URL firmada de un minuto (archivo) o a la dirección guardada (enlace) | Cualquier rol | `evidencias` |
 | `/tablero` | Cumplimiento global de cada organización | Cualquier rol | `tablero` |
 | `/tablero/[organizacionId]` | Indicadores, gráficos, avance por proceso, evolución entre evaluaciones y brechas pendientes de una organización | Cualquier rol | `tablero` |
 | `/reportes/[evaluacionId]/pdf` y `/xlsx` (GET) | Descarga del reporte de una evaluación en PDF o en hoja de cálculo | Cualquier rol | `reportes` |
@@ -85,12 +85,12 @@ La matriz de permisos completa está en CONTEXTO, sección 7. El rol se comprueb
 
 ### 5.2 Servicios
 
-Los servicios son la API interna del sistema. Todos empiezan con `requireRol(...)` y validan con Zod lo que reciben.
+Los servicios son la API interna del sistema. Los que escriben, y los que leen evaluaciones, evidencias, organizaciones, el tablero, los reportes y las cuentas, comprueban el rol con `requireRol(...)` (directamente o a través de otro servicio) y validan con Zod lo que reciben. La excepción son las lecturas de contenido (`listarFamilias`, `listarNormas`, `listarNormasConApartados`, `obtenerNorma`, `obtenerNormaPorId` y `perfilesSugeridos`, que sale de ellas): confían en el `requireRol` de la página que las llama y en RLS.
 
 | Servicio | Funciones públicas | Rol mínimo |
 |---|---|---|
 | `auth` | `getUsuarioActual`, `requireRol`, `iniciarSesion`, `cerrarSesion` | Ninguno (es quien lo comprueba) |
-| `contenido` | `listarFamilias`, `listarNormas`, `listarNormasConApartados`, `obtenerNorma`, `obtenerNormaPorId`. Altas, cambios y bajas de familias, normas, apartados e ítems | Lectura: cualquier rol. Escritura: administrador |
+| `contenido` | `listarFamilias`, `listarNormas`, `listarNormasConApartados`, `obtenerNorma`, `obtenerNormaPorId`. Altas, cambios y bajas de familias, normas, apartados e ítems | Lectura: cualquier rol (lo imponen la página y RLS). Escritura: administrador |
 | `organizaciones` | `listarOrganizaciones`, `obtenerOrganizacion`, `perfilesSugeridos`, `organizacionActiva`, `elegirOrganizacionActiva`. `crearOrganizacion`, `editarOrganizacion`, `eliminarOrganizacion` | Lectura: cualquier rol. Escritura: administrador y evaluador |
 | `evaluaciones` | `abrirEvaluacion`, `obtenerEvaluacion`, `historialDeOrganizacion`, `responderItem`, `guardarDetalle`, `cerrarEvaluacion`, `nuevaDesdeAnterior` | Lectura: cualquier rol. Escritura: administrador y evaluador |
 | `evidencias` | `agregarEnlace`, `prepararSubida`, `registrarArchivo`, `urlDeEvidencia`, `eliminarEvidencia` | Abrir: cualquier rol. Resto: administrador y evaluador |
@@ -98,7 +98,7 @@ Los servicios son la API interna del sistema. Todos empiezan con `requireRol(...
 | `reportes` | `obtenerReporte`, `nombreArchivo`, `hojasReporte`, `generarXlsx`. El PDF lo dibuja `src/components/reportes/reporte-pdf.tsx` | Cualquier rol |
 | `usuarios` | `listarCuentas`, `crearCuenta`, `cambiarCuenta` | Administrador |
 
-Convención de los servicios que escriben: devuelven `null` si todo salió bien, o el mensaje que debe ver la persona. Así la presentación no interpreta códigos de error.
+Los servicios que escriben devuelven un resultado que la presentación puede mostrar sin interpretar códigos de error. Muchos devuelven `null` si salió bien, o el mensaje que debe ver la persona. Otros devuelven algo más: los de `contenido`, un `ResultadoEdicion` (el `id` o los mensajes); `nuevaDesdeAnterior`, `{ evaluacionId }` o `{ error }`; `prepararSubida`, una `Subida`; y `abrirEvaluacion`, la evaluación abierta o lo que falta para abrirla.
 
 ### 5.3 Dominio
 
@@ -154,9 +154,9 @@ Ninguna barrera se considera suficiente por sí sola. Una petición debe pasar l
 | Barrera | Dónde | Qué impide |
 |---|---|---|
 | 1. Sesión | `src/proxy.ts` | Cualquier página sin sesión. Solo `/login` es pública |
-| 2. Rol en el servidor | `requireRol` en cada página, Server Action y servicio | Rol insuficiente (lleva a `/sin-permiso`) y cuenta desactivada (lleva a `/login`) |
+| 2. Rol en el servidor | `requireRol` en cada página protegida y en los servicios. Las Server Actions no lo llaman: lo hace el servicio | Rol insuficiente (lleva a `/sin-permiso`) y cuenta desactivada (lleva a `/login`) |
 | 3. RLS en la base | Políticas de cada tabla y de Storage | Leer o escribir sin el rol que corresponde, aunque alguien llame a la API de Supabase directamente. El rol `anon` no tiene permiso sobre ninguna tabla |
-| 4. Disparadores | Funciones del esquema `privado` | Dejar datos inconsistentes, incluso con la clave secreta, que se salta RLS. Por ejemplo, modificar una evaluación cerrada o sus respuestas y evidencias (migración `evaluaciones_cerradas`) |
+| 4. Disparadores | Funciones del esquema `privado`. El disparador `al_crear_cuenta`, que crea el perfil, usa `public.crear_perfil_usuario` | Dejar datos inconsistentes, incluso con la clave secreta, que se salta RLS. Por ejemplo, modificar una evaluación cerrada o sus respuestas y evidencias (migración `evaluaciones_cerradas`) |
 
 Otras medidas:
 
@@ -182,7 +182,7 @@ El contenido de cada norma vive en `content/iso-29110/<slug>.json` y se carga co
 
 1. `scripts/contenido.ts` lee y valida todos los JSON con los esquemas de `src/domain/contenido.ts`.
 2. Si algún archivo es inválido, no se importa nada y se muestra el archivo y el campo de cada error.
-3. `scripts/importador.ts` guarda familias y normas por su código con el cliente de administración. Repetir la importación actualiza en lugar de duplicar y nunca borra ítems que ya tengan respuestas.
+3. `scripts/importador.ts` guarda familias y normas por su código con el cliente de administración. Repetir la importación actualiza en lugar de duplicar. En las normas que vienen del JSON **sobrescribe** lo cambiado desde administración y **borra** los apartados e ítems que no estén en el archivo, salvo los ítems con respuestas, que conserva y avisa.
 
 Importar un JSON fusionado a `main` no actualiza producción por sí solo: lo hace quien tiene las claves de la nube (CONTEXTO, sección 9). Qué contenido hay en la nube en cada fecha se registra en `docs/evidencias/14-configuracion.md`, sección 7.
 
@@ -198,7 +198,9 @@ La prueba `tests/e2e/admin-contenido.spec.ts` (JEA-06) cubre esto de principio a
 
 ### 5.10 Cierre e historial de evaluaciones
 
-Una evaluación puede cerrarse (RF-14). El servicio `cerrarEvaluacion` calcula el porcentaje y el estado en ese momento y los guarda en la misma operación que marca la evaluación como cerrada. Desde ahí es de solo lectura, también en la base: los disparadores de la migración `evaluaciones_cerradas` rechazan los cambios a la evaluación y las altas, cambios y bajas de sus respuestas y evidencias (error `55000`), incluso con la clave secreta. No impiden borrar la evaluación completa: la aplicación no lo ofrece y las pruebas lo usan para limpiar. La aplicación muestra el aviso «La evaluación está cerrada».
+Una evaluación puede cerrarse (RF-14). El servicio `cerrarEvaluacion` calcula el porcentaje y el estado en ese momento y los guarda en la misma operación que marca la evaluación como cerrada. Desde ahí es de solo lectura, también en la base: los disparadores de la migración `evaluaciones_cerradas` rechazan los cambios a la evaluación y las altas, cambios y bajas de sus respuestas y evidencias (error `55000`), incluso con la clave secreta. No impiden borrar la evaluación completa: la aplicación no ofrece borrarla (solo lo hace para deshacer una copia a medias, si `nuevaDesdeAnterior` no logra copiar las respuestas) y las pruebas lo usan para limpiar. La aplicación muestra el aviso «La evaluación está cerrada».
+
+**Limitación:** los disparadores protegen las filas, no los archivos. La política `evidencias_escritura` de Storage solo comprueba el rol, así que un administrador o un evaluador podría borrar o sobrescribir, con la API de Storage, el archivo de una evaluación cerrada. La aplicación no lo hace.
 
 `nuevaDesdeAnterior` crea la evaluación siguiente a partir de una cerrada: copia las respuestas con su responsable, fecha, observación y acción de mejora, para que la persona registre solo lo que cambió. Las evidencias no se copian. Si ya hay una evaluación abierta de esa organización y norma, la lleva a ella en vez de duplicarla. El porcentaje de la nueva se calcula con la lista vigente.
 
@@ -207,6 +209,7 @@ El historial (`historialDeOrganizacion`) agrupa las evaluaciones de una organiza
 ### 5.11 Cálculo, tablero y reportes
 
 - **Tablero.** `tableroDeOrganizacion` toma la última evaluación de cada norma, calcula con sus respuestas actuales y suma C, P, T y NA de todas las normas evaluadas para dar el resultado de la organización (CONTEXTO, sección 5, decisión 5). La página muestra el estado por norma, el avance por proceso, la evolución entre evaluaciones (cada una se calcula con sus respuestas, para que sean comparables) y las brechas pendientes con filtros. Las normas sin evaluar aparecen como «No iniciado». Se advierte cuando hay ítems «Cumple» sin evidencia.
+- **Evaluación cerrada: valor guardado y recalculado.** La lista de verificación y el historial muestran el porcentaje y el estado guardados al cerrar. El tablero y los reportes los recalculan con la lista vigente, así que, si la lista cambia después del cierre, la misma evaluación puede mostrar valores distintos. El historial que pide RF-14 se guarda; lo que esas dos pantallas no cumplen es el criterio de la especificación de conservar el porcentaje y el estado del cierre. Es una limitación conocida de la versión 1.0.
 - **Gráficos.** `src/components/tablero/grafico-cumplimiento.tsx` usa Recharts. Cada gráfico va acompañado de una tabla con los mismos datos, para que se pueda leer sin verlo (RNF-07).
 - **Reportes.** `obtenerReporte` reúne organización, norma, fecha, responsable, porcentaje, estado, respuestas, evidencias y brechas, con el porcentaje calculado con las respuestas actuales, igual que el tablero. La ruta `/reportes/[evaluacionId]/pdf` dibuja el PDF con `@react-pdf/renderer`, y `/reportes/[evaluacionId]/xlsx` genera la hoja de cálculo con `write-excel-file`, en tres hojas (resumen, respuestas y brechas). En el XLSX todo el texto va como cadena, para que Excel no interprete como fórmula un valor que una persona escribió empezando por `=`, `+`, `-` o `@`.
 
@@ -227,7 +230,7 @@ La configuración detallada y las variables de entorno están en `docs/evidencia
 
 ## 7. Estado de implementación
 
-Comprobado en `main` (commit `f1f77d6`, 8 de diciembre de 2026) revisando que existan las rutas, los servicios y los módulos de dominio que se citan. Esta tabla dice qué **existe** en el código; el resultado de las pruebas está en `docs/evidencias/11-informe-pruebas.md`. **Debe volver a comprobarse si `main` cambia antes de entregar.**
+Comprobado en `main` (commit `3a43e32`, 13 de diciembre de 2026; mismo código que `f1f77d6`) revisando que existan las rutas, los servicios y los módulos de dominio que se citan. Esta tabla dice qué **existe** en el código; el resultado de las pruebas está en `docs/evidencias/11-informe-pruebas.md`.
 
 | Módulo | Estado en `main` |
 |---|---|
@@ -240,7 +243,7 @@ Comprobado en `main` (commit `f1f77d6`, 8 de diciembre de 2026) revisando que ex
 | M5 Tablero y brechas | Rutas `/tablero` y `/tablero/[organizacionId]` presentes |
 | M6 Reportes PDF y XLSX | Rutas `/reportes/[evaluacionId]/pdf` y `/xlsx` presentes |
 | M7 Administración | `/admin/usuarios` y `/admin/contenido` presentes |
-| Contenido de las 14 partes | 12 JSON en `content/iso-29110/`. Faltan `29110-5-1-2` y `29110-5-1-4` (SAR-06) |
+| Contenido de las 14 partes | 14 JSON de normas más `familia.json` en `content/iso-29110/` |
 
 Las bibliotecas de gráficos y reportes (`recharts`, `@react-pdf/renderer`, `write-excel-file`) ya las usa el código: la primera en `src/components/tablero/grafico-cumplimiento.tsx`, y las otras dos en `src/components/reportes/reporte-pdf.tsx`, `src/app/reportes/` y `src/services/reportes.ts`.
 

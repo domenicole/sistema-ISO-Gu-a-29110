@@ -6,7 +6,7 @@
 | Producto de trabajo | Diseño de la base de datos y diagrama E-R (IS.3) |
 | Responsable | Doménica (DIS y LT) |
 | Fuente | `supabase/migrations/` (6 archivos) y `docs/CONTEXTO.md`, sección 6 |
-| Estado del documento | Borrador sin revisión (ver `docs/evidencias/08-diseno-software.md`) |
+| Estado del documento | Revisado por la pareja (Jeancarlo) el 13 de diciembre de 2026; correcciones aplicadas, falta su conformidad (`docs/evidencias/08-diseno-software.md`, sección 3) |
 
 > **Uso de IA.** Este borrador lo redactó Claude Code (IA) a partir de las migraciones del repositorio. Cada tabla, columna y regla de este documento sale de un archivo SQL. Lo que no pudo comprobarse lleva la marca `POR VERIFICAR`. Debe revisarlo una persona del equipo antes de entregarlo.
 
@@ -43,6 +43,8 @@ Los nombres de tablas y columnas van en español y en `snake_case`. Todas las ta
 | `evaluaciones` → `respuestas` | 1 a muchas | Se borran sus respuestas | Una evaluación reúne una respuesta por cada ítem contestado |
 | `items` → `respuestas` | 1 a muchas | **No se puede** borrar un ítem con respuestas | Un ítem se responde en muchas evaluaciones |
 | `respuestas` → `evidencias` | 1 a muchas | Se borran sus evidencias | Una respuesta se respalda con archivos o enlaces |
+
+Las dos claves hacia `usuarios` usan el comportamiento por defecto (`NO ACTION`); las demás que impiden borrar son `ON DELETE RESTRICT`. El efecto es el mismo.
 
 Una fila de `respuestas` solo existe si la persona contestó ese ítem: un ítem sin responder no tiene fila, pero sigue contando en el total de la norma (CONTEXTO, sección 5).
 
@@ -152,7 +154,7 @@ Una evaluación de una organización frente a una norma.
 | `fecha` | date | NN, por defecto la fecha actual | Fecha de la evaluación |
 | `porcentaje` | numeric(5,2) | NN, entre 0 y 100, por defecto 0 | Cumplimiento (CONTEXTO, sección 5) |
 | `estado` | text | NN, por defecto `No iniciado`, uno de `No iniciado`, `En inicio`, `En progreso`, `Casi conforme`, `Conforme` | Estado de aplicación |
-| `cerrada` | boolean | NN, por defecto `false` | Una evaluación cerrada conserva su porcentaje y su estado aunque luego cambie la lista, y es de solo lectura (sección 4) |
+| `cerrada` | boolean | NN, por defecto `false` | Una evaluación cerrada conserva guardados su porcentaje y su estado aunque luego cambie la lista, y es de solo lectura (sección 4) |
 | `creado_en` | timestamptz | NN, por defecto `now()` | Fecha y hora de creación |
 
 ### 3.8 `respuestas`
@@ -191,7 +193,7 @@ Las reglas que protegen la coherencia de los datos están en la base y no solo e
 |---|---|---|
 | Una respuesta solo usa ítems de la norma de su evaluación | Disparador `item_de_la_norma` (error `23514`) | `politicas_rls` |
 | Una evaluación o un apartado no cambian de norma, y un ítem no cambia de apartado | Disparadores `norma_fija` y `apartado_fijo` (error `23514`). Hay que borrarlos y crearlos de nuevo | `politicas_rls` |
-| Siempre queda al menos un administrador activo | Disparador `queda_un_administrador`, con un candado para que dos cambios simultáneos no lo burlen (error `23514`) | `ultimo_administrador` |
+| Quitar el rol o desactivar al último administrador activo falla. No cubre el borrado de la cuenta en Auth, que la aplicación no ofrece | Disparador `queda_un_administrador`, con un candado para que dos cambios simultáneos no lo burlen (error `23514`) | `ultimo_administrador` |
 | Una evaluación cerrada no cambia ni se reabre, y no admite altas, cambios ni bajas de sus respuestas y evidencias | Disparadores `cerrada_fija` (sobre `evaluaciones`) y `evaluacion_abierta` (sobre `respuestas` y `evidencias`), error `55000`. Valen también para la clave secreta. No impiden borrar la evaluación completa | `evaluaciones_cerradas` |
 | No se borra una norma, un ítem, una organización ni una familia que ya se usó | `ON DELETE RESTRICT` en las claves foráneas | `esquema_inicial` |
 | Toda cuenta nueva tiene perfil y nace como consultor | Disparador `al_crear_cuenta` sobre `auth.users` | `esquema_inicial` |
@@ -220,29 +222,32 @@ La matriz de permisos por rol está en `docs/CONTEXTO.md`, sección 7.
 
 **Almacén de evidencias.** El bucket `evidencias` es privado, con un máximo de 5 MB por archivo y una lista cerrada de tipos: PDF, PNG, JPG, WEBP, TXT, CSV, DOCX, XLSX y PPTX. No admite HTML ni SVG, que podrían ejecutar código al abrirse. Se sube y se descarga con URL firmada.
 
+**Limitación:** los permisos del bucket no miran si la evaluación está cerrada. Con la API de Storage, un administrador o un evaluador podría borrar o sobrescribir el archivo de una evaluación cerrada.
+
 ## 6. Cambios sobre el modelo base y su justificación
 
-CONTEXTO (sección 6) señala cinco elementos «añadidos sobre el modelo de la guía». El resto son decisiones de diseño del esquema. Todos se justifican por un requisito o una restricción del proyecto.
+El modelo base es la tabla 5 de la guía del docente, «Entidades mínimas del modelo de datos» (Gamboa, 2026), que permite ampliarlo si los cambios se justifican. El esquema conserva sus nueve entidades y todos sus atributos, salvo la contraseña, que no se guarda en `usuarios`. Los cambios se justifican por un requisito o una restricción del proyecto.
 
 | Cambio | Justificación | Requisito |
 |---|---|---|
-| `usuarios` como perfil de `auth.users`, sin guardar la contraseña | La contraseña cifrada la guarda Supabase Auth. El perfil guarda lo propio del sistema: nombre, rol y estado | RNF-03 |
-| `apartados.proceso` y `apartados.actividad` (añadido) | La lista de verificación se organiza por proceso y actividad | RF-06 |
-| `orden` en normas, apartados e ítems (añadido) | El orden de lectura lo decide el contenido, no el orden de inserción ni el alfabético | RF-01, RF-06 |
+| `usuarios` como perfil de `auth.users`, sin guardar la contraseña | La contraseña cifrada la guarda Supabase Auth. El perfil guarda lo propio del sistema: nombre, correo, rol y estado | RNF-03 |
+| `usuarios.activo` (añadido) | Permite desactivar una cuenta sin borrarla | RF-15 |
+| `familias.codigo` (añadido) | La importación del contenido reconoce la familia por su código y no la duplica | Contenido (CONTEXTO, sección 9) |
+| `normas.slug` (añadido) | Es la dirección de cada ficha (`/normas/<slug>`) y la referencia entre normas vinculadas | RF-01, RF-03 |
+| `normas.proposito`, `perfiles`, `contenido_principal` y `normas_vinculadas` (añadidos) | La ficha muestra propósito, perfiles, contenido principal y normas vinculadas. Las tres últimas son listas de textos cortos (`text[]`): una tabla aparte no aportaría nada. `normas_vinculadas` guarda `slug`, que alimenta el mapa | RF-02, RF-03 |
+| `normas.fuentes` (añadido, `jsonb`) | Cada fuente tiene cita y, a veces, una dirección. Se guardan juntas y se validan en la aplicación | RF-02 |
+| `normas.enlace_verificado_el` (añadido) | La aplicación enlaza al documento oficial y no lo copia, por derechos de autor. Se registra cuándo se verificó el enlace | RF-04 |
+| `orden` en `normas` e `items` (añadido; en `apartados` ya estaba) | El orden de lectura lo decide el contenido, no el orden de inserción ni el alfabético | RF-01, RF-06 |
+| `apartados.proceso` y `apartados.actividad` (añadidos) | La lista de verificación se organiza por proceso y actividad | RF-06 |
 | `respuestas.accion_mejora` (añadido) | Cada brecha (ítem NC o P) lleva su acción de mejora | RF-12 |
-| `evaluaciones.cerrada`, con `porcentaje` y `estado` guardados (añadido) | Una evaluación cerrada conserva su resultado aunque cambie la lista, y así se puede comparar el avance | RF-14 |
-| Tabla `familias` y `normas.familia_id` | Otras familias (ISO 9001, ISO/IEC 25010) se registran como filas, sin cambiar código | Extensibilidad |
-| `normas.tipo` y `organizaciones.perfil_objetivo` como texto libre | No fijan los valores de la familia 29110 en la base | Extensibilidad |
-| `perfiles`, `contenido_principal` y `normas_vinculadas` como listas (`text[]`) | Son listas de textos cortos sin atributos propios: una tabla aparte no aportaría nada. `normas_vinculadas` guarda `slug`, que alimenta el mapa | RF-02, RF-03 |
-| `normas.fuentes` como `jsonb` | Cada fuente tiene cita y, a veces, una dirección. Se guardan juntas y se validan en la aplicación | RF-02 |
-| `enlace_oficial`, `tipo_acceso` y `enlace_verificado_el` | La aplicación enlaza al documento oficial y no lo copia, por derechos de autor. Se registra cómo se accede y cuándo se verificó el enlace | RF-04 |
+| `evaluaciones.cerrada` (añadido) | El porcentaje y el estado guardados al cerrar se conservan aunque cambie la lista y son los que muestran la lista y el historial. El tablero y los reportes los recalculan (`arquitectura.md`, sección 5.11) | RF-14 |
+| `creado_en` en `organizaciones`, `evaluaciones` y `evidencias`, y `organizaciones.creado_por` (añadidos) | Registran cuándo se creó cada fila, para ordenarlas, y quién registró la organización | RF-05, RF-14 |
+| `normas.tipo` y `organizaciones.perfil_objetivo` como texto libre | No fijan en la base los valores de la familia 29110 | Extensibilidad |
 | Únicos `(norma_id, codigo)` y `(apartado_id, codigo)` | La importación del contenido es idempotente: se actualiza por código en lugar de duplicar | Contenido (CONTEXTO, sección 9) |
 | `ON DELETE RESTRICT` en lo que ya se evaluó | No se elimina una norma o un ítem que tenga evaluaciones | CONTEXTO, sección 6 |
 | Disparadores de integridad y esquema `privado` | La coherencia no depende de que cada pantalla la compruebe, ni siquiera con la clave secreta | RNF-03 |
 | Índices en las claves foráneas usadas para filtrar y unir | Apoyan que la ficha y la lista carguen en menos de 2 s | RNF-04 |
 | Función `latido()` | Permite una consulta mínima y sin datos para que Supabase no pause el proyecto por inactividad | Riesgo del plan gratuito (CONTEXTO, sección 2) |
-
-`POR VERIFICAR`: la comparación campo a campo con el modelo de la guía del docente, que no está en el repositorio. Cuando se revise la guía, ajustar la columna «Cambio» de esta tabla.
 
 ## 7. Migraciones
 
@@ -263,6 +268,6 @@ Los tipos de TypeScript de la base se generan con `npm run db:types` y quedan en
 
 ## 8. Datos de desarrollo
 
-`supabase/seed.sql` carga una norma ficticia (`DEMO-1`, con 2 apartados y 6 ítems), tres cuentas de prueba (administrador, evaluador y consultor) y una organización de ejemplo con una evaluación de 5 respuestas. Se aplica con `npm run db:reset` en la base **local** y en el CI. Nunca se carga en la nube: sus claves de desarrollo son públicas.
+`supabase/seed.sql` carga una familia y una norma ficticias (`DEMO` y `DEMO-1`, con 2 apartados y 6 ítems), tres cuentas de prueba (administrador, evaluador y consultor) y una organización de ejemplo con una evaluación de 5 respuestas y una evidencia de tipo enlace. Se aplica con `npm run db:reset` en la base **local** y en el CI. Nunca se carga en la nube: sus claves de desarrollo son públicas.
 
 El contenido real de las normas no viene del seed: se importa desde `content/` (ver `arquitectura.md`, sección 5.8).

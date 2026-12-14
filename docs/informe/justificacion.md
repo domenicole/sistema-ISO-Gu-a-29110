@@ -6,8 +6,7 @@
 | Producto de trabajo | Justificación de las tecnologías elegidas (IS.3) |
 | Responsable | Doménica (DIS y LT) |
 | Fuente | `docs/CONTEXTO.md` (sección 2), `package.json`, `supabase/config.jsonc`, `vercel.json` y `.github/workflows/` |
-| Estado del documento | Borrador sin revisión (ver `docs/evidencias/08-diseno-software.md`) |
-
+| Estado del documento | Revisado por la pareja (Jeancarlo) el 13 de diciembre de 2026; correcciones aplicadas, falta su conformidad (`docs/evidencias/08-diseno-software.md`, sección 3) |
 
 ## 1. Criterios de selección
 
@@ -25,7 +24,7 @@ Las tecnologías se eligieron para cumplir estas condiciones del proyecto:
 
 ## 2. Tecnologías elegidas
 
-Las versiones son las de `package.json`, que no cambió entre el 6 y el 8 de diciembre de 2026 (`git diff abf460b f1f77d6 -- package.json` no muestra diferencias).
+Las versiones son las de `package.json`, que no cambió entre el 6 y el 13 de diciembre de 2026 (`git diff abf460b 3a43e32 -- package.json` no muestra diferencias). Las alternativas de la última columna se mencionan como contraste técnico: el equipo no dejó registro de una comparación formal entre ellas.
 
 | Componente | Elección y versión | Por qué | Alternativa frecuente y por qué no |
 |---|---|---|---|
@@ -34,13 +33,14 @@ Las versiones son las de `package.json`, que no cambió entre el 6 y el 8 de dic
 | Estilos | Tailwind CSS 4.3 | Rapidez para el equipo y control de los colores y del contraste en modo claro y oscuro (RNF-07) | Una biblioteca de componentes completa impondría su propio aspecto y su contraste |
 | Base de datos | PostgreSQL 17 (Supabase) | El modelo es relacional: nueve tablas con claves foráneas, restricciones y disparadores que impiden datos incoherentes (`modelo-datos.md`) | Una base de documentos (NoSQL) no impondría esa integridad en la propia base |
 | Cuentas | Supabase Auth | Guarda las contraseñas cifradas y gestiona las sesiones. El equipo no escribe ni almacena credenciales (RNF-03) | Programar el registro, el cifrado y las sesiones propias es un riesgo de seguridad y de tiempo |
+| Cliente de Supabase | `@supabase/supabase-js` 2.120 y `@supabase/ssr` 0.12 | Cliente oficial para consultas, cuentas y archivos, con los tipos de la base. `ssr` guarda la sesión en cookies para el servidor de Next.js | Llamar a la API a mano obligaría a programar la sesión y el refresco del token |
 | Permisos | RLS de PostgreSQL | Los permisos por rol viven en la base: valen aunque alguien llame a la API sin pasar por la aplicación (RNF-03) | Comprobar el rol solo en la aplicación dejaría la base abierta a cualquier otro cliente |
 | Archivos | Supabase Storage (bucket privado) | Mismas cuentas y mismos permisos que la base. Admite subir con URL firmada, que evita el límite de 1 MB de las Server Actions | Guardar archivos en el servidor de la aplicación no es posible en un entorno sin disco persistente |
 | Validación | Zod 4.6 | Un mismo esquema valida los JSON del contenido, los formularios y la entrada de los servicios, y deriva los tipos | Validar a mano en cada lugar duplica reglas |
 | Gráficos | Recharts 3.11 | Se integra con React. Lo usa `src/components/tablero/grafico-cumplimiento.tsx`: cada gráfico va con su tabla de los mismos datos y el porcentaje escrito en cada barra, para que no dependa solo del color (RNF-07) | Dibujar gráficos con SVG propio |
 | Reportes | `@react-pdf/renderer` 4.9 (PDF) y `write-excel-file` 4.1 (XLSX) | Se generan en el servidor (`src/app/reportes/` y `src/services/reportes.ts`), sin depender de programas instalados en el equipo. En el XLSX todo el texto va como cadena, para que Excel no evalúe como fórmula lo que una persona escribió | Generar el PDF desde una captura de pantalla pierde calidad y el texto no se puede seleccionar |
 | Pruebas unitarias y de integración | Vitest 5.1 | Ejecuta TypeScript directamente y es rápido. Las pruebas de integración usan la base local | Jest necesita más configuración para TypeScript y módulos ES |
-| Pruebas de extremo a extremo | Playwright 1.65 y axe-core | Prueba flujos reales en un navegador y por rol. Con axe revisa la accesibilidad de cada página. El reporte HTML sirve de evidencia (IS.4 e IS.5) | Pruebas manuales: no se repiten ni dejan evidencia |
+| Pruebas de extremo a extremo | Playwright 1.65 y `@axe-core/playwright` 4.14 | Prueba flujos reales en un navegador y por rol. Con axe revisa la accesibilidad de cada página. El reporte HTML sirve de evidencia (IS.4 e IS.5) | Pruebas manuales: no se repiten ni dejan evidencia |
 | Reglas de arquitectura | ESLint 10 (`no-restricted-imports`) | Hace fallar `npm run lint` y el CI si una capa importa lo que no debe (RNF-05) | Convenciones escritas sin comprobación automática se olvidan |
 | Despliegue | Vercel, plan Hobby | Gratuito y conectado a GitHub: al fusionar en `main` compila y publica | Alquilar un servidor propio añade administración y costo |
 | Integración continua | GitHub Actions | Gratuito en un repositorio público. Levanta una base local desechable para que las pruebas de integración y E2E se ejecuten de verdad | Un CI externo añadiría otra cuenta y otra configuración |
@@ -53,9 +53,9 @@ Versión mínima de Node.js: 22.20 (`engines` en `package.json`). El CI usa Node
 
 | Riesgo | Efecto | Medida |
 |---|---|---|
-| Supabase pausa los proyectos gratuitos con poca actividad durante 7 días | El sistema deja de responder | Un workflow de GitHub Actions consulta la función `latido()` todos los días. Sus ejecuciones se registran en `docs/evidencias/14-configuracion.md`, sección 7. `POR VERIFICAR`: que una consulta diaria baste para evitar la pausa, lo que solo se sabe observando más de 7 días (DOM-06) |
+| Supabase pausa los proyectos gratuitos con poca actividad durante 7 días | El sistema deja de responder | Un workflow de GitHub Actions consulta la función `latido()` todos los días. Del 8 al 13 de diciembre de 2026 todas sus ejecuciones programadas terminaron con éxito; el registro está en `docs/evidencias/14-configuracion.md`, sección 7 |
 | Las Server Actions aceptan como máximo 1 MB | No se pueden subir evidencias por ahí | Las evidencias se suben directo a Storage con URL firmada (`arquitectura.md`, sección 5.7) |
 | Next.js 16 cambió APIs y convenciones respecto de versiones anteriores | Se puede escribir código que ya no corresponde | `AGENTS.md` obliga a leer la guía de `node_modules/next/dist/docs/` antes de escribir código de Next |
-| Dependencia de un proveedor para cuentas y archivos | Cambiar de proveedor exigiría reescribir esas partes | El esquema son migraciones SQL de PostgreSQL. Las partes propias de Supabase son Auth y Storage, y quedan aisladas en la capa de datos |
+| Dependencia de un proveedor para cuentas y archivos | Cambiar de proveedor exigiría reescribir esas partes | El esquema son migraciones SQL de PostgreSQL. En la aplicación, Auth y Storage quedan aislados en la capa de datos. Las migraciones sí dependen de Supabase (`auth.users`, `auth.uid()`, `storage.*`) y habría que adaptarlas |
 | Los sitios de ISO bloquean a los lectores automáticos | No se pueden comprobar los enlaces oficiales con un programa | Los enlaces se abren a mano y se registra la fecha en `enlace_verificado_el` (JEA-08) |
 | Un secreto filtrado en un repositorio público | Acceso indebido a la base | `.env.local` está ignorado por Git. La clave secreta solo se lee en el servidor (`server-only`). El repositorio no guarda secretos, PDF de normas ni la guía del docente |
