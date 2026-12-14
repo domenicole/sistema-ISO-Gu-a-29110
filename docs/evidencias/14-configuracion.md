@@ -6,10 +6,10 @@
 | Proceso y actividad | Implementación del software (IS), actividad IS.6: integración y entrega |
 | Producto de trabajo | Configuración del software y control de versiones |
 | Responsable | Doménica (LT) |
-| Estado | Borrador. Las líneas base `v1.0` y el respaldo se completan al cierre |
-| Versión descrita | Código de `main` en el commit `f1f77d6` (8 de diciembre de 2026) |
+| Estado | Borrador. Las líneas base `v1.0` y el respaldo de la entrega se completan al cierre |
+| Versión descrita | Código de `main` en el commit `3a43e32` (13 de diciembre de 2026); la aplicación es la misma que en `f1f77d6` |
 
-> **Uso de IA.** Este borrador lo redactó Claude Code (IA) a partir de `docs/CONTEXTO.md` (sección 10), `package.json`, `.github/workflows/`, `vercel.json` y el historial de Git. Lo que aún no ocurrió (etiqueta `v1.0`, respaldo) aparece como `POR COMPLETAR`. Debe revisarlo una persona del equipo antes de entregarlo.
+> **Uso de IA.** Este borrador lo redactó Claude Code (IA) a partir de `docs/CONTEXTO.md` (sección 10), `package.json`, `.github/workflows/`, `vercel.json` y el historial de Git. Lo que aún no ocurrió (etiqueta `v1.0`, respaldo de la entrega) aparece como `POR COMPLETAR`. Debe revisarlo una persona del equipo antes de entregarlo.
 
 ## 1. Elementos de configuración
 
@@ -69,7 +69,7 @@ El CI «calidad» se ejecuta en cada *pull request* y en cada push a `main`: est
 | Dato | Valor |
 |---|---|
 | Versión en `package.json` | `0.1.0` |
-| Etiquetas (*tags*) existentes | Ninguna, al 11 de diciembre de 2026 (`git tag -l` y `git ls-remote --tags origin` no devuelven nada) |
+| Etiquetas (*tags*) existentes | Ninguna, al 13 de diciembre de 2026 (`git tag -l` y `git ls-remote --tags origin` no devuelven nada) |
 | Etiqueta de entrega prevista | `v1.0` |
 
 La entrega será la etiqueta `v1.0`, sobre `main`, después de la última fusión y del congelamiento de código (el plan lo fijó el martes 8 de diciembre, 18:00). `POR DECIDIR`: si se actualiza también la versión de `package.json` a `1.0.0` para que coincida con la etiqueta.
@@ -106,11 +106,11 @@ Comprobaciones que se repiten antes de entregar. Marcar solo las que se ejecutar
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
-| `main` compila y pasa el CI | Pestaña «Actions» de GitHub, ejecución más reciente en `main` | **Cumple (11 dic 2026).** La ejecución «CI» del push `f1f77d6` terminó en `success` (8 dic 2026, 16:54 UTC). Se consultó la API pública de GitHub Actions |
-| La producción corresponde a `main` | Despliegue más reciente en Vercel y su commit | **Cumple (11 dic 2026).** El estado «Vercel» del commit `f1f77d6` es `success` («Deployment has completed», 8 dic 2026, 16:54 UTC) |
+| `main` compila y pasa el CI | Pestaña «Actions» de GitHub, ejecución más reciente en `main` | **Cumple (13 dic 2026).** La ejecución «CI» del push `3a43e32` terminó en `success` (13 dic 2026, 14:53 UTC). Se consultó la API pública de GitHub Actions |
+| La producción corresponde a `main` | Despliegue más reciente en Vercel y su commit | **Cumple (13 dic 2026).** El estado «Vercel» del commit `3a43e32` es `success` («Deployment has completed», 13 dic 2026, 14:50 UTC) |
 | La base de la nube tiene todas las migraciones | `npx supabase db push --remote --dry-run` no lista migraciones pendientes | **Cumple (11 dic 2026).** Faltaba `20261206183000_evaluaciones_cerradas`; se aplicó y el dry-run respondió «Remote database is up to date» |
-| El contenido de la nube coincide con `content/` | `npm run content:import` con la base de la nube, tras comprobar la URL | **Parcial (11 dic 2026).** Se importaron las 12 normas que tienen JSON (108 ítems). No hay JSON de `29110-5-1-2` ni de `29110-5-1-4` (SAR-06). En 4 JSON (5-3, 5-4, 5-6-1 y 5-6-2) `enlaceVerificadoEl` es `null` hasta que se abran los enlaces a mano |
-| El workflow «Mantener Supabase activo» se ejecuta cada día | Pestaña «Actions», ejecuciones con evento `schedule` | **Se ejecuta (11 dic 2026).** Hay ejecuciones programadas con resultado `success` el 8, 9, 10 y 11 de diciembre de 2026. `POR VERIFICAR`: que una consulta diaria evite la pausa, lo que solo se sabe observando más de 7 días |
-| El repositorio no contiene secretos ni PDF de normas | Revisión del historial reciente y de `.gitignore` | POR COMPLETAR |
+| El contenido de la nube coincide con `content/` | `npm run content:import` con la base de la nube, tras comprobar la URL | **Cumple (13 dic 2026).** Se importaron las 14 normas (57 apartados y 190 ítems). Una comparación posterior, de solo lectura, entre la nube y `content/` no encontró diferencias. En la nube había 0 evaluaciones |
+| El workflow «Mantener Supabase activo» se ejecuta cada día | Pestaña «Actions», ejecuciones con evento `schedule` | **Se ejecuta (13 dic 2026).** Hay ejecuciones programadas con resultado `success` cada día del 8 al 13 de diciembre de 2026. En esos días el proyecto tuvo además uso normal, así que el periodo no permite atribuir solo a esta consulta que no se pausara |
+| El repositorio no contiene secretos ni PDF de normas | Revisión del historial reciente y de `.gitignore` | **Cumple (13 dic 2026).** En el historial de todas las ramas, los únicos PDF son los de `docs/entregables/` y el único archivo `.env*` es `.env.example`. Una búsqueda por patrón de claves de Supabase (`sb_secret_` y JWT) no encontró ninguna |
 | Los commits de las 4 personas aparecen con su identidad | `git shortlog -sne origin/main` | **Hecho (11 dic 2026), con una observación.** Aparecen las 4 personas, cada una con su propio correo, y no se encontraron commits con el correo de otra. Tres integrantes figuran además con dos nombres de visualización para un mismo correo. `POR DECIDIR`: si se unifican con un archivo `.mailmap`, que no reescribe el historial |
-| Existe la etiqueta `v1.0` y el respaldo | Ver sección 4 y `docs/evidencias/06-respaldo.md` | POR COMPLETAR (no hay etiqueta ni respaldo todavía) |
+| Existe la etiqueta `v1.0` y el respaldo | Ver sección 4 y `docs/evidencias/06-respaldo.md` | **Parcial (13 dic 2026).** Hay un respaldo intermedio (`06-respaldo.md`). Faltan la etiqueta y el respaldo de la entrega |

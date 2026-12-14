@@ -5,7 +5,7 @@
 | Proyecto | ISO-Guía 29110 (Aseguramiento de la Calidad del Software, ESPE) |
 | Documento | Manual técnico de instalación y operación (RNF-05, RNF-06) |
 | Responsables | Doménica y Saray (entregable 5) |
-| Versión descrita | Código de `main` en el commit `f1f77d6` (8 de diciembre de 2026) |
+| Versión descrita | Código de `main` en el commit `3a43e32` (13 de diciembre de 2026); la aplicación es la misma que en `f1f77d6` |
 | Estado | Borrador. **No se da por terminado hasta que otra persona lo siga sola** y registre el resultado en la sección 9 (DAN-08) |
 
 > **Uso de IA.** Este borrador lo redactó Claude Code (IA) a partir de `README.md`, `package.json`, `.env.example`, `supabase/config.jsonc` y los workflows del repositorio. Los comandos salen de esos archivos. Los pasos que no se han ejecutado de principio a fin en un equipo nuevo llevan la marca `POR VERIFICAR`. Debe revisarlo una persona del equipo antes de entregarlo.
@@ -24,7 +24,7 @@ El sistema es una aplicación web (Next.js) que usa Supabase como base de datos,
 | Node.js | 22.20 o superior (recomendado 24) | Ejecutar la aplicación y las pruebas | `node -v` |
 | npm | El que trae Node | Instalar dependencias | `npm -v` |
 | Git | Cualquiera reciente | Descargar el código | `git --version` |
-| Docker Desktop | Cualquiera reciente, **abierto y en marcha** | Base de datos local (Supabase) | `docker --version` y que el icono de Docker indique que está en ejecución |
+| Docker Desktop (en Linux basta Docker Engine) | Cualquiera reciente, **abierto y en marcha** | Base de datos local (Supabase) | `docker --version` y que el icono de Docker indique que está en ejecución |
 | Un navegador | Chrome, Edge o Firefox actuales | Usar el sistema | — |
 
 Opcionales: Python y *graphify* (mapa del código para trabajar con Claude Code; ver `README.md`) y Claude Code.
@@ -84,15 +84,17 @@ npx supabase status -o env
 
 `SUPABASE_SECRET_KEY` solo se usa en el servidor. Nunca lleva el prefijo `NEXT_PUBLIC_`.
 
+Completa el archivo **antes** de `npm run build`: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar y, si faltan, todas las páginas responden 500.
+
 **Paso 7. Cargar el contenido real de las normas.** La base local trae solo una norma de ejemplo (`DEMO-1`). Para cargar las normas de `content/iso-29110/`:
 
 ```bash
 npm run content:import
 ```
 
-Este comando escribe en la base a la que apunte `.env.local`. Antes de ejecutarlo comprueba que `NEXT_PUBLIC_SUPABASE_URL` empiece por `http://127.0.0.1`. La importación es repetible: actualiza por código y nunca borra ítems que ya tengan respuestas.
+Este comando escribe en la base a la que apunte `.env.local`. Antes de ejecutarlo comprueba que `NEXT_PUBLIC_SUPABASE_URL` empiece por `http://127.0.0.1`. La importación es repetible: actualiza por código. En las normas que vienen de un JSON sobrescribe lo cambiado desde administración y borra los apartados e ítems que no estén en el archivo, salvo los ítems con respuestas.
 
-Al terminar imprime una línea por norma y «Importación terminada». Con el contenido actual de `main` son **12 normas** (serán 14 cuando entren la 5-1-2 y la 5-1-4). Los avisos «`29110-5-1-2` todavía no tiene archivo» son normales mientras falte esa norma; no son un error.
+Al terminar imprime una línea por norma y «Importación terminada». Con el contenido actual de `main` son **14 normas** y no debe salir ningún «Aviso». En local, la norma de ejemplo `DEMO-1` sigue apareciendo junto a ellas.
 
 **Paso 8. Iniciar la aplicación.**
 
@@ -186,7 +188,7 @@ La hace una sola persona del equipo (Doménica). Necesita cuentas en Supabase, V
 |---|---|
 | Crear o desactivar cuentas, cambiar roles | `/admin/usuarios` (administrador). Siempre debe quedar un administrador activo |
 | Agregar, editar o quitar normas, apartados e ítems | `/admin/contenido` (administrador) |
-| Cargar contenido desde JSON | `npm run content:import`, con `.env.local` apuntando a la base de destino |
+| Cargar contenido desde JSON | `npm run content:import`, con `.env.local` apuntando a la base de destino. Sobrescribe lo editado en administración (paso 7) |
 | Comprobar los enlaces oficiales | `npm run content:links`. Los sitios de ISO bloquean a los lectores automáticos: los bloqueados se abren a mano |
 | Recrear la base local | `npm run db:reset` |
 | Apagar la base local | `npm run db:stop` |

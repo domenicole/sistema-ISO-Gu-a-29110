@@ -48,8 +48,6 @@ Prueba manual hecha por Danny el 7 de diciembre de 2026 en su propio equipo. Se 
 | Comprobación: `npm run test` | 315 aprobadas y 23 omitidas (las de integración, que piden las variables en el entorno de la terminal) |
 | Comprobación: `npm run build` y `next start` | Compila; `/login` responde 200 y `/` redirige a `/login` |
 
-**Observación.** En el primer intento se compiló antes de completar `.env.local` y todas las páginas respondieron 500 con el mensaje «Falta la variable NEXT_PUBLIC_SUPABASE_URL». No es un defecto: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar, así que hay que completar `.env.local` **antes** de `npm run build`. El manual técnico debería decirlo de forma explícita.
+**Observación.** En el primer intento se compiló antes de completar `.env.local` y todas las páginas respondieron 500 con el mensaje «Falta la variable NEXT_PUBLIC_SUPABASE_URL». No es un defecto: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar, así que hay que completar `.env.local` **antes** de `npm run build`. El manual técnico, redactado después de esta prueba, lo advierte en su paso 6.
 
 **Resultado.** Aprobado con la guía del README. La suite completa con base local (`npm run verify` con `CI=1`) también pasa en este equipo: 338 pruebas de Vitest y 100 de Playwright.
-
-**Pendiente.** El plan pide repetir la instalación siguiendo solo el manual técnico (DOM-09), que aún no existe. Esa repetición queda **POR VERIFICAR**.

@@ -7,7 +7,7 @@ Este capítulo resume qué debe hacer ISO-Guía 29110 y cómo se obtuvieron sus 
 
 ## Origen
 
-Los requisitos salen de la guía del trabajo entregada por el docente. El equipo los resumió con sus propias palabras en `docs/CONTEXTO.md` el 5 de diciembre de 2026, primer día del proyecto, y les asignó un identificador (RF para los funcionales, RNF para los no funcionales). Donde la guía no definía un caso, por ejemplo cómo clasificar un porcentaje de 39,5 %, el equipo tomó una decisión y la dejó escrita para el informe y las pruebas.
+Los requisitos salen de la guía del trabajo entregada por el docente (Gamboa, 2026). El equipo los resumió con sus propias palabras en `docs/CONTEXTO.md` el 5 de diciembre de 2026, primer día del proyecto, y les asignó un identificador (RF para los funcionales, RNF para los no funcionales). Donde la guía no definía un caso, por ejemplo cómo clasificar un porcentaje de 39,5 %, el equipo tomó una decisión y la dejó escrita para el informe y las pruebas.
 
 Siguiendo el Perfil Básico de ISO/IEC 29110 (actividad IS.2), la especificación la redacta el analista (AN), la verifica el equipo y la valida el cliente (CL).
 
@@ -55,4 +55,4 @@ El porcentaje se traduce en un estado: No iniciado, En inicio (hasta 39 %), En p
 
 Cada requisito tiene al menos un caso de prueba automatizado o manual (ver el capítulo de pruebas).
 
-El equipo verifica la especificación y el cliente, Danny Ayuquina (acuerdo A6 del acta de inicio), la valida. Ambas revisiones están **POR VERIFICAR**: se registran en las secciones 8 y 9 de la especificación con la fecha y el resultado reales.
+El equipo verifica la especificación y el cliente, Danny Ayuquina (acuerdo A6 del acta de inicio), la valida. El resultado de cada revisión se registra, con su fecha, en las secciones 8 y 9 de la especificación.
