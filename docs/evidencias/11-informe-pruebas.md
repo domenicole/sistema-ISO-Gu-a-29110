@@ -104,3 +104,22 @@ D-01 y D-02 son defectos del producto o de su entorno. D-03 y D-04 son defectos 
 ## 6. Conclusión
 
 El producto cumple los criterios de aceptación de la sección 4 de los casos de prueba: todas las pruebas automatizadas aprueban con la base local activa y ninguna se omite, axe no reporta violaciones y cada defecto queda registrado con su corrección y su prueba. La cobertura de líneas es del 97,44 %. Falta la aceptación del cliente, que se registra en [`15-acta-aceptacion.md`](15-acta-aceptacion.md).
+
+## 7. Repetición sobre `main` (13 de diciembre de 2026)
+
+Con todas las tareas ya fusionadas, se repitió la ejecución en un clon nuevo de `main` (commit `3a43e32`) y con la base local recreada desde cero, siguiendo el manual técnico. El entorno es el de la sección 1. El registro completo está en la sección 9 del manual.
+
+| Etapa | Resultado |
+|---|---|
+| Lint, tipos y compilación | Sin errores |
+| Vitest | 25 archivos, **342 pruebas aprobadas** (4 más que el 7 de diciembre), ninguna omitida |
+| Playwright con `CI=1` | **100 pruebas aprobadas** en 4,5 min |
+| Playwright sin `CI=1` (como dice hoy el manual) | 55 aprobadas, 23 fallidas por tiempo de espera y 22 sin ejecutar |
+
+La cobertura no se volvió a medir en esta ejecución.
+
+| # | Defecto | Cómo se detectó | Corrección | Estado |
+|---|---|---|---|---|
+| D-05 | El manual técnico (sección 5) indica `npm run verify` sin `CI=1`. Así Playwright prueba contra el servidor de desarrollo y en paralelo, y muchas pruebas agotan el tiempo | Prueba de instalación con el manual (CP-26) | Escribir `CI=1 npm run verify` en la sección 5 y agregar el síntoma a la sección 8 | **Abierto**, de documentación. Corresponde a DOM-09 |
+
+El producto no tiene defectos abiertos. Queda abierto D-05, que es un defecto de documentación.
