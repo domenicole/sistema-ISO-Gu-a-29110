@@ -54,3 +54,11 @@ En la captura aparece también la norma «DEMO-1», un dato de prueba que las pr
 | `ISO-Guia-29110-presentacion.pdf` | La misma presentación en PDF |
 
 El contenido sigue [`docs/presentacion/diapositivas.md`](../presentacion/diapositivas.md) y la demostración, [`docs/presentacion/guion-demo.md`](../presentacion/guion-demo.md). Las cifras de pruebas se copian del informe de pruebas del 7 de diciembre ([`11-informe-pruebas.md`](../evidencias/11-informe-pruebas.md)) y las capturas son las del manual de usuario ([`docs/manuales/capturas/`](../manuales/capturas/)). Las diapositivas no contienen texto de las normas ISO.
+
+# Carpeta de evidencias del Perfil Básico (entregable 4)
+
+| Archivo | Qué es |
+|---|---|
+| `evidencias-perfil-basico.pdf` | Los 15 productos de trabajo de [`docs/evidencias/`](../evidencias/) en un solo PDF, con portada e índice |
+
+Reproduce los Markdown de la carpeta tal como quedaron al cierre del 14 de diciembre de 2026, con el acta de aceptación firmada. Los enlaces del PDF llevan a cada archivo en GitHub.
