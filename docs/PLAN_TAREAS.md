@@ -299,7 +299,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `feat(dominio): cálculo de cumplimiento y estados` · `test(dominio): casos límite del cálculo`
 
 ### DAN-02 · Tablero de estado (M5, RF-09, RF-11)
-- [x] Dom 6 · Depende de DOM-02, DAN-01 · **Hecho (Lun 7):** `/tablero` y `/tablero/[organizacionId]`. El porcentaje se calcula con las respuestas actuales de la última evaluación de cada norma (la organización suma C, P, T y NA, que no se guardan). Con los datos de desarrollo da 50 % «En progreso»; «Gestión de ejemplo» 83,33 % y «Implementación de ejemplo» 0 %, igual que el cálculo a mano (prueba unitaria). POR VERIFICAR: revisión visual con Supabase local
+- [x] Dom 6 · Depende de DOM-02, DAN-01 · **Hecho (Lun 7):** `/tablero` y `/tablero/[organizacionId]`. El porcentaje se calcula con las respuestas actuales de la última evaluación de cada norma (la organización suma C, P, T y NA, que no se guardan). Con los datos de desarrollo da 50 % «En progreso»; «Gestión de ejemplo» 83,33 % y «Implementación de ejemplo» 0 %, igual que el cálculo a mano (prueba unitaria). Revisión visual con Supabase local hecha el 7 de diciembre (DAN-07 y DAN-08): encontró el desbordamiento de los filtros de brechas, ya corregido, y la captura está en `docs/entregables/tablero-ejemplo.png`
 - Archivos: `src/app/tablero/`, `src/{services,repositories}/tablero.ts`
 - Qué hacer: indicadores por organización y por norma con porcentaje y estado, avance por proceso, gráficos con Recharts; los gráficos tienen alternativa en tabla y no dependen solo del color. Normas sin evaluación aparecen como «No iniciado».
 - Terminado cuando: los números coinciden con un cálculo hecho a mano sobre los datos de desarrollo.
@@ -317,7 +317,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (1): `feat(historial): comparación del avance en el tiempo`
 
 ### DAN-05 · Reportes (M6, RF-13)
-- [x] Lun 7 · Depende de DAN-02 · **Hecho (Lun 7):** `/reportes/[evaluacionId]/pdf` y `/xlsx`, con enlaces en «Estado por norma» del tablero. Se comprobó con datos de muestra que el PDF muestra tildes, «ñ» y «« »», y que el XLSX no tiene fórmulas (todo el texto va como String). No hizo falta `repositories/reportes.ts`: se reutiliza `obtenerEvaluacion` (SAR). POR VERIFICAR: descarga real con sesión contra Supabase
+- [x] Lun 7 · Depende de DAN-02 · **Hecho (Lun 7):** `/reportes/[evaluacionId]/pdf` y `/xlsx`, con enlaces en «Estado por norma» del tablero. Se comprobó con datos de muestra que el PDF muestra tildes, «ñ» y «« »», y que el XLSX no tiene fórmulas (todo el texto va como String). No hizo falta `repositories/reportes.ts`: se reutiliza `obtenerEvaluacion` (SAR). Descarga real con sesión contra Supabase local comprobada el 7 de diciembre: el PDF y el XLSX de `docs/entregables/` salen de ella
 - Archivos: `src/app/reportes/`, `src/{services,repositories}/reportes.ts`
 - Qué hacer: PDF y XLSX por evaluación con organización, norma, **fecha, responsable**, porcentaje, estado, respuestas, evidencias y brechas. Leer la documentación de `write-excel-file` instalada (usar `write-excel-file/node`). Evitar fórmulas inyectadas en celdas.
 - Terminado cuando: ambos archivos abren, muestran tildes correctamente y exigen sesión.
@@ -337,7 +337,7 @@ Los 20 commits son una referencia de equilibrio, no una cuota para rellenar: si 
 - Commits (2): `test(e2e): tablero y reportes` · `test: rendimiento y accesibilidad`
 
 ### DAN-08 · Informe de pruebas, portabilidad y cierre
-- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9 · **Avance (Lun 7):** casos CP-01 a CP-28, informe con resultados reales (Vitest 338, Playwright 100, cobertura de líneas 97,44 %, 4 defectos corregidos), portabilidad aprobada con el README en un clon limpio, y reporte PDF/XLSX de la VSE ficticia generado por el sistema (65,38 %, igual al cálculo a mano). **Falta:** la firma del cliente en `15-acta-aceptacion.md` (Mié 9) y repetir la instalación solo con el manual técnico, que ya existe (DOM-09), y registrar el resultado en su sección 9 (POR VERIFICAR)
+- [ ] Casos de prueba Lun 7 · resto Mar 8 · Acta firmada Mié 9 · **Avance (Lun 7):** casos CP-01 a CP-28, informe con resultados reales (Vitest 338, Playwright 100, cobertura de líneas 97,44 %, 4 defectos corregidos), portabilidad aprobada con el README en un clon limpio, y reporte PDF/XLSX de la VSE ficticia generado por el sistema (65,38 %, igual al cálculo a mano). **Avance (Dom 13):** instalación repetida siguiendo solo el manual técnico, en un clon nuevo de `main` y con la base desde cero; registrada en su sección 9. Los pasos 1 a 8 y la sección 4 salen bien; Vitest 342 y E2E 100 con `CI=1`. Sin `CI=1`, como dice hoy la sección 5, fallan 23 E2E por tiempo de espera: D-05, defecto de documentación para DOM-09. **Falta:** la firma del cliente en `15-acta-aceptacion.md`
 - Archivos: `docs/evidencias/{10-casos-prueba,11-informe-pruebas,15-acta-aceptacion}.md`, `docs/informe/pruebas.md`, `docs/entregables/`
 - Qué hacer:
   - Casos y procedimientos de prueba por requisito (IS.5).

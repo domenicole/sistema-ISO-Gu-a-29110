@@ -51,3 +51,16 @@ Prueba manual hecha por Danny el 7 de diciembre de 2026 en su propio equipo. Se 
 **Observación.** En el primer intento se compiló antes de completar `.env.local` y todas las páginas respondieron 500 con el mensaje «Falta la variable NEXT_PUBLIC_SUPABASE_URL». No es un defecto: Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar, así que hay que completar `.env.local` **antes** de `npm run build`. El manual técnico, redactado después de esta prueba, lo advierte en su paso 6.
 
 **Resultado.** Aprobado con la guía del README. La suite completa con base local (`npm run verify` con `CI=1`) también pasa en este equipo: 338 pruebas de Vitest y 100 de Playwright.
+
+### Repetición con el manual técnico (13 de diciembre de 2026)
+
+La instalación se repitió siguiendo solo [`docs/manuales/manual-tecnico.md`](../manuales/manual-tecnico.md) (DOM-09), con un clon nuevo de `main` (commit `3a43e32`) y la base local recreada desde cero. El registro completo está en la sección 9 del manual.
+
+| Parte del manual | Resultado |
+|---|---|
+| Sección 3, pasos 1 a 8 | Correctos. Se importaron 14 normas |
+| Sección 4, los 5 puntos de comprobación | Cumplidos |
+| Sección 5, `npm run verify` tal como está escrito | Lint, tipos, Vitest (342) y compilación pasan. Playwright: 23 fallidas por tiempo de espera, porque sin `CI=1` prueba contra `npm run dev` y en paralelo |
+| Sección 5 con `CI=1` | Las 100 E2E pasan |
+
+**Resultado.** RNF-06 se cumple: el sistema se instala y funciona en otro equipo siguiendo el manual técnico. Queda una corrección para el manual: la sección 5 debe indicar `CI=1`. No es un defecto del producto, sino de la documentación.
