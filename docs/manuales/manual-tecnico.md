@@ -177,6 +177,15 @@ La hace una sola persona del equipo (Doménica). Necesita cuentas en Supabase, V
    4. Entrar al sistema con esa cuenta: debe ver el grupo «Administración». Las cuentas siguientes se crean desde `/admin/usuarios`.
 
    El procedimiento se comprobó el 14 de diciembre de 2026 en la base local. La cuenta se creó confirmada con la API de administración de Auth, que es la operación que ejecuta el panel. El perfil nació como consultor y, después de cambiar el rol, la cuenta entró, vio «Administración» y abrió `/admin/usuarios`.
+
+   **En este proyecto.** Doménica creó la primera cuenta de administrador de la nube el 5 de diciembre de 2026 desde el panel de Supabase. En «Authentication → Users → Add user → Create new user» ingresó el correo y la contraseña, con «Auto Confirm User» marcado. Después, en «SQL Editor», asignó el rol y el nombre del perfil:
+
+   ```sql
+   update public.usuarios set rol = 'administrador', nombre = 'Nombre visible'
+   where correo = 'correo-de-la-cuenta';
+   ```
+
+   Una consulta de solo lectura del 11 de diciembre de 2026 mostró que la cuenta no se creó desde `/admin/usuarios`, que quedó confirmada sin invitación y que su rol se cambió después.
 5. Cargar el contenido: poner en `.env.local` los datos **de la nube**, comprobar que la URL sea la del proyecto y ejecutar `npm run content:import`.
 
 ### 6.2 Aplicación (Vercel)
