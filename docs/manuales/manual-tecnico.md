@@ -213,18 +213,27 @@ Un JSON de contenido fusionado a `main` **no actualiza producción** por sí sol
 
 ## 9. Registro de la prueba de instalación (DAN-08, RNF-06)
 
-El manual se da por validado cuando una persona distinta de quien lo escribió lo sigue **sin ayuda** y deja el resultado aquí, con la fecha real. **Todavía no se ha registrado ninguna prueba.**
+El manual se da por validado cuando una persona distinta de quien lo escribió lo sigue **sin ayuda** y deja el resultado aquí, con la fecha real.
 
 | Dato | Valor |
 |---|---|
-| Quién instaló | POR COMPLETAR |
-| Fecha | POR COMPLETAR |
-| Sistema operativo | POR COMPLETAR |
-| Versión de Node.js | POR COMPLETAR |
-| Pasos que se siguieron sin ayuda | POR COMPLETAR |
-| ¿Se cumplieron los 5 puntos de la sección 4? | POR COMPLETAR |
-| ¿Pasó `npm run verify` con la base local? | POR COMPLETAR |
-| Problemas encontrados y cómo se corrigió el manual | POR COMPLETAR |
+| Quién instaló | Danny Ayuquina, en su propio equipo. Los comandos se ejecutaron con Claude Code siguiendo solo el texto de este manual (ver la declaración de uso de IA del informe) |
+| Fecha | 13 de diciembre de 2026 |
+| Sistema operativo | Windows 11 Pro 10.0.26300, con Git Bash |
+| Versión de Node.js | 24.15.0 (npm 11.12.1). Además: Git 2.53.0, Docker 29.8.2 y Supabase CLI 3.5.0 |
+| Pasos que se siguieron sin ayuda | Sección 3, pasos 1 a 8, en un clon nuevo de GitHub (`main`, commit `3a43e32`) y con la base local recreada desde cero. `npm ci` instaló 509 paquetes en 2 min, `npm run db:start` aplicó las 6 migraciones y el seed en 43 s, `npm run content:import` cargó **14 normas** y `npm run dev` llevó a `/login`. Después se siguieron las secciones 4 y 5 |
+| ¿Se cumplieron los 5 puntos de la sección 4? | Sí, los 5. Además, el evaluador y el consultor no ven el grupo «Administración» |
+| ¿Pasó `npm run verify` con la base local? | **No con el comando tal como está escrito en la sección 5.** Pasaron lint, tipos, Vitest (342 pruebas, ninguna omitida) y la compilación, pero en Playwright hubo 55 aprobadas, 23 fallidas y 22 sin ejecutar, todas las fallidas por tiempo de espera. **Sí con `CI=1`:** al repetir `npm run test:e2e` con `CI=1` en el mismo clon y la misma base pasaron las **100** pruebas en 4,5 min |
+| Problemas encontrados y cómo se corrigió el manual | Ver la lista siguiente. Las correcciones las hace quien mantiene el manual (DOM-09); aquí solo se registran |
+
+Problemas encontrados:
+
+1. **Sección 5: `npm run verify` necesita `CI=1`.** Sin esa variable, Playwright prueba contra `npm run dev`, que compila cada página la primera vez que se abre, y ejecuta varias pruebas en paralelo; por eso se agota el tiempo. Con `CI=1` usa la compilación de producción (`npm run start`) y un solo proceso, igual que el CI de GitHub, que define `CI` por su cuenta. Corrección propuesta: en el bloque de la sección 5, escribir `CI=1 npm run verify`, y añadir en la sección 8 el síntoma «muchas E2E fallan por tiempo de espera».
+2. **Paso 7: el número de normas cambió.** El manual dice que son 12 y que serán 14 cuando entren la 5-1-2 y la 5-1-4. Ya entraron: la importación muestra 14 normas y no aparece ningún aviso «todavía no tiene archivo».
+3. **Compilación para producción.** Si se ejecuta `npm run build` antes de completar `.env.local`, todas las páginas responden 500 con «Falta la variable NEXT_PUBLIC_SUPABASE_URL…», aunque después se complete el archivo. Next.js incrusta las variables `NEXT_PUBLIC_*` al compilar, así que hay que volver a compilar. Ocurrió en la prueba con el README del 7 de diciembre. Corrección propuesta: una fila en la sección 8.
+4. **No se comprobó la descarga inicial de Docker.** Las imágenes de Supabase ya estaban en el equipo, así que no se pudo medir lo que dice el paso 5 («la primera vez descarga las imágenes»).
+
+**Resultado:** con este manual, la instalación local funciona en Windows. Los pasos 1 a 8 y los 5 puntos de la sección 4 salen sin ayuda. La sección 5 funciona solo si se agrega `CI=1` (problema 1).
 
 ## 10. Comandos de referencia
 
