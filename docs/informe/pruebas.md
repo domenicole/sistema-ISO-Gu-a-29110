@@ -60,7 +60,7 @@ La instalación se repitió siguiendo solo [`docs/manuales/manual-tecnico.md`](.
 |---|---|
 | Sección 3, pasos 1 a 8 | Correctos. Se importaron 14 normas |
 | Sección 4, los 5 puntos de comprobación | Cumplidos |
-| Sección 5, `npm run verify` tal como está escrito | Lint, tipos, Vitest (342) y compilación pasan. Playwright: 23 fallidas por tiempo de espera, porque sin `CI=1` prueba contra `npm run dev` y en paralelo |
-| Sección 5 con `CI=1` | Las 100 E2E pasan |
+| Sección 5, `npm run verify` con el texto del 13 de diciembre (sin `CI=1`) | Lint, tipos, Vitest (342) y compilación pasan. Playwright: 23 fallidas por tiempo de espera, porque sin `CI=1` prueba contra `npm run dev` y en paralelo |
+| Sección 5 corregida, `CI=1 npm run verify` (14 de diciembre) | Todo pasa: Vitest 342 y Playwright 100 |
 
-**Resultado.** RNF-06 se cumple: el sistema se instala y funciona en otro equipo siguiendo el manual técnico. Queda una corrección para el manual: la sección 5 debe indicar `CI=1`. No es un defecto del producto, sino de la documentación.
+**Resultado.** RNF-06 se cumple: el sistema se instala y funciona en otro equipo siguiendo el manual técnico. La falta de `CI=1` en la sección 5 era un defecto de la documentación, no del producto. Se corrigió en la versión 1.0 del manual (14 de diciembre de 2026) y, con el texto corregido, `verify` pasó completo.
