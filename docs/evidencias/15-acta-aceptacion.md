@@ -3,22 +3,22 @@
 | Campo | Valor |
 |---|---|
 | Producto de trabajo | Registro de aceptación (ISO/IEC 29110, Perfil Básico, actividad GP.4) |
-| Versión | 1.0, preparada para la firma |
+| Versión | 1.1, firmada |
 | Preparó | Danny (PR y pruebas) |
-| Fecha de la reunión de aceptación | ____ / ____ / 2026 |
-| Lugar o medio | ______________________ |
+| Fecha de la reunión de aceptación | 14 / 12 / 2026 |
+| Lugar o medio | Presencial |
 
-> Esta acta se entrega **sin firmar**. Solo la completan y firman el cliente y el equipo en la reunión de aceptación. Hasta entonces la aceptación está **POR VERIFICAR**. El cliente (CL) es Danny Ayuquina, según el acuerdo A6 del [acta de inicio](03-actas/2026-12-05-inicio.md).
+> Acta completada y firmada en la reunión presencial de aceptación del 14 de diciembre de 2026, con el cliente y los cuatro integrantes del equipo. El cliente (CL) es Danny Ayuquina, según el acuerdo A6 del [acta de inicio](03-actas/2026-12-05-inicio.md).
 
 ## 1. Partes
 
 | Rol | Nombre | Firma |
 |---|---|---|
-| Cliente (CL) | | |
-| Gestión del proyecto (GP) · Saray | | |
-| Líder técnico (LT) · Doménica | | |
-| Análisis (AN) · Jeancarlo | | |
-| Pruebas · Danny | | |
+| Cliente (CL) | Danny Mateo Ayuquina Navas | Firmado, 14/12/2026 |
+| Gestión del proyecto (GP) · Saray | Saray Adriana Cañarte Galarza | Firmado, 14/12/2026 |
+| Líder técnico (LT) · Doménica | Doménica Nicole Villagómez Freire | Firmado, 14/12/2026 |
+| Análisis (AN) · Jeancarlo | Jeancarlo Javier Santi Cruz | Firmado, 14/12/2026 |
+| Pruebas · Danny | Danny Mateo Ayuquina Navas | Firmado, 14/12/2026 |
 
 ## 2. Entregables revisados
 
@@ -26,13 +26,13 @@ El cliente marca cada entregable que revisó y anota si lo acepta.
 
 | N.º | Entregable | Dónde se encuentra | Revisado | Aceptado (sí / no / con observaciones) |
 |---|---|---|---|---|
-| 1 | Repositorio con el código fuente | Repositorio de GitHub del proyecto | ☐ | |
-| 2 | Sistema desplegado y cuenta de usuario de prueba | Enlace de producción (entregado aparte) | ☐ | |
-| 3 | Informe técnico | `docs/informe/` | ☐ | |
-| 4 | Evidencias del Perfil Básico | `docs/evidencias/` | ☐ | |
-| 5 | Manuales de usuario y técnico | Ver el plan del proyecto (SAR-08, DOM-09) | ☐ | |
-| 6 | Reporte de una organización de ejemplo generado con el sistema | `docs/entregables/` | ☐ | |
-| 7 | Presentación | Exposición final | ☐ | |
+| 1 | Repositorio con el código fuente | Repositorio de GitHub del proyecto | ☒ | Sí |
+| 2 | Sistema desplegado y cuenta de usuario de prueba | Enlace de producción (entregado aparte) | ☒ | Sí |
+| 3 | Informe técnico | `docs/informe/` | ☒ | Sí |
+| 4 | Evidencias del Perfil Básico | `docs/evidencias/` | ☒ | Sí |
+| 5 | Manuales de usuario y técnico | `docs/manuales/` y sus PDF en `docs/entregables/` | ☒ | Sí |
+| 6 | Reporte de una organización de ejemplo generado con el sistema | `docs/entregables/` | ☒ | Sí |
+| 7 | Presentación | `docs/entregables/` (diapositivas) y exposición final | ☒ | Sí |
 
 ## 3. Resultado de las pruebas presentado al cliente
 
@@ -57,7 +57,7 @@ Las observaciones que requieran cambios se tramitan como solicitudes de cambio (
 
 ## 5. Decisión
 
-☐ Se acepta el producto sin observaciones.
+☒ Se acepta el producto sin observaciones.
 ☐ Se acepta el producto con las observaciones de la sección 4.
 ☐ No se acepta. Motivo: ______________________________________________
 
