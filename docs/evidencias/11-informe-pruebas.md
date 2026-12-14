@@ -114,12 +114,12 @@ Con todas las tareas ya fusionadas, se repitió la ejecución en un clon nuevo d
 | Lint, tipos y compilación | Sin errores |
 | Vitest | 25 archivos, **342 pruebas aprobadas** (4 más que el 7 de diciembre), ninguna omitida |
 | Playwright con `CI=1` | **100 pruebas aprobadas** en 4,5 min |
-| Playwright sin `CI=1` (como dice hoy el manual) | 55 aprobadas, 23 fallidas por tiempo de espera y 22 sin ejecutar |
+| Playwright sin `CI=1` (como decía el manual el 13 de diciembre) | 55 aprobadas, 23 fallidas por tiempo de espera y 22 sin ejecutar |
 
 La cobertura no se volvió a medir en esta ejecución.
 
 | # | Defecto | Cómo se detectó | Corrección | Estado |
 |---|---|---|---|---|
-| D-05 | El manual técnico (sección 5) indica `npm run verify` sin `CI=1`. Así Playwright prueba contra el servidor de desarrollo y en paralelo, y muchas pruebas agotan el tiempo | Prueba de instalación con el manual (CP-26) | Escribir `CI=1 npm run verify` en la sección 5 y agregar el síntoma a la sección 8 | **Abierto**, de documentación. Corresponde a DOM-09 |
+| D-05 | El manual técnico (sección 5) indicaba `npm run verify` sin `CI=1`. Así Playwright prueba contra el servidor de desarrollo y en paralelo, y muchas pruebas agotan el tiempo | Prueba de instalación con el manual (CP-26) | Escribir `CI=1 npm run verify` en la sección 5 y agregar el síntoma a la sección 8 | **Corregido** en la versión 1.0 del manual (14 de diciembre de 2026). Con el texto corregido, `CI=1 npm run verify` pasó completo: Vitest 342 y Playwright 100 |
 
-El producto no tiene defectos abiertos. Queda abierto D-05, que es un defecto de documentación.
+No quedan defectos abiertos, ni del producto ni de la documentación.
