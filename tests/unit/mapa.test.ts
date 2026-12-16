@@ -82,45 +82,94 @@ describe("construirMapa", () => {
     expect(grupos[0].nodos[0].relacionadas).toEqual([]);
   });
 
-  it("reparte los recuadros en filas y las bandas no se pisan", () => {
+  it("reparte los recuadros en filas centradas, a la derecha de los capítulos, y las franjas no se pisan", () => {
     const muchas = Array.from({ length: 6 }, (_, i) => norma(`g${i}`, "Guías", i + 10));
     const mapa = construirMapa([norma("a", "Visión general", 1), ...muchas]);
     const [vision, guias] = mapa.grupos;
-    const { anchoNodo, altoNodo, separacionX, separacionY, porFila, margen } = MEDIDAS;
+    const { anchoNodo, altoNodo, separacionX, separacionY, porFila, margen, borde, anchoEtiqueta } = MEDIDAS;
+    const paso = anchoNodo + separacionX;
 
-    // 6 guías: 4 en la primera fila y 2 en la segunda.
+    expect(mapa.inicioNodos).toBe(borde + anchoEtiqueta + margen);
+    // 6 guías: 4 en la primera fila y 2 en la segunda, centradas.
     expect(guias.nodos.map((n) => n.x)).toEqual(
-      [0, 1, 2, 3, 0, 1].map((col) => margen + col * (anchoNodo + separacionX)),
+      [0, 1, 2, 3, 1, 2].map((col) => mapa.inicioNodos + col * paso),
     );
+    // Una sola norma en su capítulo: en medio de las cuatro columnas.
+    expect(vision.nodos[0].x).toBe(mapa.inicioNodos + 1.5 * paso);
     expect(guias.nodos[4].y - guias.nodos[0].y).toBe(altoNodo + separacionY);
     expect(guias.y).toBeGreaterThan(vision.y + vision.alto);
-    expect(mapa.ancho).toBe(2 * margen + porFila * anchoNodo + (porFila - 1) * separacionX);
-    expect(mapa.alto).toBe(guias.y + guias.alto + MEDIDAS.borde);
+    expect(mapa.ancho).toBe(mapa.inicioNodos + porFila * anchoNodo + (porFila - 1) * separacionX + margen + borde);
+    expect(mapa.alto).toBe(guias.y + guias.alto + borde);
   });
 
   it("con pocas normas por grupo el dibujo es más angosto", () => {
-    const { ancho } = construirMapa([norma("a", "X", 1), norma("b", "Y", 2)]);
-    expect(ancho).toBe(2 * MEDIDAS.margen + MEDIDAS.anchoNodo);
+    const { ancho, inicioNodos } = construirMapa([norma("a", "X", 1), norma("b", "Y", 2)]);
+    expect(ancho).toBe(inicioNodos + MEDIDAS.anchoNodo + MEDIDAS.margen + MEDIDAS.borde);
   });
 
-  it("une con una recta los vecinos de fila, curva los lejanos y baja entre filas", () => {
-    const { anchoNodo, altoNodo, margen, separacionX } = MEDIDAS;
-    const { relaciones } = construirMapa([
+  it("une con una recta los vecinos de fila; los demás salen por abajo y llegan por arriba", () => {
+    const { anchoNodo, altoNodo } = MEDIDAS;
+    const mapa = construirMapa([
       norma("a", "X", 1, ["b", "c", "d"]),
       norma("b", "X", 2),
       norma("c", "X", 3),
       norma("d", "Y", 4),
     ]);
-    const trazos = new Map(relaciones.map((r) => [r.destino, r.trazo]));
-    const y = MEDIDAS.borde + MEDIDAS.cabecera;
+    const nodos = new Map(mapa.grupos.flatMap((g) => g.nodos).map((n) => [n.norma.slug, n]));
+    const relacion = new Map(mapa.relaciones.map((r) => [r.destino, r]));
+    const a = nodos.get("a")!;
+    const medio = a.y + altoNodo / 2;
 
     // Vecinos: del lado derecho de «a» al izquierdo de «b», a media altura.
-    expect(trazos.get("b")).toBe(`M ${margen + anchoNodo} ${y + altoNodo / 2} L ${margen + anchoNodo + separacionX} ${y + altoNodo / 2}`);
-    // Misma fila sin ser vecinos: empieza y termina en el borde inferior.
-    expect(trazos.get("c")).toMatch(new RegExp(`^M [\\d.]+ ${y + altoNodo} C .* ${y + altoNodo}$`));
-    // Otro capítulo: termina más abajo de donde empieza.
-    const [, y1] = trazos.get("d")!.match(/^M [\d.]+ (\d+)/)!;
-    expect(Number(trazos.get("d")!.split(" ").at(-1))).toBeGreaterThan(Number(y1));
+    expect(relacion.get("b")!.trazo).toBe(`M ${a.x + anchoNodo} ${medio} L ${nodos.get("b")!.x} ${medio}`);
+    // Misma fila sin ser vecinos: sale y llega por el borde inferior.
+    const c = relacion.get("c")!.puntos;
+    expect([c[0][1], c.at(-1)![1]]).toEqual([a.y + altoNodo, a.y + altoNodo]);
+    // Otro capítulo: sale por debajo de «a» y llega por arriba de «d».
+    const d = relacion.get("d")!.puntos;
+    expect([d[0][1], d.at(-1)![1]]).toEqual([a.y + altoNodo, nodos.get("d")!.y]);
+  });
+
+  describe("con muchos vínculos, también entre capítulos lejanos", () => {
+    // 3 capítulos y 5 filas; «a1» y «c3» se vinculan con casi todo.
+    const slugs = ["a1", "a2", "b1", "b2", "b3", "b4", "b5", "b6", "c1", "c2", "c3", "c4", "c5", "c6"];
+    const tipo = (slug: string) => ({ a: "Visión general", b: "Perfiles", c: "Guías" })[slug[0] as "a" | "b" | "c"];
+    const vinculos: Record<string, string[]> = {
+      a1: slugs.filter((s) => s !== "a1"),
+      c3: ["a2", "b1", "b5", "c1", "c6"],
+      b2: ["c5", "b4"],
+    };
+    const mapa = construirMapa(slugs.map((s, i) => norma(s, tipo(s), i + 1, vinculos[s] ?? [])));
+    const nodos = mapa.grupos.flatMap((g) => g.nodos);
+
+    it("las líneas son horizontales o verticales", () => {
+      for (const { puntos } of mapa.relaciones) {
+        for (let i = 1; i < puntos.length; i++) {
+          const [[x1, y1], [x2, y2]] = [puntos[i - 1], puntos[i]];
+          expect(x1 === x2 || y1 === y2).toBe(true);
+        }
+      }
+    });
+
+    it("ninguna línea pasa por encima de un recuadro", () => {
+      const { anchoNodo, altoNodo } = MEDIDAS;
+      for (const { origen, destino, puntos } of mapa.relaciones) {
+        for (let i = 1; i < puntos.length; i++) {
+          const [x1, x2] = [puntos[i - 1][0], puntos[i][0]].toSorted((p, q) => p - q);
+          const [y1, y2] = [puntos[i - 1][1], puntos[i][1]].toSorted((p, q) => p - q);
+          for (const nodo of nodos) {
+            const dentro =
+              x2 > nodo.x && x1 < nodo.x + anchoNodo && y2 > nodo.y && y1 < nodo.y + altoNodo;
+            expect(dentro, `${origen}-${destino} cruza ${nodo.norma.slug}`).toBe(false);
+          }
+        }
+      }
+    });
+
+    it("no hay dos líneas que salgan o lleguen por el mismo punto", () => {
+      const extremos = mapa.relaciones.flatMap(({ puntos }) => [puntos[0], puntos.at(-1)!].map((p) => p.join(",")));
+      expect(new Set(extremos).size).toBe(extremos.length);
+    });
   });
 
   it("sin normas devuelve un mapa vacío", () => {
